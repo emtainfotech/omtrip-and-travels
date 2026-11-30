@@ -73,6 +73,10 @@ img { max-width: 100%; height: auto; }
     color: #fff;
     font-weight: 600;
     border-radius: var(--border-radius);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
 }
 .btn-whatsapp:hover { background: #1eb954; border-color: #1eb954; color: #fff; }
 
@@ -82,6 +86,10 @@ img { max-width: 100%; height: auto; }
     color: #fff;
     font-weight: 600;
     border-radius: var(--border-radius);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
 }
 .btn-call:hover { background: var(--primary-dark); border-color: var(--primary-dark); color: #fff; }
 
@@ -701,6 +709,55 @@ img { max-width: 100%; height: auto; }
     font-size: 0.8rem;
     color: #64748b;
     line-height: 1.45;
+}
+
+/* ---- Fleet Card Action Buttons ---- */
+.fleet-card-actions {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    border-top: 1px solid #eef2f6;
+}
+.btn-fleet-call,
+.btn-fleet-wa {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    padding: 0 6px !important;
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    border-radius: 7px !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+    box-sizing: border-box !important;
+    border: none !important;
+    overflow: hidden !important;
+}
+.btn-fleet-call {
+    background: #f26522 !important;
+    color: #ffffff !important;
+}
+.btn-fleet-call:hover {
+    background: #d85012 !important;
+    color: #ffffff !important;
+}
+.btn-fleet-wa {
+    background: #25D366 !important;
+    color: #ffffff !important;
+}
+.btn-fleet-wa:hover {
+    background: #1eb954 !important;
+    color: #ffffff !important;
+}
+.btn-fleet-call i,
+.btn-fleet-wa i {
+    font-size: 0.86rem !important;
+    line-height: 1 !important;
 }
 
 /* ---- Choose by Group Size Banner ---- */

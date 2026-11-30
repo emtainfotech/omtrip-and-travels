@@ -232,7 +232,7 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                     'name' => 'Force Urbania',
                     'badge' => 'Premium',
                     'badge_class' => 'badge-pill-orange',
-                    'img' => '/assets/images/vehicles/urbania.jpg',
+                    'img' => '/assets/images/vehicles/urbania-white.jpg',
                     'specs' => [
                         ['icon' => 'bi-people-fill', 'text' => '17 Seats'],
                         ['icon' => 'bi-snow', 'text' => 'AC'],
@@ -294,13 +294,15 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                 $vPage = "/fleet/{$slug}";
                 $vWaMsg = "Hello OM Trip and Travels, I am interested in booking the " . $meta['name'] . " on rent in Indore. Page: " . $appUrl . $vPage;
                 $vWaUrl = "https://wa.me/{$wa}?text=" . rawurlencode($vWaMsg);
+                $imgLocal = (defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public')) . $meta['img'];
+                $imgVer = file_exists($imgLocal) ? filemtime($imgLocal) : time();
             ?>
             <div class="col">
                 <div class="card mockup-vehicle-card h-100">
                     <div class="mockup-card-img-wrap">
                         <span class="mockup-corner-badge <?= $meta['badge_class'] ?>"><?= $meta['badge'] ?></span>
                         <a href="<?= $vPage ?>" class="w-100 text-center">
-                            <img src="<?= htmlspecialchars($meta['img']) ?>" alt="<?= htmlspecialchars($meta['name']) ?>" class="vehicle-mockup-img" loading="lazy">
+                            <img src="<?= htmlspecialchars($meta['img']) ?>?v=<?= $imgVer ?>" alt="<?= htmlspecialchars($meta['name']) ?>" class="vehicle-mockup-img" loading="lazy">
                         </a>
                     </div>
                     <div class="card-body d-flex flex-column p-3">
@@ -321,15 +323,13 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                         </p>
 
                         <!-- Dual Action Buttons -->
-                        <div class="row g-2 pt-2 border-top">
-                            <div class="col-6">
-                                <a href="tel:<?= htmlspecialchars($phone) ?>" class="btn btn-call btn-sm w-100" data-log-call="1">
-                                    <i class="bi bi-telephone-fill me-1"></i>Call Now
+                        <div class="fleet-card-actions">
+                            <div class="d-flex gap-2">
+                                <a href="tel:<?= htmlspecialchars($phone) ?>" class="btn-fleet-call flex-fill" data-log-call="1" title="Call to book <?= htmlspecialchars($meta['name']) ?>">
+                                    <i class="bi bi-telephone-fill"></i><span>Call Now</span>
                                 </a>
-                            </div>
-                            <div class="col-6">
-                                <a href="<?= htmlspecialchars($vWaUrl) ?>" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm w-100" data-log-whatsapp="1">
-                                    <i class="bi bi-whatsapp me-1"></i>WhatsApp
+                                <a href="<?= htmlspecialchars($vWaUrl) ?>" target="_blank" rel="noopener" class="btn-fleet-wa flex-fill" data-log-whatsapp="1" title="WhatsApp enquiry for <?= htmlspecialchars($meta['name']) ?>">
+                                    <i class="bi bi-whatsapp"></i><span>WhatsApp</span>
                                 </a>
                             </div>
                         </div>

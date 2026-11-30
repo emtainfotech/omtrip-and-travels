@@ -76,7 +76,12 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919826258844');
         <div class="col-lg-4 col-md-6">
             <div class="vehicle-card card">
                 <div class="card-img-wrap">
-                    <img src="<?= htmlspecialchars($v['primary_image'] ?: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=600&q=80') ?>" alt="<?= htmlspecialchars($v['name']) ?>" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=600&q=80'">
+                    <?php
+                    $vImg = $v['primary_image'] ?: '/assets/images/vehicles/urbania-white.jpg';
+                    $vImgLocal = (defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public')) . $vImg;
+                    $vImgVer = file_exists($vImgLocal) ? filemtime($vImgLocal) : time();
+                    ?>
+                    <img src="<?= htmlspecialchars($vImg) ?>?v=<?= $vImgVer ?>" alt="<?= htmlspecialchars($v['name']) ?>" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=600&q=80'">
                     <span class="badge-seats"><i class="bi bi-people-fill me-1"></i><?= (int)$v['seats'] ?> Seater</span>
                     <span class="badge-category"><?= htmlspecialchars($v['category_name']) ?></span>
                 </div>

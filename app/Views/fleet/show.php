@@ -21,8 +21,13 @@
         <div class="col-lg-7">
             <!-- Main Image -->
             <div class="vehicle-gallery-main mb-3 shadow-sm">
+                <?php
+                $vImg = $vehicle['primary_image'] ?: '/assets/images/vehicles/urbania-white.jpg';
+                $vImgLocal = (defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public')) . $vImg;
+                $vImgVer = file_exists($vImgLocal) ? filemtime($vImgLocal) : time();
+                ?>
                 <img id="vehicle-main-img"
-                     src="<?= htmlspecialchars($vehicle['primary_image'] ?: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80') ?>"
+                     src="<?= htmlspecialchars($vImg) ?>?v=<?= $vImgVer ?>"
                      alt="<?= htmlspecialchars($vehicle['name']) ?>"
                      onerror="this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80'">
             </div>
