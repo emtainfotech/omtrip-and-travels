@@ -265,7 +265,7 @@ $flash = App\Core\Session::allFlash();
                         <span><?= htmlspecialchars($settings('working_hours', 'Mon-Sun: 24 Hours')) ?></span>
                     </div>
                 </div>
-                <div class="mt-3 d-flex gap-2">
+                <div class="mt-3 d-flex gap-2 footer-contact-actions pe-lg-5" style="max-width: 320px;">
                     <a href="tel:<?= htmlspecialchars($phone) ?>" class="btn btn-call btn-sm flex-fill" data-log-call="1">
                         <i class="bi bi-telephone-fill me-1"></i>Call Now
                     </a>

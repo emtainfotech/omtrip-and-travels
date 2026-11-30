@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- White circular badge with orange border and orange Om symbol -->
+  <circle cx="32" cy="32" r="30" fill="#ffffff" stroke="#f26522" stroke-width="3"/>
+  <text x="32" y="44" font-family="'Segoe UI', Arial, -apple-system, sans-serif" font-weight="900" font-size="34" fill="#f26522" text-anchor="middle">ॐ</text>
+</svg>
