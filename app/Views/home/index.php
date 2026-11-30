@@ -542,7 +542,13 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
             ?>
             <div class="col-lg-4 col-md-6">
                 <div class="blog-card card">
-                    <img src="<?= htmlspecialchars($b['featured_image'] ?: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80') ?>" class="blog-img" alt="<?= htmlspecialchars($b['title']) ?>" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80'">
+                    <?php
+                    $bImg = $b['featured_image'] ?: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80';
+                    $bLocal = (defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public')) . $bImg;
+                    $bVer = file_exists($bLocal) ? filemtime($bLocal) : time();
+                    $bImgSrc = (strpos($bImg, 'http') === 0) ? $bImg : ($bImg . '?v=' . $bVer);
+                    ?>
+                    <img src="<?= htmlspecialchars($bImgSrc) ?>" class="blog-img" alt="<?= htmlspecialchars($b['title']) ?>" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80'">
                     <div class="card-body d-flex flex-column">
                         <span class="blog-category-badge align-self-start mb-2"><?= htmlspecialchars($b['category_name'] ?? 'Travel Guide') ?></span>
                         <h3 class="h6 fw-bold mb-2"><a href="<?= $bUrl ?>" class="text-dark text-decoration-none"><?= htmlspecialchars($b['title']) ?></a></h3>

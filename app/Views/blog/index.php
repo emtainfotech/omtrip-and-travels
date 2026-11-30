@@ -47,7 +47,13 @@
                 ?>
                 <div class="col-md-6">
                     <div class="blog-card card">
-                        <img src="<?= htmlspecialchars($post['featured_image'] ?: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80') ?>"
+                        <?php
+                        $postImg = $post['featured_image'] ?: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80';
+                        $postLocal = (defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public')) . $postImg;
+                        $postVer = file_exists($postLocal) ? filemtime($postLocal) : time();
+                        $postImgSrc = (strpos($postImg, 'http') === 0) ? $postImg : ($postImg . '?v=' . $postVer);
+                        ?>
+                        <img src="<?= htmlspecialchars($postImgSrc) ?>"
                              class="blog-img" alt="<?= htmlspecialchars($post['title']) ?>" loading="lazy"
                              onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80'">
                         <div class="card-body d-flex flex-column">

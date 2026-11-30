@@ -31,9 +31,9 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
   <defs>
     <linearGradient id="bodyGradUrbania" x1="0%" y1="0%" x2="100%" y2="50%">
-      <stop offset="0%" stop-color="#363d47"/>
-      <stop offset="50%" stop-color="#222831"/>
-      <stop offset="100%" stop-color="#14181d"/>
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
     </linearGradient>
     <linearGradient id="glassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#1a2530" stop-opacity="0.9"/>
@@ -68,10 +68,10 @@
              A 45,45 0 0,0 110,285
              L 85,285
              C 80,285 75,275 75,260
-             Z" fill="url(#bodyGradUrbania)" stroke="#1a2028" stroke-width="2"/>
+             Z" fill="url(#bodyGradUrbania)" stroke="#cbd5e1" stroke-width="2"/>
 
     <!-- Roof AC Unit -->
-    <path d="M 220,88 L 460,88 L 450,75 L 230,75 Z" fill="#252a32" rx="4"/>
+    <path d="M 220,88 L 460,88 L 450,75 L 230,75 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5" rx="4"/>
 
     <!-- Windshield & Windows -->
     <!-- Front Windshield -->
@@ -82,27 +82,27 @@
     <path d="M 413,102 L 515,105 C 522,120 522,150 520,180 L 413,180 Z" fill="url(#glassGrad)"/>
 
     <!-- Window Pillars & Dividers -->
-    <rect x="227" y="100" width="6" height="82" fill="#14181d"/>
-    <rect x="317" y="100" width="6" height="82" fill="#14181d"/>
-    <rect x="407" y="100" width="6" height="82" fill="#14181d"/>
+    <rect x="227" y="100" width="6" height="82" fill="#334155"/>
+    <rect x="317" y="100" width="6" height="82" fill="#334155"/>
+    <rect x="407" y="100" width="6" height="82" fill="#334155"/>
 
     <!-- Modern LED Headlamp -->
     <polygon points="80,215 115,210 112,230 82,235" fill="url(#chromeGrad)"/>
     <polygon points="84,218 108,214 106,226 86,229" fill="#00e5ff" opacity="0.8"/>
 
     <!-- Urbania Signature Chrome Front Grille -->
-    <path d="M 76,238 L 100,238 L 98,265 L 75,265 Z" fill="#161a20"/>
+    <path d="M 76,238 L 100,238 L 98,265 L 75,265 Z" fill="#334155"/>
     <line x1="77" y1="244" x2="98" y2="244" stroke="url(#chromeGrad)" stroke-width="3"/>
     <line x1="76" y1="251" x2="97" y2="251" stroke="url(#chromeGrad)" stroke-width="3"/>
     <line x1="75" y1="258" x2="96" y2="258" stroke="url(#chromeGrad)" stroke-width="3"/>
 
     <!-- Urbania Chrome Badge -->
     <rect x="140" y="215" width="60" height="7" rx="3" fill="url(#chromeGrad)"/>
-    <text x="170" y="221" font-family="Arial, sans-serif" font-size="6" font-weight="bold" fill="#14181d" text-anchor="middle" letter-spacing="1">URBANIA</text>
+    <text x="170" y="221" font-family="Arial, sans-serif" font-size="6" font-weight="bold" fill="#334155" text-anchor="middle" letter-spacing="1">URBANIA</text>
 
     <!-- Side Character Crease Line -->
-    <line x1="110" y1="205" x2="525" y2="205" stroke="#485362" stroke-width="2"/>
-    <line x1="112" y1="207" x2="525" y2="207" stroke="#0e1217" stroke-width="1.5"/>
+    <line x1="110" y1="205" x2="525" y2="205" stroke="#cbd5e1" stroke-width="2"/>
+    <line x1="112" y1="207" x2="525" y2="207" stroke="#ffffff" stroke-width="1.5"/>
 
     <!-- Front & Rear Wheels -->
     <!-- Front Wheel -->
@@ -123,7 +123,7 @@
     <rect x="330" y="210" width="22" height="6" rx="3" fill="url(#chromeGrad)"/>
 
     <!-- Wing Mirror -->
-    <path d="M 130,175 C 120,170 110,175 110,185 L 125,188 Z" fill="#2d3540" stroke="#14181d"/>
+    <path d="M 130,175 C 120,170 110,175 110,185 L 125,188 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
   </g>
 </svg>
   </g>

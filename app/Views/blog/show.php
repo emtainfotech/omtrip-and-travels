@@ -34,9 +34,14 @@
                     <span><i class="bi bi-eye-fill me-1"></i><?= (int)$post['views'] ?> views</span>
                 </div>
 
-                <?php if (!empty($post['featured_image'])): ?>
+                <?php if (!empty($post['featured_image'])): 
+                    $postImg = $post['featured_image'];
+                    $postLocal = (defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public')) . $postImg;
+                    $postVer = file_exists($postLocal) ? filemtime($postLocal) : time();
+                    $postImgSrc = (strpos($postImg, 'http') === 0) ? $postImg : ($postImg . '?v=' . $postVer);
+                ?>
                 <div class="mb-4">
-                    <img src="<?= htmlspecialchars($post['featured_image']) ?>" alt="<?= htmlspecialchars($post['title']) ?>"
+                    <img src="<?= htmlspecialchars($postImgSrc) ?>" alt="<?= htmlspecialchars($post['title']) ?>"
                          class="img-fluid rounded shadow-sm w-100" style="max-height:420px; object-fit:cover;">
                 </div>
                 <?php endif; ?>

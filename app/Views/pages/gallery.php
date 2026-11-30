@@ -41,7 +41,13 @@
         <?php foreach ($items as $item): ?>
         <div class="col-lg-3 col-md-4 col-sm-6">
             <div class="gallery-item shadow-sm">
-                <img src="<?= htmlspecialchars($item['image_path']) ?>" alt="<?= htmlspecialchars($item['alt_text'] ?: ($item['title'] ?? 'OM Trip and Travels')) ?>" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=600&q=80'">
+                <?php
+                $gImg = $item['image_path'] ?: '/assets/images/vehicles/urbania-white.jpg';
+                $gLocal = (defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public')) . $gImg;
+                $gVer = file_exists($gLocal) ? filemtime($gLocal) : time();
+                $gImgSrc = (strpos($gImg, 'http') === 0) ? $gImg : ($gImg . '?v=' . $gVer);
+                ?>
+                <img src="<?= htmlspecialchars($gImgSrc) ?>" alt="<?= htmlspecialchars($item['alt_text'] ?: ($item['title'] ?? 'OM Trip and Travels')) ?>" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=600&q=80'">
             </div>
             <?php if (!empty($item['title'])): ?>
             <p class="text-muted small mt-1 mb-0 text-center"><?= htmlspecialchars($item['title']) ?></p>
