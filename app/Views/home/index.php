@@ -353,8 +353,8 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
 <section class="choose-group-size-strip text-white">
     <div class="container">
         <div class="row align-items-center g-3">
-            <div class="col-lg-5 d-flex align-items-center">
-                <div class="temple-icon-wrap me-3">
+            <div class="col-lg-5 d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-3">
+                <div class="temple-icon-wrap flex-shrink-0">
                     <img src="/assets/images/logo-white.svg" alt="OM Trip and Travels" height="42">
                 </div>
                 <div>

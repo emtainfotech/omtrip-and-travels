@@ -155,19 +155,22 @@ $flash = App\Core\Session::allFlash();
 
         <!-- Brand Logo -->
         <a class="navbar-brand py-1 d-flex align-items-center" href="/">
-            <img src="/assets/images/logo.svg" alt="OM Trip and Travels" width="210" height="42" style="height: 42px; width: auto; max-width: 210px;" onerror="this.src='/assets/images/logo.png'">
+            <img src="/assets/images/logo.svg" alt="OM Trip and Travels" width="210" height="42" class="navbar-brand-logo" onerror="this.src='/assets/images/logo.png'">
         </a>
 
-        <!-- Mobile Right: WhatsApp direct icon -->
-        <div class="d-flex align-items-center d-lg-none ms-auto">
+        <!-- Mobile Right: Call & WhatsApp icons -->
+        <div class="d-flex align-items-center gap-2 d-lg-none ms-auto">
+            <a href="tel:<?= htmlspecialchars($phone) ?>" class="btn-call-icon-sm" aria-label="Call Now" data-log-call="1">
+                <i class="bi bi-telephone-fill"></i>
+            </a>
             <a href="<?= htmlspecialchars($waUrl) ?>" target="_blank" rel="noopener" class="btn-wa-icon-sm" aria-label="WhatsApp" data-log-whatsapp="1">
                 <i class="bi bi-whatsapp"></i>
             </a>
         </div>
 
-        <!-- Desktop Nav Items -->
+        <!-- Desktop & Mobile Nav Items (Important Links Only) -->
         <div class="collapse navbar-collapse" id="navMenu">
-            <ul class="navbar-nav mx-auto align-items-center">
+            <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-1">
                 <li class="nav-item"><a class="nav-link <?= is_active_page('/') ? 'nav-pill-active' : '' ?>" href="/">Home</a></li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle <?= is_active_page('/fleet') ?>" href="/fleet" data-bs-toggle="dropdown">Our Fleet</a>
@@ -196,26 +199,26 @@ $flash = App\Core\Session::allFlash();
                         <li><a class="dropdown-item" href="/packages/indore-to-jaipur">Jaipur, Udaipur &amp; Rajasthan</a></li>
                     </ul>
                 </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Routes</a>
-                    <ul class="dropdown-menu border-0 shadow">
-                        <li><a class="dropdown-item" href="/packages/indore-to-ujjain-mahakal-darshan">Indore to Ujjain Taxi</a></li>
-                        <li><a class="dropdown-item" href="/packages/indore-to-omkareshwar-jyotirlinga">Indore to Omkareshwar</a></li>
-                        <li><a class="dropdown-item" href="/airport-transfers">Indore Airport Taxi</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item"><a class="nav-link <?= is_active_page('/about') ?>" href="/about">About Us</a></li>
-                <li class="nav-item"><a class="nav-link <?= is_active_page('/gallery') ?>" href="/gallery">Gallery</a></li>
-                <li class="nav-item"><a class="nav-link <?= is_active_page('/blog') ?>" href="/blog">Blog</a></li>
-                <li class="nav-item"><a class="nav-link <?= is_active_page('/contact') ?>" href="/contact">Contact</a></li>
+                <li class="nav-item"><a class="nav-link <?= is_active_page('/about') ? 'nav-pill-active' : '' ?>" href="/about">About Us</a></li>
+                <li class="nav-item"><a class="nav-link <?= is_active_page('/contact') ? 'nav-pill-active' : '' ?>" href="/contact">Contact</a></li>
             </ul>
 
-            <div class="d-none d-lg-flex align-items-center gap-2">
+            <div class="d-none d-lg-flex align-items-center gap-2 flex-shrink-0">
                 <a href="tel:<?= htmlspecialchars($phone) ?>" class="nav-phone-pill" data-log-call="1">
                     <i class="bi bi-telephone-fill me-1"></i><?= htmlspecialchars($phone) ?>
                 </a>
                 <a href="<?= htmlspecialchars($waUrl) ?>" target="_blank" rel="noopener" class="nav-wa-square" title="Chat on WhatsApp" data-log-whatsapp="1">
                     <i class="bi bi-whatsapp"></i>
+                </a>
+            </div>
+
+            <!-- Mobile Drawer Quick Actions -->
+            <div class="d-flex d-lg-none gap-2 mt-3 pt-3 border-top">
+                <a href="tel:<?= htmlspecialchars($phone) ?>" class="btn btn-call btn-sm flex-fill" data-log-call="1">
+                    <i class="bi bi-telephone-fill me-1"></i><?= htmlspecialchars($phone) ?>
+                </a>
+                <a href="<?= htmlspecialchars($waUrl) ?>" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm flex-fill" data-log-whatsapp="1">
+                    <i class="bi bi-whatsapp me-1"></i>WhatsApp
                 </a>
             </div>
         </div>
@@ -251,27 +254,31 @@ $flash = App\Core\Session::allFlash();
                     <?php if ($settings('twitter_url')): ?><a href="<?= htmlspecialchars($settings('twitter_url')) ?>" target="_blank" rel="noopener"><i class="bi bi-twitter-x"></i></a><?php endif; ?>
                 </div>
             </div>
-            <div class="col-lg-2 col-md-6">
+            <div class="col-lg-2 col-6">
                 <h6>Quick Links</h6>
                 <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about">About Us</a></li>
                     <li><a href="/fleet">Our Fleet</a></li>
-                    <li><a href="/packages">Tour Packages</a></li>
-                    <li><a href="/airport-transfers">Airport Taxi</a></li>
+                    <li><a href="/booking">Book Now</a></li>
                     <li><a href="/gallery">Gallery</a></li>
-                    <li><a href="/testimonials">Reviews</a></li>
-                    <li><a href="/faq">FAQ</a></li>
-                    <li><a href="/blog">Blog</a></li>
+                    <li><a href="/blog">Travel Blog</a></li>
+                    <li><a href="/testimonials">Customer Reviews</a></li>
+                    <li><a href="/faq">FAQs</a></li>
+                    <li><a href="/contact">Contact Us</a></li>
                 </ul>
             </div>
-            <div class="col-lg-2 col-md-6">
-                <h6>Fleet</h6>
+            <div class="col-lg-2 col-6">
+                <h6>Routes &amp; Tours</h6>
                 <ul>
-                    <li><a href="/fleet?category=urbania">Urbania</a></li>
-                    <li><a href="/fleet?category=tempo-traveller">Tempo Traveller</a></li>
-                    <li><a href="/fleet?category=suv">Toyota Fortuner</a></li>
-                    <li><a href="/fleet?category=suv">Innova Crysta</a></li>
-                    <li><a href="/fleet?category=suv">Innova Hycross</a></li>
-                    <li><a href="/fleet?category=sedan">Sedan</a></li>
+                    <li><a href="/packages">All Tour Packages</a></li>
+                    <li><a href="/packages/indore-to-ujjain">Indore to Ujjain</a></li>
+                    <li><a href="/packages/indore-to-omkareshwar">Omkareshwar Darshan</a></li>
+                    <li><a href="/packages/indore-to-khatu-shyam-ji">Khatu Shyam Ji</a></li>
+                    <li><a href="/packages/indore-to-sanwaliya-seth">Sanwaliya Seth</a></li>
+                    <li><a href="/packages/indore-to-chittorgarh-udaipur">Chittorgarh &amp; Udaipur</a></li>
+                    <li><a href="/packages/indore-to-jaipur">Jaipur &amp; Rajasthan</a></li>
+                    <li><a href="/airport-transfers">Indore Airport Taxi</a></li>
                 </ul>
             </div>
             <div class="col-lg-4 col-md-6">

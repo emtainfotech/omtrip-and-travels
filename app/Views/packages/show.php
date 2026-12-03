@@ -108,11 +108,15 @@
 
                     <div class="p-3 bg-light rounded mb-3">
                         <div class="small text-muted mb-1">Price starts at:</div>
-                        <div class="d-flex align-items-baseline gap-2">
+                        <div class="d-flex align-items-baseline gap-2 flex-wrap">
                             <span class="h3 fw-bold text-primary mb-0">
                                 <?= $package['starting_price'] ? '₹' . numberFormat((float)$package['starting_price']) : 'On Request' ?>
                             </span>
-                            <small class="text-muted"><?= htmlspecialchars($package['price_note'] ?: 'Includes AC cab, driver, fuel') ?></small>
+                            <?php
+                            $pNote = trim((string)($package['price_note'] ?? ''));
+                            $displayNote = ($pNote && strcasecmp($pNote, 'On Request') !== 0) ? $pNote : 'Includes AC vehicle, driver & fuel';
+                            ?>
+                            <small class="text-muted"><?= htmlspecialchars($displayNote) ?></small>
                         </div>
                     </div>
 
