@@ -44,7 +44,13 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
             <div class="carousel-item <?= $idx === 0 ? 'active' : '' ?>">
                 <a href="<?= htmlspecialchars($ctaUrl) ?>" class="hero-slide-link d-block" title="<?= htmlspecialchars($b['title']) ?>" <?= $b['cta_type'] === 'whatsapp' ? 'target="_blank" rel="noopener" data-log-whatsapp="1"' : ($b['cta_type'] === 'call' ? 'data-log-call="1"' : '') ?>>
                     <div class="hero-slide-wrapper">
-                        <img src="<?= htmlspecialchars($b['image_path']) ?>" class="d-block w-100 hero-slide-bg" alt="<?= htmlspecialchars($b['title']) ?>" loading="<?= $idx === 0 ? 'eager' : 'lazy' ?>">
+                        <?php
+                        $bannerImg = $b['image_path'];
+                        $bannerLocal = (defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public')) . $bannerImg;
+                        $bannerVer = file_exists($bannerLocal) ? filemtime($bannerLocal) : time();
+                        $bannerSrc = (strpos($bannerImg, 'http') === 0) ? $bannerImg : ($bannerImg . '?v=' . $bannerVer);
+                        ?>
+                        <img src="<?= htmlspecialchars($bannerSrc) ?>" class="d-block w-100 hero-slide-bg" alt="<?= htmlspecialchars($b['title']) ?>" loading="<?= $idx === 0 ? 'eager' : 'lazy' ?>">
                         <div class="hero-slide-caption">
                             <div class="container">
                                 <div class="slide-caption-content text-white">

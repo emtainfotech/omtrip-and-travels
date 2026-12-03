@@ -26,7 +26,13 @@
                 <p class="text-muted mb-3"><i class="bi bi-signpost-2-fill text-danger me-2"></i><strong>Route:</strong> <?= htmlspecialchars($package['route'] ?? '') ?></p>
 
                 <div class="mb-4">
-                    <img src="<?= htmlspecialchars($package['primary_image'] ?: 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=800&q=80') ?>"
+                    <?php
+                    $pkgImg = $package['primary_image'] ?: '/assets/images/packages/ujjain.jpg';
+                    $pkgImgLocal = (defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public')) . $pkgImg;
+                    $pkgImgVer = file_exists($pkgImgLocal) ? filemtime($pkgImgLocal) : time();
+                    $pkgImgSrc = (strpos($pkgImg, 'http') === 0) ? $pkgImg : ($pkgImg . '?v=' . $pkgImgVer);
+                    ?>
+                    <img src="<?= htmlspecialchars($pkgImgSrc) ?>"
                          class="img-fluid rounded shadow-sm w-100" style="max-height:380px; object-fit:cover;"
                          alt="<?= htmlspecialchars($package['name']) ?>"
                          onerror="this.src='https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=800&q=80'">

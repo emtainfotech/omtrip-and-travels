@@ -161,6 +161,10 @@ $flash = App\Core\Session::allFlash();
                         <li><a class="dropdown-item" href="/packages/indore-to-omkareshwar-jyotirlinga">Indore to Omkareshwar</a></li>
                         <li><a class="dropdown-item" href="/packages/maheshwar-mandu-heritage-tour">Maheshwar &amp; Mandu</a></li>
                         <li><a class="dropdown-item" href="/packages/pachmarhi-hill-station-tour">Pachmarhi Hill Station</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="/packages/indore-to-khatu-shyam-ji">Khatu Shyam Ji &amp; Salasar</a></li>
+                        <li><a class="dropdown-item" href="/packages/indore-to-sanwaliya-seth">Sanwaliya Seth &amp; Chittorgarh</a></li>
+                        <li><a class="dropdown-item" href="/packages/indore-to-jaipur">Jaipur, Udaipur &amp; Rajasthan</a></li>
                     </ul>
                 </li>
                 <li class="nav-item dropdown">
