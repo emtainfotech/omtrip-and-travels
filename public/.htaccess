@@ -2,6 +2,11 @@
 Options -Indexes
 Options -MultiViews
 
+# Security & SEO MIME Types
+<IfModule mod_mime.c>
+    AddType application/manifest+json .webmanifest
+</IfModule>
+
 # Security Headers
 <IfModule mod_headers.c>
     Header always set X-Content-Type-Options "nosniff"

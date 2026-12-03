@@ -28,9 +28,10 @@ if ($uri !== '/' && file_exists($filePath) && !is_dir($filePath)) {
         'ttf'   => 'font/ttf',
         'otf'   => 'font/otf',
         'eot'   => 'application/vnd.ms-fontobject',
-        'json'  => 'application/json; charset=UTF-8',
-        'xml'   => 'application/xml; charset=UTF-8',
-        'txt'   => 'text/plain; charset=UTF-8',
+        'json'        => 'application/json; charset=UTF-8',
+        'webmanifest' => 'application/manifest+json; charset=UTF-8',
+        'xml'         => 'application/xml; charset=UTF-8',
+        'txt'         => 'text/plain; charset=UTF-8',
     ];
 
     $mime = $mimes[$ext] ?? (function_exists('mime_content_type') ? @mime_content_type($filePath) : 'application/octet-stream') ?: 'application/octet-stream';

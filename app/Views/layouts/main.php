@@ -17,10 +17,13 @@ $bizName = $settings('business_name', 'OM Trip and Travels');
 $appUrl  = rtrim(env('APP_URL', ''), '/');
 
 // SEO defaults
+$requestPath     = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $pageTitle       = $pageTitle       ?? $bizName . ' | Urbania & Tempo Traveller in Indore';
-$metaDescription = $metaDescription ?? 'Book Urbania, Tempo Traveller, Innova, Fortuner on rent in Indore. Best group travel packages.';
-$canonical       = $canonical       ?? $appUrl . $_SERVER['REQUEST_URI'];
-$ogImage         = $ogImage         ?? $appUrl . '/assets/images/og-default.jpg';
+$metaDescription = $metaDescription ?? 'Book Urbania, Tempo Traveller, Innova, Fortuner on rent in Indore. Best group travel packages for MP & Rajasthan.';
+$metaKeywords    = $metaKeywords    ?? 'Force Urbania on rent in Indore, Maharaja Tempo Traveller Indore, Tempo Traveller Indore, Indore to Ujjain taxi, Khatu Shyam Ji tour from Indore, Sanwaliya Seth darshan, Chittorgarh Jaipur Rajasthan tour, OM Trip and Travels';
+$metaRobots      = $metaRobots      ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+$canonical       = $canonical       ?? ($appUrl ? $appUrl . $requestPath : 'https://omtripandtravels.com' . $requestPath);
+$ogImage         = $ogImage         ?? ($appUrl ? $appUrl : 'https://omtripandtravels.com') . '/assets/images/og-default.jpg';
 
 $waMsg = $waMsg ?? $settings('wa_message_general', 'Hello OM Trip and Travels, I would like to enquire. Page: {page_url}');
 $waMsg = str_replace('{page_url}', $canonical, $waMsg);
@@ -36,15 +39,29 @@ $flash = App\Core\Session::allFlash();
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES) ?></title>
     <meta name="description" content="<?= htmlspecialchars($metaDescription, ENT_QUOTES) ?>">
+    <meta name="keywords" content="<?= htmlspecialchars($metaKeywords, ENT_QUOTES) ?>">
+    <meta name="robots" content="<?= htmlspecialchars($metaRobots, ENT_QUOTES) ?>">
+    <meta name="author" content="<?= htmlspecialchars($bizName, ENT_QUOTES) ?>">
+    <meta name="theme-color" content="#f26522">
     <link rel="canonical" href="<?= htmlspecialchars($canonical, ENT_QUOTES) ?>">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Local Geo SEO Tags (Indore, MP) -->
+    <meta name="geo.region" content="IN-MP">
+    <meta name="geo.placename" content="Indore, Madhya Pradesh">
+    <meta name="geo.position" content="22.7533;75.8937">
+    <meta name="ICBM" content="22.7533, 75.8937">
 
     <!-- Open Graph -->
-    <meta property="og:type"        content="website">
-    <meta property="og:title"       content="<?= htmlspecialchars($ogTitle ?? $pageTitle, ENT_QUOTES) ?>">
-    <meta property="og:description" content="<?= htmlspecialchars($ogDescription ?? $metaDescription, ENT_QUOTES) ?>">
-    <meta property="og:image"       content="<?= htmlspecialchars($ogImage, ENT_QUOTES) ?>">
-    <meta property="og:url"         content="<?= htmlspecialchars($canonical, ENT_QUOTES) ?>">
-    <meta property="og:site_name"   content="<?= htmlspecialchars($bizName, ENT_QUOTES) ?>">
+    <meta property="og:type"         content="<?= htmlspecialchars($ogType ?? 'website', ENT_QUOTES) ?>">
+    <meta property="og:locale"       content="en_IN">
+    <meta property="og:title"        content="<?= htmlspecialchars($ogTitle ?? $pageTitle, ENT_QUOTES) ?>">
+    <meta property="og:description"  content="<?= htmlspecialchars($ogDescription ?? $metaDescription, ENT_QUOTES) ?>">
+    <meta property="og:image"        content="<?= htmlspecialchars($ogImage, ENT_QUOTES) ?>">
+    <meta property="og:image:width"  content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url"          content="<?= htmlspecialchars($canonical, ENT_QUOTES) ?>">
+    <meta property="og:site_name"    content="<?= htmlspecialchars($bizName, ENT_QUOTES) ?>">
 
     <!-- Twitter Card -->
     <meta name="twitter:card"        content="summary_large_image">
@@ -66,28 +83,40 @@ $flash = App\Core\Session::allFlash();
     ?>
     <link rel="stylesheet" href="/assets/css/style.css?v=<?= $cssVer ?>">
 
-    <!-- JSON-LD: LocalBusiness -->
+    <!-- JSON-LD: LocalBusiness & WebSite -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": ["TravelAgency","LocalBusiness"],
+        "@type": ["TravelAgency", "LocalBusiness"],
         "name": "<?= htmlspecialchars($bizName) ?>",
-        "url": "<?= $appUrl ?>",
-        "logo": "<?= $appUrl ?>/assets/images/logo.png",
-        "image": "<?= $appUrl ?>/assets/images/og-default.jpg",
-        "telephone": "<?= $settings('phone', '+919826258844') ?>",
-        "email": "<?= $settings('email', '') ?>",
+        "url": "<?= $appUrl ?: 'https://omtripandtravels.com' ?>",
+        "logo": "<?= $appUrl ?: 'https://omtripandtravels.com' ?>/assets/images/logo.png",
+        "image": "<?= $appUrl ?: 'https://omtripandtravels.com' ?>/assets/images/og-default.jpg",
+        "telephone": "<?= $settings('phone', '+91 98262 58844') ?>",
+        "email": "<?= $settings('email', 'info@omtripandtravels.com') ?>",
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": "<?= $settings('address', 'Indore') ?>",
+            "streetAddress": "<?= $settings('address', '123, Scheme 54, Vijay Nagar, Indore') ?>",
             "addressLocality": "Indore",
             "addressRegion": "Madhya Pradesh",
             "postalCode": "<?= $settings('pincode', '452010') ?>",
             "addressCountry": "IN"
         },
-        "openingHours": "Mo-Su 00:00-23:59",
+        "areaServed": [
+            "Indore", "Ujjain", "Omkareshwar", "Maheshwar", "Mandu", "Bhopal", "Pachmarhi",
+            "Khatu Shyam Ji", "Sanwaliya Seth", "Chittorgarh", "Jaipur", "Udaipur", "Rajasthan", "Madhya Pradesh"
+        ],
+        "openingHours": "Mo-Su 06:00-22:00",
         "priceRange": "₹₹",
         "description": "<?= $settings('tagline', 'Urbania & Tempo Traveller Specialists in Indore') ?>"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "<?= htmlspecialchars($bizName) ?>",
+        "url": "<?= $appUrl ?: 'https://omtripandtravels.com' ?>"
     }
     </script>
 

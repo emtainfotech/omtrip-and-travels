@@ -1,0 +1,57 @@
+# robots.txt for OM Trip and Travels
+# https://omtripandtravels.com
+
+User-agent: *
+Allow: /
+Allow: /fleet
+Allow: /packages
+Allow: /airport-transfers
+Allow: /blog
+Allow: /about
+Allow: /contact
+Allow: /gallery
+Allow: /testimonials
+Allow: /faq
+Allow: /booking
+Allow: /assets/images/
+Allow: /assets/css/
+Allow: /assets/js/
+
+Disallow: /admin/
+Disallow: /api/
+Disallow: /app/
+Disallow: /bin/
+Disallow: /storage/
+Disallow: /vendor/
+
+# Google & Bing Search Crawlers
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+# AI Search & Discovery Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+Allow: /llms.txt
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Allow: /llms.txt
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Allow: /llms.txt
+Disallow: /admin/
+Disallow: /api/
+
+Sitemap: https://omtripandtravels.com/sitemap.xml

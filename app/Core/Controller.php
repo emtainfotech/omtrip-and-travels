@@ -81,6 +81,40 @@ abstract class Controller
         ];
     }
 
+    /**
+     * Load per-page SEO metadata from `pages_seo` with safe fallback defaults.
+     *
+     * @param string              $pageKey  Key in pages_seo table
+     * @param array<string,mixed> $defaults Fallback SEO values
+     * @return array<string,mixed>
+     */
+    protected function getPageSeo(string $pageKey, array $defaults = []): array
+    {
+        $seo = $defaults;
+        try {
+            if ($this->db->isConnected()) {
+                $row = $this->db->fetchOne("SELECT * FROM pages_seo WHERE page_key = ? LIMIT 1", [$pageKey]);
+                if ($row) {
+                    if (!empty($row['title']))            $seo['pageTitle']       = $row['title'];
+                    if (!empty($row['meta_description'])) $seo['metaDescription'] = $row['meta_description'];
+                    if (!empty($row['og_title']))         $seo['ogTitle']         = $row['og_title'];
+                    if (!empty($row['og_description']))   $seo['ogDescription']   = $row['og_description'];
+                    if (!empty($row['og_image']))         $seo['ogImage']         = $row['og_image'];
+                    if (!empty($row['schema_json']))      $seo['schemaMarkup']    = $row['schema_json'];
+                    if (!empty($row['canonical'])) {
+                        $appUrl = rtrim((string) env('APP_URL', ''), '/');
+                        if (!$appUrl || (!str_contains($appUrl, '127.0.0.1') && !str_contains($appUrl, 'localhost'))) {
+                            $seo['canonical'] = $row['canonical'];
+                        }
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            // Silently keep defaults if table/column is missing
+        }
+        return $seo;
+    }
+
     // -------------------------------------------------------------------------
     // Redirects
     // -------------------------------------------------------------------------

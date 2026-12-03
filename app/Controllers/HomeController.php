@@ -30,11 +30,18 @@ class HomeController extends Controller
         $waMsg        = str_replace('{page_url}', $appUrl . '/', $waMsgTpl);
         $waUrl        = 'https://wa.me/' . $wa . '?text=' . rawurlencode($waMsg);
 
-        $this->render('home/index', compact(
+        $seo = $this->getPageSeo('home', [
+            'pageTitle'       => 'OM Trip and Travels | Force Urbania, Maharaja Tempo Traveller & Cab Rental in Indore',
+            'metaDescription' => 'Book Force Urbania 17-Seater, Maharaja Tempo Traveller, Innova Crysta & Toyota Fortuner on rent in Indore. Tour packages for Ujjain, Omkareshwar, Khatu Shyam Ji, Sanwaliya Seth, Chittorgarh, Jaipur & Rajasthan.',
+            'metaKeywords'    => 'Force Urbania on rent Indore, Maharaja Tempo Traveller Indore, Tempo Traveller Indore, Indore to Ujjain taxi, Khatu Shyam Ji tour from Indore, Sanwaliya Seth darshan, Rajasthan tour package Indore, OM Trip and Travels',
+            'ogImage'         => $appUrl . '/assets/images/og-default.jpg',
+        ]);
+
+        $this->render('home/index', array_merge($seo, compact(
             'banners', 'featured', 'packages', 'testimonials',
             'blogs', 'faqs', 'categories', 'phone', 'wa',
             'waUrl', 'waMsgTpl', 'appUrl', 'settings'
-        ));
+        )));
     }
 }
 

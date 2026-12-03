@@ -1,0 +1,29 @@
+{
+  "name": "OM Trip and Travels — Indore Group Travel & Car Rental",
+  "short_name": "OM Trip",
+  "description": "Book Force Urbania, Maharaja Tempo Traveller, Innova Crysta & Fortuner on rent in Indore for MP & Rajasthan tours.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#f26522",
+  "background_color": "#18283e",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/assets/images/favicon.png",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/images/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/images/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
