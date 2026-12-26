@@ -30,23 +30,6 @@
         });
     }
 
-    // ---- Card Exterior / Interior Toggle (Home & Fleet Listing) ----
-    document.querySelectorAll('.card-view-toggle button').forEach(btn => {
-        btn.addEventListener('click', e => {
-            e.preventDefault();
-            e.stopPropagation();
-            const toggleGroup = btn.closest('.card-view-toggle');
-            const imgWrap = btn.closest('.mockup-card-img-wrap, .card-img-wrap');
-            const targetImg = imgWrap ? imgWrap.querySelector('img') : null;
-            if (!targetImg || !btn.dataset.src) return;
-
-            targetImg.src = btn.dataset.src;
-            targetImg.classList.toggle('is-interior', btn.dataset.view === 'interior');
-            toggleGroup.querySelectorAll('button').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-        });
-    });
-
     // ---- CSRF Token helper ----
     function getCsrf() {
         const field = document.querySelector('input[name="_csrf"]');

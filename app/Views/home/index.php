@@ -239,7 +239,6 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                     'badge' => 'Premium',
                     'badge_class' => 'badge-pill-orange',
                     'img' => '/assets/images/vehicles/urbania.png',
-                    'interior' => '/assets/images/vehicles/urbania-interior.png',
                     'specs' => [
                         ['icon' => 'bi-people-fill', 'text' => '17 Seats'],
                         ['icon' => 'bi-snow', 'text' => 'AC'],
@@ -252,7 +251,6 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                     'badge' => 'Royal Luxury',
                     'badge_class' => 'badge-pill-orange',
                     'img' => '/assets/images/vehicles/maharaja-tempo-traveller.png',
-                    'interior' => '/assets/images/vehicles/maharaja-tempo-traveller-interior.png',
                     'specs' => [
                         ['icon' => 'bi-stars', 'text' => '1x1 VIP Seats'],
                         ['icon' => 'bi-snow', 'text' => 'AC + LED Roof'],
@@ -265,7 +263,6 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                     'badge' => 'Group Favourite',
                     'badge_class' => 'badge-pill-amber',
                     'img' => '/assets/images/vehicles/tempo-traveller.png',
-                    'interior' => '/assets/images/vehicles/tempo-traveller-interior.png',
                     'specs' => [
                         ['icon' => 'bi-people-fill', 'text' => '12 / 17 Seats'],
                         ['icon' => 'bi-snow', 'text' => 'AC'],
@@ -278,7 +275,6 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                     'badge' => 'Family Choice',
                     'badge_class' => 'badge-pill-orange',
                     'img' => '/assets/images/vehicles/innova-crysta.png',
-                    'interior' => '/assets/images/vehicles/innova-crysta-interior.png',
                     'specs' => [
                         ['icon' => 'bi-people-fill', 'text' => '7 / 8 Seats'],
                         ['icon' => 'bi-snow', 'text' => 'AC'],
@@ -291,7 +287,6 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                     'badge' => 'Luxury',
                     'badge_class' => 'badge-pill-amber',
                     'img' => '/assets/images/vehicles/fortuner.png',
-                    'interior' => '/assets/images/vehicles/fortuner-interior.png',
                     'specs' => [
                         ['icon' => 'bi-people-fill', 'text' => '7 Seats'],
                         ['icon' => 'bi-snow', 'text' => 'AC'],
@@ -307,18 +302,12 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                 $vWaUrl = "https://wa.me/{$wa}?text=" . rawurlencode($vWaMsg);
                 $pubPath = defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public');
                 $imgVer = file_exists($pubPath . $meta['img']) ? filemtime($pubPath . $meta['img']) : time();
-                $intVer = file_exists($pubPath . $meta['interior']) ? filemtime($pubPath . $meta['interior']) : time();
                 $extSrc = $meta['img'] . '?v=' . $imgVer;
-                $intSrc = $meta['interior'] . '?v=' . $intVer;
             ?>
             <div class="col">
                 <div class="card mockup-vehicle-card h-100">
                     <div class="mockup-card-img-wrap">
                         <span class="mockup-corner-badge <?= $meta['badge_class'] ?>"><?= $meta['badge'] ?></span>
-                        <div class="card-view-toggle" role="group" aria-label="View exterior or interior">
-                            <button type="button" class="active" data-view="exterior" data-src="<?= htmlspecialchars($extSrc) ?>">Exterior</button>
-                            <button type="button" data-view="interior" data-src="<?= htmlspecialchars($intSrc) ?>">Interior</button>
-                        </div>
                         <a href="<?= $vPage ?>" class="w-100 h-100 d-flex align-items-center justify-content-center">
                             <img src="<?= htmlspecialchars($extSrc) ?>" alt="<?= htmlspecialchars($meta['name']) ?>" class="vehicle-mockup-img" loading="lazy">
                         </a>

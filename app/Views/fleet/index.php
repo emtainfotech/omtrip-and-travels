@@ -66,13 +66,6 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919826258844');
     <?php else: ?>
     <div class="row g-4">
         <?php
-        $interiorMap = [
-            'force-urbania'            => '/assets/images/vehicles/urbania-interior.png',
-            'maharaja-tempo-traveller' => '/assets/images/vehicles/maharaja-tempo-traveller-interior.png',
-            'tempo-traveller'          => '/assets/images/vehicles/tempo-traveller-interior.png',
-            'innova-crysta'            => '/assets/images/vehicles/innova-crysta-interior.png',
-            'toyota-fortuner'          => '/assets/images/vehicles/fortuner-interior.png',
-        ];
         foreach ($vehicles as $v):
             $vUrl = '/fleet/' . htmlspecialchars($v['slug']);
             $vPageUrl = $appUrl . $vUrl;
@@ -89,17 +82,11 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919826258844');
                     $vImg = $v['primary_image'] ?: '/assets/images/vehicles/urbania.png';
                     $vImgVer = file_exists($pubPath . $vImg) ? filemtime($pubPath . $vImg) : time();
                     $extSrc = $vImg . '?v=' . $vImgVer;
-                    $vInt = $interiorMap[$v['slug']] ?? '';
-                    $intSrc = $vInt ? ($vInt . '?v=' . (file_exists($pubPath . $vInt) ? filemtime($pubPath . $vInt) : $vImgVer)) : '';
                     ?>
-                    <img src="<?= htmlspecialchars($extSrc) ?>" alt="<?= htmlspecialchars($v['name']) ?>" class="vehicle-card-img" loading="lazy" onerror="this.src='/assets/images/vehicles/urbania.png'">
-                    <?php if ($intSrc): ?>
-                    <div class="card-view-toggle" role="group" aria-label="View exterior or interior">
-                        <button type="button" class="active" data-view="exterior" data-src="<?= htmlspecialchars($extSrc) ?>">Exterior</button>
-                        <button type="button" data-view="interior" data-src="<?= htmlspecialchars($intSrc) ?>">Interior</button>
-                    </div>
-                    <?php endif; ?>
-                    <span class="badge-seats" style="top: auto; bottom: 10px;"><i class="bi bi-people-fill me-1"></i><?= (int)$v['seats'] ?> Seater</span>
+                    <a href="<?= $vUrl ?>" class="w-100 h-100 d-flex align-items-center justify-content-center">
+                        <img src="<?= htmlspecialchars($extSrc) ?>" alt="<?= htmlspecialchars($v['name']) ?>" class="vehicle-card-img" loading="lazy" onerror="this.src='/assets/images/vehicles/urbania.png'">
+                    </a>
+                    <span class="badge-seats"><i class="bi bi-people-fill me-1"></i><?= (int)$v['seats'] ?> Seater</span>
                     <span class="badge-category"><?= htmlspecialchars($v['category_name']) ?></span>
                 </div>
                 <div class="card-body d-flex flex-column">

@@ -32,20 +32,23 @@ $insImg    = $pdo->prepare("INSERT INTO vehicle_images (vehicle_id, image_path, 
 $galleryMap = [
     'force-urbania' => [
         ['/assets/images/vehicles/urbania.png',           'Force Urbania White Exterior View', 1, 1],
-        ['/assets/images/vehicles/urbania-interior.png',  'Force Urbania Luxury Passenger Cabin Interior', 2, 0],
-        ['/assets/images/vehicles/urbania-seats.png',     'Force Urbania Individual Reclining Seats', 3, 0],
-        ['/assets/images/vehicles/urbania-dashboard.png', 'Force Urbania Cockpit & Dashboard', 4, 0],
+        ['/assets/images/vehicles/urbania-scenic.png',    'Force Urbania White Luxury Coach Real Exterior', 2, 0],
+        ['/assets/images/vehicles/urbania-interior.png',  'Force Urbania Luxury Passenger Cabin Interior', 3, 0],
+        ['/assets/images/vehicles/urbania-seats.png',     'Force Urbania Individual Reclining Seats', 4, 0],
+        ['/assets/images/vehicles/urbania-dashboard.png', 'Force Urbania Cockpit & Dashboard', 5, 0],
     ],
     'maharaja-tempo-traveller' => [
         ['/assets/images/vehicles/maharaja-tempo-traveller.png',            'Maharaja Tempo Traveller White Exterior', 1, 1],
-        ['/assets/images/vehicles/maharaja-tempo-traveller-interior.png',   'Maharaja 1x1 VIP Captain Seats & LED Cabin Interior', 2, 0],
-        ['/assets/images/vehicles/maharaja-tempo-traveller-interior-2.png', 'Maharaja Tempo Traveller Pushback Seats View', 3, 0],
-        ['/assets/images/vehicles/tempo-traveller-dashboard.png',           'Maharaja Tempo Traveller Driver Cockpit', 4, 0],
+        ['/assets/images/vehicles/maharaja-scenic.png',                     'Maharaja Tempo Traveller Luxury Coach Scenic View', 2, 0],
+        ['/assets/images/vehicles/maharaja-tempo-traveller-interior.png',   'Maharaja 1x1 VIP Captain Seats & LED Cabin Interior', 3, 0],
+        ['/assets/images/vehicles/maharaja-tempo-traveller-interior-2.png', 'Maharaja Tempo Traveller Pushback Seats View', 4, 0],
+        ['/assets/images/vehicles/tempo-traveller-dashboard.png',           'Maharaja Tempo Traveller Driver Cockpit', 5, 0],
     ],
     'tempo-traveller' => [
         ['/assets/images/vehicles/tempo-traveller.png',           'Force Tempo Traveller White Exterior View', 1, 1],
-        ['/assets/images/vehicles/tempo-traveller-interior.png',  'Tempo Traveller Pushback Passenger Seats Interior', 2, 0],
-        ['/assets/images/vehicles/tempo-traveller-dashboard.png', 'Tempo Traveller Front Cockpit & AC Dashboard', 3, 0],
+        ['/assets/images/vehicles/tempo-scenic.png',              'Force Tempo Traveller N Highway Tour View', 2, 0],
+        ['/assets/images/vehicles/tempo-traveller-interior.png',  'Tempo Traveller Pushback Passenger Seats Interior', 3, 0],
+        ['/assets/images/vehicles/tempo-traveller-dashboard.png', 'Tempo Traveller Front Cockpit & AC Dashboard', 4, 0],
     ],
     'innova-crysta' => [
         ['/assets/images/vehicles/innova-crysta.png',           'Toyota Innova Crysta Super White Exterior View', 1, 1],
@@ -82,6 +85,9 @@ $interiorGallery = [
     ['Tempo Traveller Comfortable Pushback Seating', '/assets/images/vehicles/tempo-traveller-interior.png', 'Tempo Traveller Passenger Cabin Interior', 'Fleet Interior', 15],
     ['Toyota Innova Crysta Premium Captain Seats', '/assets/images/vehicles/innova-crysta-interior.png', 'Innova Crysta Cabin Interior', 'Fleet Interior', 16],
     ['Toyota Fortuner Plush Leather Interior', '/assets/images/vehicles/fortuner-interior.png', 'Toyota Fortuner Rear & Cabin Interior', 'Fleet Interior', 17],
+    ['Force Urbania Modified Luxury Executive Exterior', '/assets/images/vehicles/urbania-scenic.png', 'White Force Urbania Luxury Exterior', 'Our Fleet', 18],
+    ['Maharaja Luxury AC Coach on Outstation Tour', '/assets/images/vehicles/maharaja-scenic.png', 'White Maharaja Tempo Traveller Scenic Tour', 'Our Fleet', 19],
+    ['Force Tempo Traveller N Highway Tour', '/assets/images/vehicles/tempo-scenic.png', 'White Force Tempo Traveller Riverfront Highway', 'Our Fleet', 20],
 ];
 
 $chkGal = $pdo->prepare("SELECT id FROM gallery_items WHERE image_path = ? LIMIT 1");

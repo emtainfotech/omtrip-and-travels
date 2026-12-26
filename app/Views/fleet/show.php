@@ -38,9 +38,10 @@
                 <?php foreach ($images as $idx => $img):
                     $tVer = file_exists($pubPath . $img['image_path']) ? filemtime($pubPath . $img['image_path']) : time();
                     $tSrc = $img['image_path'] . '?v=' . $tVer;
-                    $isInt = (stripos($img['image_path'], 'interior') !== false || stripos($img['image_path'], 'seats') !== false || stripos($img['image_path'], 'dashboard') !== false);
+                    $isInt = (stripos($img['image_path'], 'interior') !== false || stripos($img['image_path'], 'seats') !== false || stripos($img['image_path'], 'dashboard') !== false || stripos($img['image_path'], 'scenic') !== false);
                     $lbl = 'Exterior';
-                    if (stripos($img['image_path'], 'dashboard') !== false) $lbl = 'Dashboard';
+                    if (stripos($img['image_path'], 'scenic') !== false) $lbl = 'On Road';
+                    elseif (stripos($img['image_path'], 'dashboard') !== false) $lbl = 'Dashboard';
                     elseif (stripos($img['image_path'], 'seats') !== false) $lbl = 'Seats';
                     elseif (stripos($img['image_path'], 'interior-2') !== false) $lbl = 'Cabin 2';
                     elseif (stripos($img['image_path'], 'interior') !== false) $lbl = 'Interior';
