@@ -15,18 +15,37 @@
 
     // ---- Hero Slider (Bootstrap Carousel already handles via data attrs) ----
 
-    // ---- Vehicle Gallery Thumbnails ----
+    // ---- Vehicle Gallery Thumbnails (Detail Page) ----
     const mainImg = document.getElementById('vehicle-main-img');
-    const thumbs  = document.querySelectorAll('.vehicle-gallery-thumbs img');
+    const thumbs  = document.querySelectorAll('.vehicle-gallery-thumbs .thumb-item, .vehicle-gallery-thumbs img');
     if (mainImg && thumbs.length) {
         thumbs.forEach(thumb => {
             thumb.addEventListener('click', () => {
-                mainImg.src = thumb.dataset.full || thumb.src;
+                const fullSrc = thumb.dataset.full || thumb.querySelector('img')?.src || thumb.src;
+                mainImg.src = fullSrc;
+                mainImg.classList.toggle('is-interior', thumb.dataset.type === 'interior');
                 thumbs.forEach(t => t.classList.remove('active'));
                 thumb.classList.add('active');
             });
         });
     }
+
+    // ---- Card Exterior / Interior Toggle (Home & Fleet Listing) ----
+    document.querySelectorAll('.card-view-toggle button').forEach(btn => {
+        btn.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            const toggleGroup = btn.closest('.card-view-toggle');
+            const imgWrap = btn.closest('.mockup-card-img-wrap, .card-img-wrap');
+            const targetImg = imgWrap ? imgWrap.querySelector('img') : null;
+            if (!targetImg || !btn.dataset.src) return;
+
+            targetImg.src = btn.dataset.src;
+            targetImg.classList.toggle('is-interior', btn.dataset.view === 'interior');
+            toggleGroup.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
 
     // ---- CSRF Token helper ----
     function getCsrf() {

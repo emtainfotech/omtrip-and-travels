@@ -134,7 +134,7 @@ $pagesSeo = [
         'canonical'        => "{$baseUrl}/fleet",
         'og_title'         => 'Our Vehicle Fleet in Indore | OM Trip and Travels',
         'og_description'   => 'Explore 17-Seater Force Urbania, Maharaja Tempo Traveller, Innova Crysta & Fortuner available for rent in Indore.',
-        'og_image'         => "{$baseUrl}/assets/images/vehicles/urbania-white.jpg",
+        'og_image'         => "{$baseUrl}/assets/images/vehicles/urbania.png",
     ],
     [
         'page_key'         => 'packages',
@@ -188,7 +188,7 @@ $pagesSeo = [
         'canonical'        => "{$baseUrl}/gallery",
         'og_title'         => 'Photo Gallery | OM Trip and Travels Indore',
         'og_description'   => 'Browse our modern fleet and spiritual & heritage destination photos.',
-        'og_image'         => "{$baseUrl}/assets/images/vehicles/urbania-white.jpg",
+        'og_image'         => "{$baseUrl}/assets/images/vehicles/urbania.png",
     ],
     [
         'page_key'         => 'testimonials',

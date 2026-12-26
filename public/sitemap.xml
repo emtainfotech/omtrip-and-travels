@@ -3,159 +3,159 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://omtripandtravels.com/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/packages</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/airport-transfers</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/booking</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/contact</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/about</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/gallery</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/testimonials</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/faq</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/blog</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/privacy</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.30</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/terms</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.30</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet?category=urbania</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet?category=tempo-traveller</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet?category=suv</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet?category=sedan</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet?category=others</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet/force-urbania</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
-      <image:loc>https://omtripandtravels.com/assets/images/vehicles/urbania-white.jpg</image:loc>
+      <image:loc>https://omtripandtravels.com/assets/images/vehicles/urbania.png</image:loc>
       <image:title>Force Urbania on Rent in Indore - OM Trip and Travels</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet/tempo-traveller</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
-      <image:loc>https://omtripandtravels.com/assets/images/vehicles/tempo-traveller.jpg</image:loc>
+      <image:loc>https://omtripandtravels.com/assets/images/vehicles/tempo-traveller.png</image:loc>
       <image:title>Tempo Traveller on Rent in Indore - OM Trip and Travels</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet/maharaja-tempo-traveller</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
-      <image:loc>https://omtripandtravels.com/assets/images/vehicles/maharaja-tempo-traveller.jpg</image:loc>
+      <image:loc>https://omtripandtravels.com/assets/images/vehicles/maharaja-tempo-traveller.png</image:loc>
       <image:title>Maharaja Tempo Traveller on Rent in Indore - OM Trip and Travels</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet/innova-crysta</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
-      <image:loc>https://omtripandtravels.com/assets/images/vehicles/innova-crysta.jpg</image:loc>
+      <image:loc>https://omtripandtravels.com/assets/images/vehicles/innova-crysta.png</image:loc>
       <image:title>Innova Crysta on Rent in Indore - OM Trip and Travels</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet/toyota-fortuner</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
-      <image:loc>https://omtripandtravels.com/assets/images/vehicles/fortuner.jpg</image:loc>
+      <image:loc>https://omtripandtravels.com/assets/images/vehicles/fortuner.png</image:loc>
       <image:title>Toyota Fortuner on Rent in Indore - OM Trip and Travels</image:title>
     </image:image>
   </url>
@@ -295,7 +295,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <image:image>
-      <image:loc>https://omtripandtravels.com/assets/images/vehicles/urbania-white.jpg</image:loc>
+      <image:loc>https://omtripandtravels.com/assets/images/vehicles/urbania.png</image:loc>
       <image:title>Why Force Urbania is the Ultimate Luxury Van for Group Travel in MP</image:title>
     </image:image>
   </url>

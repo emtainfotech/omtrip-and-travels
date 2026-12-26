@@ -22,24 +22,36 @@
             <!-- Main Image -->
             <div class="vehicle-gallery-main mb-3 shadow-sm">
                 <?php
-                $vImg = $vehicle['primary_image'] ?: '/assets/images/vehicles/urbania-white.jpg';
-                $vImgLocal = (defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public')) . $vImg;
-                $vImgVer = file_exists($vImgLocal) ? filemtime($vImgLocal) : time();
+                $pubPath = defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public');
+                $vImg = $vehicle['primary_image'] ?: '/assets/images/vehicles/urbania.png';
+                $vImgVer = file_exists($pubPath . $vImg) ? filemtime($pubPath . $vImg) : time();
                 ?>
                 <img id="vehicle-main-img"
                      src="<?= htmlspecialchars($vImg) ?>?v=<?= $vImgVer ?>"
                      alt="<?= htmlspecialchars($vehicle['name']) ?>"
-                     onerror="this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80'">
+                     onerror="this.src='/assets/images/vehicles/urbania.png'">
             </div>
 
-            <!-- Thumbnails if multiple images exist -->
+            <!-- Thumbnails (Exterior + Interior + Dashboard) -->
             <?php if (!empty($images) && count($images) > 1): ?>
             <div class="vehicle-gallery-thumbs mb-4">
-                <?php foreach ($images as $idx => $img): ?>
-                <img src="<?= htmlspecialchars($img['image_path']) ?>"
-                     data-full="<?= htmlspecialchars($img['image_path']) ?>"
-                     alt="<?= htmlspecialchars($img['alt_text'] ?: $vehicle['name']) ?>"
-                     class="<?= $idx === 0 ? 'active' : '' ?>">
+                <?php foreach ($images as $idx => $img):
+                    $tVer = file_exists($pubPath . $img['image_path']) ? filemtime($pubPath . $img['image_path']) : time();
+                    $tSrc = $img['image_path'] . '?v=' . $tVer;
+                    $isInt = (stripos($img['image_path'], 'interior') !== false || stripos($img['image_path'], 'seats') !== false || stripos($img['image_path'], 'dashboard') !== false);
+                    $lbl = 'Exterior';
+                    if (stripos($img['image_path'], 'dashboard') !== false) $lbl = 'Dashboard';
+                    elseif (stripos($img['image_path'], 'seats') !== false) $lbl = 'Seats';
+                    elseif (stripos($img['image_path'], 'interior-2') !== false) $lbl = 'Cabin 2';
+                    elseif (stripos($img['image_path'], 'interior') !== false) $lbl = 'Interior';
+                ?>
+                <div class="thumb-item <?= $idx === 0 ? 'active' : '' ?>"
+                     data-full="<?= htmlspecialchars($tSrc) ?>"
+                     data-type="<?= $isInt ? 'interior' : 'exterior' ?>">
+                    <img src="<?= htmlspecialchars($tSrc) ?>"
+                         alt="<?= htmlspecialchars($img['alt_text'] ?: $vehicle['name']) ?>">
+                    <span class="thumb-label"><?= $lbl ?></span>
+                </div>
                 <?php endforeach; ?>
             </div>
             <?php endif; ?>

@@ -42,7 +42,7 @@
         <div class="col-lg-3 col-md-4 col-sm-6">
             <div class="gallery-item shadow-sm">
                 <?php
-                $gImg = $item['image_path'] ?: '/assets/images/vehicles/urbania-white.jpg';
+                $gImg = $item['image_path'] ?: '/assets/images/vehicles/urbania.png';
                 $gLocal = (defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public')) . $gImg;
                 $gVer = file_exists($gLocal) ? filemtime($gLocal) : time();
                 $gImgSrc = (strpos($gImg, 'http') === 0) ? $gImg : ($gImg . '?v=' . $gVer);
