@@ -6,7 +6,7 @@
 Options -Indexes
 
 # 2. Block direct HTTP access to sensitive files and source directories
-<FilesMatch "^\.env|composer\.(json|lock)|\.git">
+<FilesMatch "^\.env|composer\.(json|lock)|router\.php|\.git">
     Order allow,deny
     Deny from all
 </FilesMatch>
@@ -15,7 +15,7 @@ Options -Indexes
     RewriteEngine On
 
     # Block access to internal directories from browser
-    RewriteRule ^(app|database|storage|vendor)(\/|$) - [F,L]
+    RewriteRule ^(app|bin|database|storage|vendor)(\/|$) - [F,L]
 
     # Force HTTPS (Hostinger SSL)
     RewriteCond %{HTTPS} off
