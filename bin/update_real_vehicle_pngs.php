@@ -9,12 +9,15 @@ $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 
 $catStmt = $pdo->prepare("SELECT id FROM vehicle_categories WHERE slug = ? LIMIT 1");
+$catStmt->execute(['urbania']);
+$urbCatId = (int)($catStmt->fetchColumn() ?: 1);
+$pdo->exec("UPDATE vehicle_categories SET is_active = 1 WHERE slug = 'urbania'");
 $catStmt->execute(['tempo-traveller']);
 $ttCatId = (int)($catStmt->fetchColumn() ?: 2);
 $catStmt->execute(['suv']);
 $suvCatId = (int)($catStmt->fetchColumn() ?: 3);
 
-// Remove old legacy vehicles (Force Urbania, Maharaja Tempo Traveller, classic 12/17 Tempo Traveller)
+// Remove old legacy vehicles (classic Force Urbania, Maharaja Tempo Traveller, classic 12/17 Tempo Traveller)
 $legacySlugs = ['force-urbania', 'maharaja-tempo-traveller', 'tempo-traveller'];
 $findLegacy = $pdo->prepare("SELECT id FROM vehicles WHERE slug = ? LIMIT 1");
 foreach ($legacySlugs as $lSlug) {
@@ -28,8 +31,23 @@ foreach ($legacySlugs as $lSlug) {
     }
 }
 
-// Active 5 fleet vehicles aligned with Downloads.rar
+// Active 6 fleet vehicles (Force Urbania Maharaja + 5 Downloads.rar vehicles)
 $vehiclesSpec = [
+    [
+        'slug'        => 'force-urbania-maharaja',
+        'category_id' => $urbCatId,
+        'name'        => 'Force Urbania Maharaja',
+        'seats'       => 12,
+        'luggage'     => '12-16 Suitcases + Wide Rear Boot',
+        'short_desc'  => 'Luxury 1x1 captain-seat Force Urbania Maharaja (7 to 16 pax config) with quiet monocoque cabin, roof-mounted individual AC vents and USB ports.',
+        'desc'        => '<p>The Force Urbania Maharaja steps up from standard SUVs and Tempo Travellers when your group wants lounge-style cabin space, quiet highway cruising, and individual reclining captain seats. Built on Force Motors\' modern monocoque platform powered by the 2,596 cc FM2.6CR diesel engine (114 bhp, 350 Nm torque), it climbs ghat roads smoothly while keeping noise and vibration low.</p><ul><li><strong>Flexible Seating (7 to 16 Guests):</strong> Wide 1x1 Maharaja pushback recliners with armrests, calf comfort and clear aisle walk-through.</li><li><strong>Safety &amp; Ride Quality:</strong> All-wheel disc brakes with ABS &amp; EBD, dual airbags, reverse parking assist, and independent front suspension.</li><li><strong>Cabin Comfort:</strong> High-capacity roof-mounted AC with individual louvers per seat, USB charging ports, warm LED ambient ceiling lighting, privacy curtains and Smart LED TV/music setup.</li></ul><p>Ideal for family holidays, Mahakaleshwar &amp; Omkareshwar pilgrimages, Jaipur/Udaipur heritage tours, weddings and corporate executive movement from Indore.</p>',
+        'features'    => ['1x1 Maharaja Captain Seats', 'Roof AC + Individual Vents', 'Monocoque Quiet Cabin', 'ABS + EBD & 4-Wheel Disc', 'USB Charging at Seats', 'LED Ambient Cabin & TV'],
+        'ideal_for'   => ['VIP Family Holidays', 'Pilgrimages (Ujjain / Rajasthan)', 'Weddings & Baraat Guests', 'Corporate Executive Tours'],
+        'primary_img' => '/assets/images/fleet/urbania-maharaja/urbania-maharaja-at-mahakaleshwar-temple.jpg',
+        'sort_order'  => 1,
+        'meta_title'  => 'Force Urbania Maharaja Luxury Van on Rent in Indore | OM Trip and Travels',
+        'meta_desc'   => 'Hire Force Urbania Maharaja (7 to 16 pax 1x1 VIP cabin) in Indore with monocoque ride, individual AC vents and experienced driver for Ujjain, Rajasthan and wedding tours.',
+    ],
     [
         'slug'        => '14-seater-tempo-traveller',
         'category_id' => $ttCatId,
@@ -41,7 +59,7 @@ $vehiclesSpec = [
         'features'    => ['14+1 Pushback Seats', 'Powerful Dual AC', 'USB Charging Ports', 'Individual AC Vents', 'Music System', 'Ample Luggage Space'],
         'ideal_for'   => ['Mahakaleshwar & Omkareshwar', 'Khatu Shyam & Jaipur', 'Family Tours', 'Pachmarhi Getaways'],
         'primary_img' => '/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg',
-        'sort_order'  => 1,
+        'sort_order'  => 2,
         'meta_title'  => '14+1 Seater Tempo Traveller on Rent in Indore | OM Trip and Travels',
         'meta_desc'   => 'Book OM Trip and Travels 14+1 Seater AC Tempo Traveller in Indore with pushback seats for Ujjain, Omkareshwar, Khatu Shyam Ji and Jaipur tours.',
     ],
@@ -56,7 +74,7 @@ $vehiclesSpec = [
         'features'    => ['16+1 Reclining Seats', 'High-Roof Cabin', 'Individual AC Vents', 'Overhead Storage', 'Premium Audio System', 'GPS Tracked'],
         'ideal_for'   => ['Group Tours', 'Mathura & Agra Circuit', 'Wedding Guest Transfers', 'Corporate Offsites'],
         'primary_img' => '/assets/images/fleet/16-seater/buland-darwaza-traveller-adventure.jpg',
-        'sort_order'  => 2,
+        'sort_order'  => 3,
         'meta_title'  => '16+1 Seater Tempo Traveller on Rent in Indore | OM Trip and Travels',
         'meta_desc'   => 'Hire 16+1 Seater AC Tempo Traveller in Indore for group tours, college trips, weddings and all-India highway travel.',
     ],
@@ -71,7 +89,7 @@ $vehiclesSpec = [
         'features'    => ['25+1 Coach Seating', 'High-Capacity AC', 'Overhead Luggage Racks', 'Wooden Finish Flooring', 'Music & Mic System', 'Long-Route Suspension'],
         'ideal_for'   => ['Large Wedding Baraat', 'Corporate Group Tours', 'College Excursions', 'Long All-India Yatras'],
         'primary_img' => '/assets/images/fleet/25-seater/ladakh-journey-with-om-traveller.jpg',
-        'sort_order'  => 3,
+        'sort_order'  => 4,
         'meta_title'  => '25+1 Seater Tempo Traveller & Mini Bus on Rent in Indore | OM Trip and Travels',
         'meta_desc'   => 'Book 25+1 Seater AC Tempo Traveller coach in Indore for weddings, corporate outings, pilgrimages and long group tours.',
     ],
@@ -86,7 +104,7 @@ $vehiclesSpec = [
         'features'    => ['7 / 8 Seats', 'Dual-Zone AC', 'Captain Seats', 'Touchscreen Infotainment', 'GPS Tracked'],
         'ideal_for'   => ['Family Travel', 'Outstation Trips', 'Business Travel', 'Airport Taxi'],
         'primary_img' => '/assets/images/vehicles/innova-crysta.png',
-        'sort_order'  => 4,
+        'sort_order'  => 5,
         'meta_title'  => 'Toyota Innova Crysta on Rent in Indore | OM Trip and Travels',
         'meta_desc'   => 'Book white Toyota Innova Crysta with captain seats in Indore for airport pickups, Ujjain darshan, corporate travel and family trips.',
     ],
@@ -101,7 +119,7 @@ $vehiclesSpec = [
         'features'    => ['7 Seats', 'Dual-Zone Climate Control', 'Tan Leather Interior', '4WD Capability', 'Premium Infotainment'],
         'ideal_for'   => ['VIP Travel', 'Weddings', 'Corporate & Long Tours', 'Airport VIP'],
         'primary_img' => '/assets/images/vehicles/fortuner.png',
-        'sort_order'  => 5,
+        'sort_order'  => 6,
         'meta_title'  => 'Toyota Fortuner Luxury SUV Rental in Indore | OM Trip and Travels',
         'meta_desc'   => 'Hire white Toyota Fortuner SUV in Indore for weddings, VIP guests, corporate executives and outstation road trips.',
     ],
@@ -156,6 +174,16 @@ $pdo->exec("DELETE FROM vehicle_images");
 $insImg = $pdo->prepare("INSERT INTO vehicle_images (vehicle_id, image_path, alt_text, sort_order, is_primary) VALUES (?, ?, ?, ?, ?)");
 
 $galleryMap = [
+    'force-urbania-maharaja' => [
+        ['/assets/images/fleet/urbania-maharaja/urbania-maharaja-at-mahakaleshwar-temple.jpg',     'Force Urbania Maharaja at Mahakaleshwar Temple Ujjain', 1],
+        ['/assets/images/fleet/urbania-maharaja/jaipur-sunset-urbania-by-hawa-mahal.jpg',          'Force Urbania Maharaja at Hawa Mahal Jaipur', 2],
+        ['/assets/images/fleet/urbania-maharaja/sunset-urbania-by-udaipur-lake.jpg',               'Force Urbania Maharaja by Udaipur Lake Pichola', 3],
+        ['/assets/images/fleet/urbania-maharaja/omkareshwar-sunset-urbania-van.jpg',               'Force Urbania Maharaja at Omkareshwar Narmada Ghat', 4],
+        ['/assets/images/fleet/urbania-maharaja/urbania-van-at-sanchi-stupa.jpg',                  'Force Urbania Maharaja at Sanchi Stupa', 5],
+        ['/assets/images/fleet/urbania-maharaja/luxury-urbania-maharaja-van-interior.jpg',         'Force Urbania Maharaja Open Door Luxury Captain Seats Cabin', 6],
+        ['/assets/images/fleet/urbania-maharaja/luxury-minibus-interior-with-om-branding.jpg',     'Force Urbania Maharaja 1x1 Recliner Interior with OM Branding', 7],
+        ['/assets/images/fleet/urbania-maharaja/luxury-van-interior-with-travel-signage.jpg',      'Force Urbania Maharaja Overhead Storage and Individual AC Vents', 8],
+    ],
     '14-seater-tempo-traveller' => [
         ['/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg',      'OM Traveller 14+1 Seater at Mahakaleshwar Temple Ujjain', 1],
         ['/assets/images/fleet/14-seater/omkareshwar-sunset-traveller-advertisement.jpg', '14+1 Tempo Traveller Omkareshwar Sunset Tour', 2],
@@ -214,7 +242,15 @@ foreach ($galleryMap as $slug => $imgs) {
 }
 echo "Inserted {$totalInserted} vehicle_images rows across " . count($galleryMap) . " vehicles.\n";
 
-// Keep Urbania category inactive so it doesn't show empty filter pill on /fleet
-$pdo->exec("UPDATE vehicle_categories SET is_active = 0 WHERE slug = 'urbania'");
-$pdo->exec("DELETE FROM gallery_items WHERE image_path LIKE '%urbania%' OR image_path LIKE '%maharaja-tempo%' OR image_path LIKE '%tempo-scenic%' OR image_path LIKE '%/tempo-traveller%'");
-echo "Cleaned legacy categories and gallery entries.\n";
+// Add Urbania Maharaja gallery items cleanly without wiping existing valid entries
+$pdo->exec("DELETE FROM gallery_items WHERE image_path LIKE '%/tempo-traveller%' OR image_path LIKE '%/maharaja-tempo%' OR image_path LIKE '%/vehicles/urbania%' OR image_path LIKE '%/urbania-maharaja/%'");
+$chkGal = $pdo->prepare("SELECT id FROM gallery_items WHERE image_path = ? LIMIT 1");
+$insGal = $pdo->prepare("INSERT INTO gallery_items (title, image_path, alt_text, category, sort_order, is_active) VALUES (?, ?, ?, ?, ?, 1)");
+$gSort = 5;
+foreach ($galleryMap['force-urbania-maharaja'] as [$gPath, $gAlt, $_]) {
+    $chkGal->execute([$gPath]);
+    if (!$chkGal->fetchColumn()) {
+        $insGal->execute([$gAlt, $gPath, $gAlt, 'Urbania Maharaja', $gSort++]);
+    }
+}
+echo "Synced Urbania category, Force Urbania Maharaja (8 photos) and gallery entries.\n";

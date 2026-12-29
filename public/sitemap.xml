@@ -80,6 +80,12 @@
     <priority>0.30</priority>
   </url>
   <url>
+    <loc>https://omtripandtravels.com/fleet?category=urbania</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://omtripandtravels.com/fleet?category=tempo-traveller</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -102,6 +108,44 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://omtripandtravels.com/fleet/force-urbania-maharaja</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://omtripandtravels.com/assets/images/fleet/urbania-maharaja/urbania-maharaja-at-mahakaleshwar-temple.jpg</image:loc>
+      <image:title>Force Urbania Maharaja on Rent in Indore - OM Trip and Travels</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://omtripandtravels.com/assets/images/fleet/urbania-maharaja/jaipur-sunset-urbania-by-hawa-mahal.jpg</image:loc>
+      <image:title>Force Urbania Maharaja at Hawa Mahal Jaipur</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://omtripandtravels.com/assets/images/fleet/urbania-maharaja/sunset-urbania-by-udaipur-lake.jpg</image:loc>
+      <image:title>Force Urbania Maharaja by Udaipur Lake Pichola</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://omtripandtravels.com/assets/images/fleet/urbania-maharaja/omkareshwar-sunset-urbania-van.jpg</image:loc>
+      <image:title>Force Urbania Maharaja at Omkareshwar Narmada Ghat</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://omtripandtravels.com/assets/images/fleet/urbania-maharaja/urbania-van-at-sanchi-stupa.jpg</image:loc>
+      <image:title>Force Urbania Maharaja at Sanchi Stupa</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://omtripandtravels.com/assets/images/fleet/urbania-maharaja/luxury-urbania-maharaja-van-interior.jpg</image:loc>
+      <image:title>Force Urbania Maharaja Open Door Luxury Captain Seats Cabin</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://omtripandtravels.com/assets/images/fleet/urbania-maharaja/luxury-minibus-interior-with-om-branding.jpg</image:loc>
+      <image:title>Force Urbania Maharaja 1x1 Recliner Interior with OM Branding</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://omtripandtravels.com/assets/images/fleet/urbania-maharaja/luxury-van-interior-with-travel-signage.jpg</image:loc>
+      <image:title>Force Urbania Maharaja Overhead Storage and Individual AC Vents</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet/14-seater-tempo-traveller</loc>

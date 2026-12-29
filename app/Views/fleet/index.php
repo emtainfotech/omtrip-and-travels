@@ -41,6 +41,7 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926900522');
                 <select name="seats" id="seatSelect" class="form-select form-select-sm" onchange="this.form.submit()">
                     <option value="0">All Seating Capacities</option>
                     <option value="7"  <?= $seats === 7 ? 'selected' : '' ?>>7 Seater (Innova / Fortuner)</option>
+                    <option value="12" <?= $seats === 12 ? 'selected' : '' ?>>7&ndash;16 Seater (Force Urbania Maharaja)</option>
                     <option value="14" <?= $seats === 14 ? 'selected' : '' ?>>14+1 Seater (Tempo Traveller)</option>
                     <option value="16" <?= $seats === 16 ? 'selected' : '' ?>>16+1 Seater (Tempo Traveller)</option>
                     <option value="25" <?= $seats === 25 ? 'selected' : '' ?>>25+1 Seater (Group Coach)</option>

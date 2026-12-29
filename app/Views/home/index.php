@@ -233,20 +233,18 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
 
         <?php
         $badgeMap = [
-            'force-urbania'              => ['Premium',         'badge-pill-orange'],
-            'maharaja-tempo-traveller'   => ['Royal Luxury',    'badge-pill-orange'],
+            'force-urbania-maharaja'     => ['Luxury 1x1 VIP',  'badge-pill-orange'],
             '14-seater-tempo-traveller'  => ['14+1 Seater',     'badge-pill-amber'],
             '16-seater-tempo-traveller'  => ['16+1 Seater',     'badge-pill-orange'],
             '25-seater-tempo-traveller'  => ['25+1 Coach',      'badge-pill-amber'],
             'innova-crysta'              => ['Family Choice',   'badge-pill-orange'],
             'toyota-fortuner'            => ['Luxury SUV',      'badge-pill-amber'],
-            'tempo-traveller'            => ['Group Favourite', 'badge-pill-amber'],
         ];
         $pubPath = defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public');
         $fleetList = !empty($featured) ? $featured : [];
         ?>
 
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-5 g-3 justify-content-center">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 justify-content-center">
             <?php foreach ($fleetList as $vIdx => $v):
                     $vid     = (int)$v['id'];
                     $slug    = $v['slug'];
@@ -393,11 +391,11 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                         </a>
                     </div>
                     <div class="col-md-4 col-sm-4">
-                        <a href="/fleet/14-seater-tempo-traveller" class="group-size-card">
+                        <a href="/fleet/force-urbania-maharaja" class="group-size-card">
                             <div class="group-size-icon"><i class="bi bi-truck-front-fill"></i></div>
                             <div class="group-size-content">
-                                <div class="group-size-seats">14+1 Seats</div>
-                                <div class="group-size-names">Tempo Traveller <span class="sub">(Family &amp; Yatra)</span></div>
+                                <div class="group-size-seats">7 &ndash; 16 Seats</div>
+                                <div class="group-size-names">Urbania Maharaja <span class="sub">(Luxury 1x1 VIP)</span></div>
                             </div>
                             <i class="bi bi-chevron-right ms-auto"></i>
                         </a>
@@ -406,8 +404,8 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                         <a href="/fleet?category=tempo-traveller" class="group-size-card">
                             <div class="group-size-icon"><i class="bi bi-bus-front-fill"></i></div>
                             <div class="group-size-content">
-                                <div class="group-size-seats">16+1 &ndash; 25+1 Seats</div>
-                                <div class="group-size-names">Group Coaches <span class="sub">(Weddings &amp; Tours)</span></div>
+                                <div class="group-size-seats">14+1 &ndash; 25+1 Seats</div>
+                                <div class="group-size-names">Tempo Travellers <span class="sub">(14+1, 16+1, 25+1)</span></div>
                             </div>
                             <i class="bi bi-chevron-right ms-auto"></i>
                         </a>

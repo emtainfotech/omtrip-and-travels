@@ -208,6 +208,7 @@ $flash = App\Core\Session::allFlash();
                     <ul class="dropdown-menu border-0 shadow">
                         <li><a class="dropdown-item" href="/fleet">All Vehicles</a></li>
                         <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="/fleet/force-urbania-maharaja"><span class="badge bg-warning text-dark me-1">VIP</span> Force Urbania Maharaja</a></li>
                         <li><a class="dropdown-item" href="/fleet/14-seater-tempo-traveller">14+1 Seater Tempo Traveller</a></li>
                         <li><a class="dropdown-item" href="/fleet/16-seater-tempo-traveller">16+1 Seater Tempo Traveller</a></li>
                         <li><a class="dropdown-item" href="/fleet/25-seater-tempo-traveller">25+1 Seater Tempo Traveller</a></li>
