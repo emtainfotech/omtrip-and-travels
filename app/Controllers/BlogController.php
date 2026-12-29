@@ -107,31 +107,41 @@ class BlogController extends Controller
         $metaDescription = $post['meta_description'] ?: ($post['excerpt'] ?? 'Read ' . $post['title'] . ' on OM Trip and Travels.');
         $ogImage         = $post['og_image'] ?: ($post['featured_image'] ?: $appUrl . '/assets/images/og-default.jpg');
         $canonical       = $pageUrl;
+        $ogType          = 'article';
 
-        // JSON-LD: BlogPosting
+        // JSON-LD: BlogPosting + BreadcrumbList
         $schemaMarkup = json_encode([
-            '@context'         => 'https://schema.org',
-            '@type'            => 'BlogPosting',
-            'headline'         => $post['title'],
-            'image'            => $appUrl . ($post['featured_image'] ?? ''),
-            'datePublished'    => date('c', strtotime($post['published_at'] ?? $post['created_at'])),
-            'dateModified'     => date('c', strtotime($post['updated_at'] ?? $post['created_at'])),
-            'author'           => [
-                '@type' => 'Person',
-                'name'  => $post['author_name'] ?: 'OM Trip and Travels Team',
+            '@context' => 'https://schema.org',
+            '@graph'   => [
+                $this->buildBreadcrumbSchema([
+                    ['name' => 'Home', 'url' => '/'],
+                    ['name' => 'Blog', 'url' => '/blog'],
+                    ['name' => $post['title'], 'url' => '/blog/' . $slug],
+                ], $appUrl),
+                [
+                    '@type'            => 'BlogPosting',
+                    'headline'         => $post['title'],
+                    'image'            => $appUrl . ($post['featured_image'] ?? ''),
+                    'datePublished'    => date('c', strtotime($post['published_at'] ?? $post['created_at'])),
+                    'dateModified'     => date('c', strtotime($post['updated_at'] ?? $post['created_at'])),
+                    'author'           => [
+                        '@type' => 'Person',
+                        'name'  => $post['author_name'] ?: 'OM Trip and Travels Team',
+                    ],
+                    'publisher'        => [
+                        '@type' => 'Organization',
+                        'name'  => 'OM Trip and Travels',
+                        'logo'  => ['@type' => 'ImageObject', 'url' => $appUrl . '/assets/images/logo.png'],
+                    ],
+                    'description'      => $metaDescription,
+                    'mainEntityOfPage' => $canonical,
+                ],
             ],
-            'publisher'        => [
-                '@type' => 'Organization',
-                'name'  => 'OM Trip and Travels',
-                'logo'  => ['@type' => 'ImageObject', 'url' => $appUrl . '/assets/images/logo.png'],
-            ],
-            'description'      => $metaDescription,
-            'mainEntityOfPage' => $canonical,
         ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
         $this->view('blog/show', compact(
             'post', 'tags', 'related', 'categories', 'pageUrl',
-            'pageTitle', 'metaDescription', 'ogImage', 'canonical',
+            'pageTitle', 'metaDescription', 'ogImage', 'ogType', 'canonical',
             'schemaMarkup', 'settings'
         ));
     }

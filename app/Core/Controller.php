@@ -115,6 +115,34 @@ abstract class Controller
         return $seo;
     }
 
+    /**
+     * Build a Schema.org BreadcrumbList node.
+     *
+     * @param array<int, array{name:string, url:string}> $items
+     * @return array<string, mixed>
+     */
+    protected function buildBreadcrumbSchema(array $items, string $baseUrl = ''): array
+    {
+        $base = rtrim($baseUrl ?: (string) env('APP_URL', 'https://omtripandtravels.com'), '/');
+        if (!$base || str_contains($base, '127.0.0.1') || str_contains($base, 'localhost')) {
+            $base = 'https://omtripandtravels.com';
+        }
+        $elements = [];
+        foreach (array_values($items) as $i => $item) {
+            $url = str_starts_with($item['url'], 'http') ? $item['url'] : ($base . $item['url']);
+            $elements[] = [
+                '@type'    => 'ListItem',
+                'position' => $i + 1,
+                'name'     => $item['name'],
+                'item'     => $url,
+            ];
+        }
+        return [
+            '@type'           => 'BreadcrumbList',
+            'itemListElement' => $elements,
+        ];
+    }
+
     // -------------------------------------------------------------------------
     // Redirects
     // -------------------------------------------------------------------------

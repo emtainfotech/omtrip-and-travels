@@ -33,16 +33,39 @@ class HomeController extends Controller
         $waUrl        = 'https://wa.me/' . $wa . '?text=' . rawurlencode($waMsg);
 
         $seo = $this->getPageSeo('home', [
-            'pageTitle'       => 'OM Trip and Travels | Force Urbania, Maharaja Tempo Traveller & Cab Rental in Indore',
-            'metaDescription' => 'Book Force Urbania 17-Seater, Maharaja Tempo Traveller, Innova Crysta & Toyota Fortuner on rent in Indore. Tour packages for Ujjain, Omkareshwar, Khatu Shyam Ji, Sanwaliya Seth, Chittorgarh, Jaipur & Rajasthan.',
-            'metaKeywords'    => 'Force Urbania on rent Indore, Maharaja Tempo Traveller Indore, Tempo Traveller Indore, Indore to Ujjain taxi, Khatu Shyam Ji tour from Indore, Sanwaliya Seth darshan, Rajasthan tour package Indore, OM Trip and Travels',
+            'pageTitle'       => 'OM Trip and Travels | Force Urbania, Tempo Traveller & Car Rental in Indore',
+            'metaDescription' => 'Hire Force Urbania, Maharaja 1x1, 14+1, 16+1 & 25+1 Tempo Travellers, Innova Crysta and Fortuner in Indore. Daily cabs for Ujjain, Omkareshwar, Khatu Shyam Ji and Rajasthan tours.',
+            'metaKeywords'    => 'Force Urbania on rent Indore, 14 seater Tempo Traveller Indore, 16 seater Tempo Traveller Indore, 25 seater Tempo Traveller Indore, Maharaja Tempo Traveller Indore, Indore to Ujjain cab, Khatu Shyam Ji tour Indore, OM Trip and Travels',
             'ogImage'         => $appUrl . '/assets/images/og-default.jpg',
         ]);
+
+        // Homepage FAQPage + Breadcrumb JSON-LD
+        $faqEntities = [];
+        foreach ($faqs as $f) {
+            $faqEntities[] = [
+                '@type' => 'Question',
+                'name'  => $f['question'],
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text'  => strip_tags($f['answer']),
+                ],
+            ];
+        }
+        $schemaMarkup = json_encode([
+            '@context' => 'https://schema.org',
+            '@graph'   => [
+                $this->buildBreadcrumbSchema([['name' => 'Home', 'url' => '/']], $appUrl),
+                [
+                    '@type'      => 'FAQPage',
+                    'mainEntity' => $faqEntities,
+                ],
+            ],
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
         $this->render('home/index', array_merge($seo, compact(
             'banners', 'featured', 'vehicleImages', 'packages', 'testimonials',
             'blogs', 'faqs', 'categories', 'phone', 'wa',
-            'waUrl', 'waMsgTpl', 'appUrl', 'settings'
+            'waUrl', 'waMsgTpl', 'appUrl', 'settings', 'schemaMarkup'
         )));
     }
 }

@@ -74,21 +74,31 @@ class PackageController extends Controller
         $ogImage         = $package['og_image'] ?: ($package['primary_image'] ?: $appUrl . '/assets/images/og-default.jpg');
         $canonical       = $pageUrl;
 
-        // JSON-LD: TouristTrip / Product
+        // JSON-LD: TouristTrip + BreadcrumbList
         $schemaMarkup = json_encode([
-            '@context'    => 'https://schema.org',
-            '@type'       => 'TouristTrip',
-            'name'        => $package['name'],
-            'description' => $package['short_description'] ?? '',
-            'touristType' => ['Family', 'Pilgrim', 'Group'],
-            'provider'    => [
-                '@type' => 'TravelAgency',
-                'name'  => 'OM Trip and Travels',
-                'url'   => $appUrl,
-            ],
-            'itinerary'   => [
-                '@type' => 'ItemList',
-                'name'  => $package['route'] ?? $package['name'],
+            '@context' => 'https://schema.org',
+            '@graph'   => [
+                $this->buildBreadcrumbSchema([
+                    ['name' => 'Home', 'url' => '/'],
+                    ['name' => 'Tour Packages', 'url' => '/packages'],
+                    ['name' => $package['name'], 'url' => '/packages/' . $slug],
+                ], $appUrl),
+                [
+                    '@type'       => 'TouristTrip',
+                    'name'        => $package['name'],
+                    'description' => $package['short_description'] ?? '',
+                    'image'       => $appUrl . ($package['primary_image'] ?? ''),
+                    'touristType' => ['Family', 'Pilgrim', 'Group'],
+                    'provider'    => [
+                        '@type' => 'TravelAgency',
+                        'name'  => 'OM Trip and Travels',
+                        'url'   => $appUrl ?: 'https://omtripandtravels.com',
+                    ],
+                    'itinerary'   => [
+                        '@type' => 'ItemList',
+                        'name'  => $package['route'] ?? $package['name'],
+                    ],
+                ],
             ],
         ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 

@@ -25,9 +25,9 @@ $waUrl = 'https://wa.me/' . $wa . '?text=' . rawurlencode('Hello OM Trip and Tra
     <div class="row align-items-center g-5 mb-5">
         <div class="col-lg-6">
             <span class="text-primary fw-bold text-uppercase fs-7">Devi Ahilyabai Holkar Airport Transfers</span>
-            <h2 class="display-6 fw-bold mb-3">Never Miss a Flight with OM Trip and Travels</h2>
-            <p class="text-secondary mb-3">Whether you have an early morning 5:00 AM flight or a midnight arrival at Indore Airport (IDR), our dedicated airport cab service guarantees punctuality, clean AC interiors, and flight tracking.</p>
-            <p class="text-secondary mb-4">We cater to solo corporate flyers in comfortable sedans, families in Toyota Innova Crysta/Hycross, as well as large conference and wedding delegations in Force Urbania &amp; Tempo Travellers.</p>
+            <h2 class="display-6 fw-bold mb-3">On-Time Airport Pickups &amp; Drops in Indore</h2>
+            <p class="text-secondary mb-3">Whether you have an early 5:00 AM departure or a late-night landing at Devi Ahilyabai Holkar Airport (IDR), our driver reaches before scheduled flight time so you never wait at the gate.</p>
+            <p class="text-secondary mb-4">We arrange Toyota Innova Crysta and Fortuner cars for solo travelers and executives, and 14+1, 16+1 or Force Urbania vans for arriving wedding guests and family groups heading straight to Ujjain or hotels across Indore.</p>
 
             <ul class="list-unstyled mb-4">
                 <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Free 45-minute flight delay waiting</strong> at arrival terminal</li>

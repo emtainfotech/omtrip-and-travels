@@ -449,7 +449,7 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
             ?>
             <div class="col-lg-3 col-md-6">
                 <div class="package-card card">
-                    <img src="<?= htmlspecialchars($pkg['primary_image'] ?: 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=600&q=80') ?>" class="pkg-img" alt="<?= htmlspecialchars($pkg['name']) ?>" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=600&q=80'">
+                    <img src="<?= htmlspecialchars($pkg['primary_image'] ?: '/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg') ?>" class="pkg-img" alt="<?= htmlspecialchars($pkg['name']) ?>" loading="lazy" onerror="this.src='/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg'">
                     <div class="card-body d-flex flex-column">
                         <span class="package-badge"><?= (int)$pkg['duration_days'] ?> Days / <?= (int)$pkg['duration_nights'] ?> Nights</span>
                         <h3 class="h6 fw-bold mb-2"><a href="<?= $pkgUrl ?>" class="text-dark text-decoration-none"><?= htmlspecialchars($pkg['name']) ?></a></h3>
@@ -484,38 +484,38 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
 <section class="py-5">
     <div class="container">
         <div class="text-center mb-5">
-            <span class="text-primary fw-bold text-uppercase fs-7">Our Promise</span>
+            <span class="text-primary fw-bold text-uppercase fs-7">Why Travel With Us</span>
             <h2 class="section-title">Why Choose OM Trip and Travels?</h2>
             <div class="section-divider"></div>
-            <p class="section-subtitle">We have served thousands of happy pilgrims, families, and corporates across Madhya Pradesh with highest safety and punctuality.</p>
+            <p class="section-subtitle">Families, wedding planners, and corporate teams across Indore count on us for clean vehicles, experienced drivers, and honest rates.</p>
         </div>
         <div class="row g-4">
             <div class="col-lg-3 col-md-6">
                 <div class="why-card">
                     <div class="why-icon"><i class="bi bi-person-badge-fill"></i></div>
-                    <h3 class="h5 fw-bold mb-2">Expert Local Drivers</h3>
-                    <p class="text-muted small mb-0">Polite, uniform-clad, police-verified drivers well-versed with MP road conditions and temple VIP routes.</p>
+                    <h3 class="h5 fw-bold mb-2">Experienced Local Drivers</h3>
+                    <p class="text-muted small mb-0">Police-verified drivers who know MP &amp; Rajasthan highways, ghat roads, and temple parking areas inside out.</p>
                 </div>
             </div>
             <div class="col-lg-3 col-md-6">
                 <div class="why-card">
                     <div class="why-icon"><i class="bi bi-truck"></i></div>
-                    <h3 class="h5 fw-bold mb-2">Modern Clean Fleet</h3>
-                    <p class="text-muted small mb-0">Force Urbania, Tempo Travellers, and Innova Crysta sanitized before every departure with ice box and pushback comfort.</p>
+                    <h3 class="h5 fw-bold mb-2">Freshly Cleaned AC Fleet</h3>
+                    <p class="text-muted small mb-0">Force Urbania, 14+1, 16+1 &amp; 25+1 Tempo Travellers, Innova Crysta and Fortuner washed and checked before every pickup.</p>
                 </div>
             </div>
             <div class="col-lg-3 col-md-6">
                 <div class="why-card">
                     <div class="why-icon"><i class="bi bi-wallet2"></i></div>
-                    <h3 class="h5 fw-bold mb-2">No Hidden Charges</h3>
-                    <p class="text-muted small mb-0">Transparent billing with upfront quotes including fuel, driver bhatta, and clear parking policies.</p>
+                    <h3 class="h5 fw-bold mb-2">Straightforward Pricing</h3>
+                    <p class="text-muted small mb-0">Upfront quotes with clear per-km fare, driver allowance, toll and parking terms, so there are zero surprises at trip end.</p>
                 </div>
             </div>
             <div class="col-lg-3 col-md-6">
                 <div class="why-card">
                     <div class="why-icon"><i class="bi bi-headset"></i></div>
-                    <h3 class="h5 fw-bold mb-2">24/7 Helpline</h3>
-                    <p class="text-muted small mb-0">Round-the-clock booking assistance, emergency backup vehicle dispatch, and live trip support.</p>
+                    <h3 class="h5 fw-bold mb-2">Direct Indore Dispatch</h3>
+                    <p class="text-muted small mb-0">Speak directly with our Vijay Nagar office team on +91 99269 00522 or WhatsApp anytime you need support.</p>
                 </div>
             </div>
         </div>
@@ -578,12 +578,12 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
             <div class="col-lg-4 col-md-6">
                 <div class="blog-card card">
                     <?php
-                    $bImg = $b['featured_image'] ?: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80';
+                    $bImg = $b['featured_image'] ?: '/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg';
                     $bLocal = (defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public')) . $bImg;
                     $bVer = file_exists($bLocal) ? filemtime($bLocal) : time();
                     $bImgSrc = (strpos($bImg, 'http') === 0) ? $bImg : ($bImg . '?v=' . $bVer);
                     ?>
-                    <img src="<?= htmlspecialchars($bImgSrc) ?>" class="blog-img" alt="<?= htmlspecialchars($b['title']) ?>" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80'">
+                    <img src="<?= htmlspecialchars($bImgSrc) ?>" class="blog-img" alt="<?= htmlspecialchars($b['title']) ?>" loading="lazy" onerror="this.src='/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg'">
                     <div class="card-body d-flex flex-column">
                         <span class="blog-category-badge align-self-start mb-2"><?= htmlspecialchars($b['category_name'] ?? 'Travel Guide') ?></span>
                         <h3 class="h6 fw-bold mb-2"><a href="<?= $bUrl ?>" class="text-dark text-decoration-none"><?= htmlspecialchars($b['title']) ?></a></h3>

@@ -14,10 +14,17 @@ class PageController extends Controller
     public function about(array $params = []): void
     {
         $settings = (new Setting())->getAllFlat();
-        $pageTitle = 'About Us | Urbania & Tempo Traveller Specialists | OM Trip and Travels Indore';
-        $metaDescription = 'Learn about OM Trip and Travels, Indore\'s premier car rental and travel agency. Specializing in Force Urbania, Tempo Traveller, Innova, and Fortuner rentals for group tours.';
+        $pageTitle = 'About Us | Force Urbania & Tempo Traveller Rental in Indore | OM Trip and Travels';
+        $metaDescription = 'Meet OM Trip and Travels in Vijay Nagar, Indore. We operate Force Urbania, Maharaja 1x1, 14+1, 16+1 and 25+1 Tempo Travellers, Innova Crysta and Fortuner with experienced drivers.';
+        $schemaMarkup = json_encode(array_merge(
+            ['@context' => 'https://schema.org'],
+            $this->buildBreadcrumbSchema([
+                ['name' => 'Home', 'url' => '/'],
+                ['name' => 'About Us', 'url' => '/about'],
+            ])
+        ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
-        $this->view('pages/about', compact('settings', 'pageTitle', 'metaDescription'));
+        $this->view('pages/about', compact('settings', 'pageTitle', 'metaDescription', 'schemaMarkup'));
     }
 
     public function contact(array $params = []): void
@@ -25,9 +32,16 @@ class PageController extends Controller
         $settings = (new Setting())->getAllFlat();
         $vehicles = (new Vehicle())->getActiveVehicles();
         $pageTitle = 'Contact Us | Cab & Tempo Traveller Booking Indore | OM Trip and Travels';
-        $metaDescription = 'Contact OM Trip and Travels for taxi, car rental, Urbania, and Tempo Traveller bookings in Indore. 24/7 customer support via phone, WhatsApp, and email.';
+        $metaDescription = 'Call +91 99269 00522 or WhatsApp OM Trip and Travels in Scheme 54 Vijay Nagar, Indore for Force Urbania, Tempo Traveller and SUV bookings any day of the week.';
+        $schemaMarkup = json_encode(array_merge(
+            ['@context' => 'https://schema.org'],
+            $this->buildBreadcrumbSchema([
+                ['name' => 'Home', 'url' => '/'],
+                ['name' => 'Contact Us', 'url' => '/contact'],
+            ])
+        ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
-        $this->view('pages/contact', compact('settings', 'vehicles', 'pageTitle', 'metaDescription'));
+        $this->view('pages/contact', compact('settings', 'vehicles', 'pageTitle', 'metaDescription', 'schemaMarkup'));
     }
 
     public function gallery(array $params = []): void
@@ -80,10 +94,10 @@ class PageController extends Controller
         $allFaqs     = $faqModel->getActive();
         $settings    = (new Setting())->getAllFlat();
 
-        $pageTitle = 'Frequently Asked Questions (FAQ) | OM Trip and Travels Indore';
-        $metaDescription = 'Find answers to common questions about hiring Urbania, Tempo Traveller, taxi rates, booking process, driver allowances, and cancellation policies in Indore.';
+        $pageTitle = 'Frequently Asked Questions | Booking & Fare Info | OM Trip and Travels Indore';
+        $metaDescription = 'Common questions answered on renting Force Urbania, 14+1, 16+1 and 25+1 Tempo Travellers, Innova Crysta or Fortuner from Indore, plus toll, parking and outstation permit details.';
 
-        // JSON-LD: FAQPage
+        // JSON-LD: FAQPage + BreadcrumbList
         $faqEntities = [];
         foreach ($allFaqs as $faq) {
             $faqEntities[] = [
@@ -96,9 +110,17 @@ class PageController extends Controller
             ];
         }
         $schemaMarkup = json_encode([
-            '@context'   => 'https://schema.org',
-            '@type'      => 'FAQPage',
-            'mainEntity' => $faqEntities,
+            '@context' => 'https://schema.org',
+            '@graph'   => [
+                $this->buildBreadcrumbSchema([
+                    ['name' => 'Home', 'url' => '/'],
+                    ['name' => 'FAQ', 'url' => '/faq'],
+                ]),
+                [
+                    '@type'      => 'FAQPage',
+                    'mainEntity' => $faqEntities,
+                ],
+            ],
         ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
         $this->view('pages/faq', compact('groupedFaqs', 'settings', 'pageTitle', 'metaDescription', 'schemaMarkup'));
@@ -111,12 +133,19 @@ class PageController extends Controller
         $selectedVehicleId = $this->getInt('vehicle_id', 0);
         $selectedPackageId = $this->getInt('package_id', 0);
 
-        $pageTitle = 'Booking Request | Hire Urbania & Tempo Traveller in Indore';
-        $metaDescription = 'Submit a quick booking request for Urbania, Tempo Traveller, Innova Crysta, or Fortuner in Indore. No online payment required — our team will call with instant quotes.';
+        $pageTitle = 'Book Urbania, Tempo Traveller & SUV in Indore | OM Trip and Travels';
+        $metaDescription = 'Send your trip dates, route and group size to get a direct quote for Force Urbania, Tempo Traveller, Innova Crysta or Fortuner from Indore. Call +91 99269 00522.';
+        $schemaMarkup = json_encode(array_merge(
+            ['@context' => 'https://schema.org'],
+            $this->buildBreadcrumbSchema([
+                ['name' => 'Home', 'url' => '/'],
+                ['name' => 'Booking Request', 'url' => '/booking'],
+            ])
+        ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
         $this->view('pages/booking', compact(
             'vehicles', 'settings', 'selectedVehicleId', 'selectedPackageId',
-            'pageTitle', 'metaDescription'
+            'pageTitle', 'metaDescription', 'schemaMarkup'
         ));
     }
 
@@ -125,10 +154,17 @@ class PageController extends Controller
         $vehicles = (new Vehicle())->getActiveVehicles();
         $settings = (new Setting())->getAllFlat();
 
-        $pageTitle = 'Indore Airport Taxi & Transfers | Devi Ahilyabai Holkar Airport Cab';
-        $metaDescription = 'Book reliable 24/7 airport taxi in Indore for Devi Ahilyabai Holkar Airport (IDR). AC sedans, Innova, Urbania, and Tempo Travellers for flights, arrivals & departures.';
+        $pageTitle = 'Indore Airport Taxi & Group Transfers | Devi Ahilyabai Holkar Airport (IDR)';
+        $metaDescription = 'Book on-time pickup and drop taxis at Devi Ahilyabai Holkar Airport (IDR), Indore. Clean Innova Crysta, Fortuner, Force Urbania and Tempo Travellers for city and Ujjain transfers.';
+        $schemaMarkup = json_encode(array_merge(
+            ['@context' => 'https://schema.org'],
+            $this->buildBreadcrumbSchema([
+                ['name' => 'Home', 'url' => '/'],
+                ['name' => 'Airport Transfers', 'url' => '/airport-transfers'],
+            ])
+        ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
-        $this->view('pages/airport-transfers', compact('vehicles', 'settings', 'pageTitle', 'metaDescription'));
+        $this->view('pages/airport-transfers', compact('vehicles', 'settings', 'pageTitle', 'metaDescription', 'schemaMarkup'));
     }
 
     public function privacy(array $params = []): void

@@ -40,11 +40,18 @@ class FleetController extends Controller
         $waUrl  = 'https://wa.me/' . $wa . '?text=' . rawurlencode(str_replace('{page_url}', $appUrl . '/fleet', $waTpl));
 
         $pageTitle       = ($activeCategory ? e($activeCategory['name']) . ' on Rent in Indore | ' : '') . 'Vehicle Fleet | OM Trip and Travels';
-        $metaDescription = 'Explore our fleet of Urbania, Tempo Traveller, Innova, Fortuner on rent in Indore. Best rates for group travel.';
+        $metaDescription = 'Explore Force Urbania, Maharaja 1x1, 14+1, 16+1 and 25+1 Tempo Travellers, Innova Crysta and Toyota Fortuner available on rent in Indore with verified drivers.';
+        $schemaMarkup    = json_encode(array_merge(
+            ['@context' => 'https://schema.org'],
+            $this->buildBreadcrumbSchema([
+                ['name' => 'Home', 'url' => '/'],
+                ['name' => 'Our Fleet', 'url' => '/fleet'],
+            ], $appUrl)
+        ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
         $this->render('fleet/index', compact(
             'vehicles', 'vehicleImages', 'categories', 'activeCategory', 'categorySlug',
-            'seats', 'appUrl', 'wa', 'waUrl', 'pageTitle', 'metaDescription', 'settings'
+            'seats', 'appUrl', 'wa', 'waUrl', 'pageTitle', 'metaDescription', 'schemaMarkup', 'settings'
         ));
     }
 
@@ -79,29 +86,42 @@ class FleetController extends Controller
         $metaDescription = $vehicle['meta_description'] ?: ('Book ' . $vehicle['name'] . ' on rent in Indore. Best rates, AC, experienced driver. Call now.');
         $ogImage         = $vehicle['og_image'] ?: ($vehicle['primary_image'] ?: $appUrl . '/assets/images/og-default.jpg');
         $canonical       = $pageUrl;
+        $ogType          = 'product';
 
-        // JSON-LD: Vehicle/Product
+        // JSON-LD: Product + BreadcrumbList
+        $offer = [
+            '@type'        => 'Offer',
+            'priceCurrency'=> 'INR',
+            'availability' => 'https://schema.org/InStock',
+            'url'          => $pageUrl,
+            'seller'       => ['@type' => 'LocalBusiness', 'name' => 'OM Trip and Travels'],
+        ];
+        if (!empty($vehicle['starting_price'])) {
+            $offer['price'] = (float) $vehicle['starting_price'];
+        }
         $schemaMarkup = json_encode([
             '@context' => 'https://schema.org',
-            '@type'    => 'Product',
-            'name'     => $vehicle['name'],
-            'description' => $vehicle['short_description'],
-            'image'    => $appUrl . ($vehicle['primary_image'] ?? ''),
-            'brand'    => ['@type' => 'Brand', 'name' => 'OM Trip and Travels'],
-            'offers'   => [
-                '@type'           => 'Offer',
-                'priceCurrency'   => 'INR',
-                'price'           => $vehicle['starting_price'] ?? 0,
-                'priceSpecification' => $vehicle['price_note'] ?? 'On Request',
-                'seller'          => ['@type' => 'LocalBusiness', 'name' => 'OM Trip and Travels'],
-                'availability'    => 'https://schema.org/InStock',
+            '@graph'   => [
+                $this->buildBreadcrumbSchema([
+                    ['name' => 'Home', 'url' => '/'],
+                    ['name' => 'Our Fleet', 'url' => '/fleet'],
+                    ['name' => $vehicle['name'], 'url' => '/fleet/' . $slug],
+                ], $appUrl),
+                [
+                    '@type'       => 'Product',
+                    'name'        => $vehicle['name'],
+                    'description' => $vehicle['short_description'],
+                    'image'       => $appUrl . ($vehicle['primary_image'] ?? ''),
+                    'brand'       => ['@type' => 'Brand', 'name' => 'OM Trip and Travels'],
+                    'offers'      => $offer,
+                ],
             ],
         ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
         $this->render('fleet/show', compact(
             'vehicle', 'images', 'related', 'features', 'idealFor',
             'phone', 'wa', 'waUrl', 'appUrl', 'pageUrl',
-            'pageTitle', 'metaDescription', 'ogImage', 'canonical',
+            'pageTitle', 'metaDescription', 'ogImage', 'ogType', 'canonical',
             'schemaMarkup', 'settings'
         ));
     }

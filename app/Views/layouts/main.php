@@ -45,7 +45,10 @@ $flash = App\Core\Session::allFlash();
     <meta name="author" content="<?= htmlspecialchars($bizName, ENT_QUOTES) ?>">
     <meta name="theme-color" content="#f26522">
     <link rel="canonical" href="<?= htmlspecialchars($canonical, ENT_QUOTES) ?>">
+    <link rel="alternate" hreflang="en-IN" href="<?= htmlspecialchars($canonical, ENT_QUOTES) ?>">
+    <link rel="alternate" hreflang="x-default" href="<?= htmlspecialchars($canonical, ENT_QUOTES) ?>">
     <link rel="manifest" href="/site.webmanifest">
+    <link rel="apple-touch-icon" href="/assets/images/logo.png">
 
     <!-- Local Geo SEO Tags (Indore, MP) -->
     <meta name="geo.region" content="IN-MP">
@@ -90,11 +93,33 @@ $flash = App\Core\Session::allFlash();
         "@context": "https://schema.org",
         "@type": ["TravelAgency", "LocalBusiness"],
         "name": "<?= htmlspecialchars($bizName) ?>",
+        "alternateName": "OM Trip and Travels Indore",
         "url": "<?= $appUrl ?: 'https://omtripandtravels.com' ?>",
         "logo": "<?= $appUrl ?: 'https://omtripandtravels.com' ?>/assets/images/logo.png",
         "image": "<?= $appUrl ?: 'https://omtripandtravels.com' ?>/assets/images/og-default.jpg",
         "telephone": "<?= $settings('phone', '+91 99269 00522') ?>",
         "email": "<?= $settings('email', 'info@omtripandtravels.com') ?>",
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 22.7533,
+            "longitude": 75.8937
+        },
+        "contactPoint": [
+            {
+                "@type": "ContactPoint",
+                "telephone": "+91-99269-00522",
+                "contactType": "customer service",
+                "areaServed": "IN",
+                "availableLanguage": ["en", "hi"]
+            },
+            {
+                "@type": "ContactPoint",
+                "telephone": "+91-98262-58844",
+                "contactType": "reservations",
+                "areaServed": "IN",
+                "availableLanguage": ["en", "hi"]
+            }
+        ],
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "<?= $settings('address', '123, Scheme 54, Vijay Nagar, Indore') ?>",

@@ -9,7 +9,7 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926900522');
 <div class="page-hero">
     <div class="container text-center">
         <h1>About OM Trip and Travels</h1>
-        <p class="text-white-50 max-w-600 mx-auto">Indore's most reliable and professional car rental &amp; group travel partner since years.</p>
+        <p class="text-white-50 max-w-600 mx-auto">Based in Vijay Nagar, Indore, we run our own fleet of Force Urbania vans, Tempo Travellers and SUVs for family and group trips.</p>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb justify-content-center mb-0">
                 <li class="breadcrumb-item"><a href="/">Home</a></li>
@@ -24,28 +24,28 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926900522');
     <div class="row align-items-center g-5 mb-5">
         <div class="col-lg-6">
             <span class="text-primary fw-bold text-uppercase fs-7">Who We Are</span>
-            <h2 class="display-6 fw-bold mb-3">Group Travel &amp; Van Rental Specialists in Indore</h2>
-            <p class="text-secondary mb-3">OM Trip and Travels was founded with a singular mission: to make group travel and pilgrimage tours from Indore hassle-free, comfortable, and affordable. We recognized that while standard cabs are easily available, finding clean, spacious, and reliable 12 to 17-seater vehicles with trustworthy drivers was a major pain point for families and tour organizers.</p>
-            <p class="text-secondary mb-4">Today, we own and manage Indore's finest fleet of <strong>Force Urbania luxury vans, Executive Tempo Travellers (12, 14, 17 seater)</strong>, and premium SUVs like <strong>Toyota Fortuner, Innova Crysta, and Innova Hycross</strong>.</p>
+            <h2 class="display-6 fw-bold mb-3">Family &amp; Group Travel Desk in Indore</h2>
+            <p class="text-secondary mb-3">We started OM Trip and Travels in Indore after seeing how hard it was for local families, wedding hosts, and temple yatra organizers to book clean 12-to-25 seater vehicles with polite, dependable drivers on short notice.</p>
+            <p class="text-secondary mb-4">From our office in Scheme 54, Vijay Nagar, we operate <strong>Force Urbania 17-seater vans</strong>, <strong>1x1 Maharaja Tempo Travellers</strong>, <strong>14+1, 16+1 and 25+1 Seater Tempo Travellers</strong>, plus white <strong>Toyota Innova Crysta</strong> and <strong>Fortuner</strong> cars for families and VIP guests.</p>
             
             <div class="row g-3">
                 <div class="col-6">
                     <div class="p-3 border rounded bg-light text-center">
-                        <div class="h3 fw-bold text-primary mb-0">10,000+</div>
-                        <small class="text-muted">Trips Completed</small>
+                        <div class="h3 fw-bold text-primary mb-0">5,000+</div>
+                        <small class="text-muted">Outstation &amp; Darshan Trips</small>
                     </div>
                 </div>
                 <div class="col-6">
                     <div class="p-3 border rounded bg-light text-center">
-                        <div class="h3 fw-bold text-primary mb-0">99.8%</div>
-                        <small class="text-muted">On-Time Punctuality</small>
+                        <div class="h3 fw-bold text-primary mb-0">On Time</div>
+                        <small class="text-muted">Verified Drivers &amp; Clean AC Fleet</small>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-lg-6">
-            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80"
-                 alt="OM Trip and Travels Fleet Indore" class="img-fluid rounded shadow-lg">
+            <img src="/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg"
+                 alt="OM Trip and Travels Tempo Traveller at Mahakaleshwar Temple Ujjain" class="img-fluid rounded shadow-lg">
         </div>
     </div>
 
@@ -54,22 +54,22 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926900522');
         <div class="col-md-4">
             <div class="p-4 border rounded shadow-sm h-100 bg-white">
                 <div class="display-6 text-primary mb-3"><i class="bi bi-shield-check"></i></div>
-                <h3 class="h5 fw-bold mb-2">Safety &amp; Reliability</h3>
-                <p class="text-muted small mb-0">All our vehicles undergo regular mechanical inspection and GPS tracking. Our drivers are background-checked and have extensive hill and night-driving experience.</p>
+                <h3 class="h5 fw-bold mb-2">Well-Kept Vehicles &amp; Local Drivers</h3>
+                <p class="text-muted small mb-0">Every vehicle is serviced on schedule, washed before each booking, and driven by experienced highway drivers who know Madhya Pradesh and Rajasthan routes well.</p>
             </div>
         </div>
         <div class="col-md-4">
             <div class="p-4 border rounded shadow-sm h-100 bg-white">
                 <div class="display-6 text-primary mb-3"><i class="bi bi-cash-stack"></i></div>
-                <h3 class="h5 fw-bold mb-2">Clear &amp; Transparent Rates</h3>
-                <p class="text-muted small mb-0">No sudden surcharges or unexpected driver bhatta disputes. Everything agreed upon during booking is strictly honored.</p>
+                <h3 class="h5 fw-bold mb-2">Honest, Clear Pricing</h3>
+                <p class="text-muted small mb-0">We confirm per-km or package rates, driver allowance, tolls and state tax clearly on WhatsApp or call before your trip starts, with no surprise add-ons later.</p>
             </div>
         </div>
         <div class="col-md-4">
             <div class="p-4 border rounded shadow-sm h-100 bg-white">
                 <div class="display-6 text-primary mb-3"><i class="bi bi-heart-pulse-fill"></i></div>
-                <h3 class="h5 fw-bold mb-2">Pilgrim-Centric Care</h3>
-                <p class="text-muted small mb-0">We specialize in religious yatras to Mahakaleshwar, Omkareshwar, Shirdi, and Dwarka, providing elder-friendly stops and VIP guidance.</p>
+                <h3 class="h5 fw-bold mb-2">Comfortable for Elders &amp; Families</h3>
+                <p class="text-muted small mb-0">Whether you are taking parents to Mahakaleshwar, Omkareshwar, Khatu Shyam Ji or Sanwaliya Seth, our pushback seats and steady driving keep everyone relaxed.</p>
             </div>
         </div>
     </div>

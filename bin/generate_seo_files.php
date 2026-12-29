@@ -59,6 +59,8 @@ foreach ($categories as $cat) {
     $xml .= "  </url>\n";
 }
 
+$vehModel = new Vehicle();
+$vehImgs  = $vehModel->getImagesForVehicleIds(array_column($vehicles, 'id'));
 foreach ($vehicles as $v) {
     $lastmod = !empty($v['updated_at']) ? date('Y-m-d', strtotime($v['updated_at'])) : $today;
     $xml .= "  <url>\n";
@@ -66,10 +68,19 @@ foreach ($vehicles as $v) {
     $xml .= "    <lastmod>{$lastmod}</lastmod>\n";
     $xml .= "    <changefreq>weekly</changefreq>\n";
     $xml .= "    <priority>0.90</priority>\n";
+    $seenImgs = [];
     if (!empty($v['primary_image'])) {
+        $seenImgs[$v['primary_image']] = $v['name'] . ' on Rent in Indore - OM Trip and Travels';
+    }
+    foreach (($vehImgs[(int)$v['id']] ?? []) as $vi) {
+        if (!empty($vi['image_path']) && !isset($seenImgs[$vi['image_path']])) {
+            $seenImgs[$vi['image_path']] = $vi['alt_text'] ?: ($v['name'] . ' - OM Trip and Travels');
+        }
+    }
+    foreach ($seenImgs as $imgPath => $imgTitle) {
         $xml .= "    <image:image>\n";
-        $xml .= "      <image:loc>" . htmlspecialchars($baseUrl . $v['primary_image'], ENT_XML1) . "</image:loc>\n";
-        $xml .= "      <image:title>" . htmlspecialchars($v['name'] . ' on Rent in Indore - OM Trip and Travels', ENT_XML1) . "</image:title>\n";
+        $xml .= "      <image:loc>" . htmlspecialchars($baseUrl . $imgPath, ENT_XML1) . "</image:loc>\n";
+        $xml .= "      <image:title>" . htmlspecialchars($imgTitle, ENT_XML1) . "</image:title>\n";
         $xml .= "    </image:image>\n";
     }
     $xml .= "  </url>\n";
@@ -120,119 +131,119 @@ $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pagesSeo = [
     [
         'page_key'         => 'home',
-        'title'            => 'OM Trip and Travels | Force Urbania, Maharaja Tempo Traveller & Cab Rental in Indore',
-        'meta_description' => 'Book Force Urbania 17-Seater, Maharaja Tempo Traveller, Innova Crysta & Toyota Fortuner on rent in Indore. Tour packages for Ujjain, Omkareshwar, Khatu Shyam Ji, Sanwaliya Seth, Chittorgarh, Jaipur & Rajasthan. Call +91 99269 00522.',
+        'title'            => 'OM Trip and Travels | Force Urbania, Tempo Traveller & Car Rental in Indore',
+        'meta_description' => 'Book Force Urbania 17-Seater, Maharaja 1x1, 14+1, 16+1 & 25+1 Tempo Travellers, Innova Crysta and Fortuner in Indore. Trips for Ujjain, Omkareshwar, Khatu Shyam Ji and Rajasthan. Call +91 99269 00522.',
         'canonical'        => "{$baseUrl}/",
-        'og_title'         => 'OM Trip and Travels — Luxury Urbania & Tempo Traveller Rental in Indore',
-        'og_description'   => 'Indore\'s trusted group travel partner for Ujjain, Omkareshwar, Khatu Shyam Ji, Sanwaliya Seth, Jaipur, Udaipur & MP/Rajasthan tours.',
+        'og_title'         => 'OM Trip and Travels | Force Urbania & Tempo Traveller Rental in Indore',
+        'og_description'   => 'Clean AC vans, Tempo Travellers and SUVs from Indore for Ujjain, Omkareshwar, Khatu Shyam Ji, Sanwaliya Seth and Rajasthan.',
         'og_image'         => "{$baseUrl}/assets/images/og-default.jpg",
     ],
     [
         'page_key'         => 'fleet',
-        'title'            => 'Our Fleet — Force Urbania, Maharaja Tempo Traveller, Innova Crysta & Fortuner | OM Trip and Travels',
-        'meta_description' => 'Compare and book clean AC white Force Urbania, 1x1 Maharaja Tempo Traveller, 12/17-Seater Tempo Traveller, Innova Crysta & Fortuner in Indore with verified drivers.',
+        'title'            => 'Our Fleet | Force Urbania, 14+1, 16+1, 25+1 Tempo Traveller, Innova & Fortuner',
+        'meta_description' => 'Compare seating and book white Force Urbania, Maharaja 1x1, 14+1, 16+1 and 25+1 Tempo Travellers, Innova Crysta and Toyota Fortuner in Indore with verified drivers.',
         'canonical'        => "{$baseUrl}/fleet",
         'og_title'         => 'Our Vehicle Fleet in Indore | OM Trip and Travels',
-        'og_description'   => 'Explore 17-Seater Force Urbania, Maharaja Tempo Traveller, Innova Crysta & Fortuner available for rent in Indore.',
+        'og_description'   => 'Hire Force Urbania, 14+1, 16+1, 25+1 Tempo Travellers, Innova Crysta and Fortuner in Indore.',
         'og_image'         => "{$baseUrl}/assets/images/vehicles/urbania.png",
     ],
     [
         'page_key'         => 'packages',
-        'title'            => 'Tour Packages from Indore | Ujjain, Khatu Shyam Ji, Sanwaliya Seth, Jaipur & Rajasthan',
-        'meta_description' => 'Explore curated group tour packages from Indore: Ujjain Mahakaleshwar, Omkareshwar, Maheshwar-Mandu, Pachmarhi, Khatu Shyam Ji, Sanwaliya Seth, Chittorgarh, Jaipur & Udaipur.',
+        'title'            => 'Tour Packages from Indore | Ujjain, Khatu Shyam Ji, Sanwaliya Seth & Rajasthan',
+        'meta_description' => 'Custom road trip and temple darshan packages from Indore to Ujjain Mahakaleshwar, Omkareshwar, Maheshwar, Mandu, Pachmarhi, Khatu Shyam Ji, Sanwaliya Seth and Jaipur.',
         'canonical'        => "{$baseUrl}/packages",
         'og_title'         => 'MP & Rajasthan Tour Packages from Indore | OM Trip and Travels',
-        'og_description'   => 'Customizable group travel packages for Mahakaleshwar Ujjain, Omkareshwar, Khatu Shyam Ji, Sanwaliya Seth, Chittorgarh & Rajasthan.',
+        'og_description'   => 'Family and group packages from Indore for Ujjain, Omkareshwar, Khatu Shyam Ji, Sanwaliya Seth, Chittorgarh and Jaipur.',
         'og_image'         => "{$baseUrl}/assets/images/packages/khatu-shyam.jpg",
     ],
     [
         'page_key'         => 'about',
-        'title'            => 'About Us | Urbania & Tempo Traveller Specialists | OM Trip and Travels Indore',
-        'meta_description' => 'Learn about OM Trip and Travels, Indore\'s premier car rental and group tour specialist providing safe, sanitized AC Force Urbania, Tempo Traveller & SUVs.',
+        'title'            => 'About Us | Force Urbania & Tempo Traveller Desk in Indore | OM Trip and Travels',
+        'meta_description' => 'Meet OM Trip and Travels in Vijay Nagar, Indore. We run Force Urbania, Maharaja, 14+1, 16+1 and 25+1 Tempo Travellers, Innova Crysta and Fortuner for group travel.',
         'canonical'        => "{$baseUrl}/about",
-        'og_title'         => 'About OM Trip and Travels — Indore',
-        'og_description'   => 'Trusted by 5,000+ families and corporate groups for pilgrimages, weddings, and outstation tours across MP & Rajasthan.',
+        'og_title'         => 'About OM Trip and Travels, Indore',
+        'og_description'   => 'Local Indore vehicle fleet serving families, weddings and pilgrimages across MP and Rajasthan.',
         'og_image'         => "{$baseUrl}/assets/images/og-default.jpg",
     ],
     [
         'page_key'         => 'contact',
         'title'            => 'Contact Us | Cab & Tempo Traveller Booking Indore (+91 99269 00522)',
-        'meta_description' => 'Contact OM Trip and Travels at Scheme 54 Vijay Nagar, Indore for instant quotes on Force Urbania, Tempo Traveller, Innova Crysta, and tour packages.',
+        'meta_description' => 'Call +91 99269 00522 or +91 98262 58844, or visit OM Trip and Travels at Scheme 54 Vijay Nagar, Indore for Force Urbania, Tempo Traveller and cab quotes.',
         'canonical'        => "{$baseUrl}/contact",
-        'og_title'         => 'Contact OM Trip and Travels Indore',
-        'og_description'   => 'Call or WhatsApp +91 99269 00522 for instant vehicle quotes in Indore.',
+        'og_title'         => 'Contact OM Trip and Travels, Indore',
+        'og_description'   => 'Call or WhatsApp +91 99269 00522 for direct vehicle availability and quotes in Indore.',
         'og_image'         => "{$baseUrl}/assets/images/og-default.jpg",
     ],
     [
         'page_key'         => 'airport-transfers',
         'title'            => 'Indore Airport Taxi & Group Transfers | Devi Ahilyabai Holkar Airport (IDR)',
-        'meta_description' => 'Book punctual 24/7 Indore Airport pickup & drop taxis, Force Urbania, Innova Crysta, and Tempo Travellers from Devi Ahilyabai Holkar Airport to Ujjain, Indore & outstation.',
+        'meta_description' => 'Book on-time pickup and drop cabs, Force Urbania vans and Tempo Travellers at Devi Ahilyabai Holkar Airport (IDR) for Indore city, Ujjain and outstation travel.',
         'canonical'        => "{$baseUrl}/airport-transfers",
         'og_title'         => '24x7 Indore Airport Cab & Urbania Transfers',
-        'og_description'   => 'On-time airport transfers at Devi Ahilyabai Holkar Airport (IDR) to Indore hotels, Ujjain & Omkareshwar.',
+        'og_description'   => 'Timely pickups at Devi Ahilyabai Holkar Airport (IDR) to Indore hotels, Ujjain and Omkareshwar.',
         'og_image'         => "{$baseUrl}/assets/images/og-default.jpg",
     ],
     [
         'page_key'         => 'booking',
         'title'            => 'Booking Request | Hire Urbania, Tempo Traveller & SUV in Indore',
-        'meta_description' => 'Request a quick callback and quotation for Force Urbania, Maharaja Tempo Traveller, Innova Crysta, or tour packages from Indore. Call +91 99269 00522.',
+        'meta_description' => 'Send your dates, pickup point and group size for Force Urbania, Tempo Traveller, Innova Crysta or Fortuner quotes from Indore. Call +91 99269 00522.',
         'canonical'        => "{$baseUrl}/booking",
-        'og_title'         => 'Quick Booking Enquiry | OM Trip and Travels Indore',
-        'og_description'   => 'Submit your trip dates and group size for instant transparent pricing with zero hidden charges.',
+        'og_title'         => 'Quick Booking Request | OM Trip and Travels Indore',
+        'og_description'   => 'Share your travel dates and headcount for direct rates with no online payment needed.',
         'og_image'         => "{$baseUrl}/assets/images/og-default.jpg",
     ],
     [
         'page_key'         => 'gallery',
         'title'            => 'Fleet & Tour Photo Gallery | OM Trip and Travels Indore',
-        'meta_description' => 'View real photos of our white Force Urbania, Maharaja Tempo Traveller, Innova Crysta, Fortuner, and MP & Rajasthan pilgrimage destinations.',
+        'meta_description' => 'View photos of our Force Urbania, Maharaja, 14+1, 16+1 and 25+1 Tempo Travellers, Innova Crysta, Fortuner, and MP & Rajasthan routes.',
         'canonical'        => "{$baseUrl}/gallery",
         'og_title'         => 'Photo Gallery | OM Trip and Travels Indore',
-        'og_description'   => 'Browse our modern fleet and spiritual & heritage destination photos.',
+        'og_description'   => 'Browse exterior and cabin photos of our Indore fleet and pilgrimage routes.',
         'og_image'         => "{$baseUrl}/assets/images/vehicles/urbania.png",
     ],
     [
         'page_key'         => 'testimonials',
-        'title'            => 'Customer Reviews & Testimonials | OM Trip and Travels Indore',
-        'meta_description' => 'Read genuine 5-star reviews from families, pilgrims, wedding planners, and corporate teams who travelled with OM Trip and Travels Indore.',
+        'title'            => 'Customer Reviews & Feedback | OM Trip and Travels Indore',
+        'meta_description' => 'Read real reviews from families, wedding planners and corporate teams who hired Force Urbania, Tempo Travellers and SUVs from OM Trip and Travels Indore.',
         'canonical'        => "{$baseUrl}/testimonials",
         'og_title'         => 'Customer Reviews | OM Trip and Travels Indore',
-        'og_description'   => 'Verified feedback from our happy travellers across Ujjain, Omkareshwar, Khatu Shyam Ji & Rajasthan.',
+        'og_description'   => 'Customer feedback from trips to Ujjain, Omkareshwar, Pachmarhi, Khatu Shyam Ji and Rajasthan.',
         'og_image'         => "{$baseUrl}/assets/images/og-default.jpg",
     ],
     [
         'page_key'         => 'faq',
-        'title'            => 'Frequently Asked Questions (FAQ) | OM Trip and Travels Indore',
-        'meta_description' => 'Answers on Force Urbania & Tempo Traveller per-km rates, driver allowance, state border taxes, AC comfort, and booking policies in Indore.',
+        'title'            => 'Frequently Asked Questions | Booking & Fare Info | OM Trip and Travels Indore',
+        'meta_description' => 'Answers on Force Urbania & Tempo Traveller rates, driver bhatta, state border taxes, AC comfort and outstation booking from Indore.',
         'canonical'        => "{$baseUrl}/faq",
         'og_title'         => 'FAQs | OM Trip and Travels Indore',
-        'og_description'   => 'Everything you need to know before booking your group vehicle or pilgrimage tour from Indore.',
+        'og_description'   => 'Helpful answers before booking your group van or SUV from Indore.',
         'og_image'         => "{$baseUrl}/assets/images/og-default.jpg",
     ],
     [
         'page_key'         => 'blog',
-        'title'            => 'Travel Guides & Tips Blog | Indore, MP & Rajasthan Tours | OM Trip and Travels',
-        'meta_description' => 'Helpful road trip guides for Mahakaleshwar Ujjain darshan, Force Urbania vs Tempo Traveller comparisons, and top getaways near Indore.',
+        'title'            => 'Travel Guides & Road Trip Blog | Indore, MP & Rajasthan | OM Trip and Travels',
+        'meta_description' => 'Practical travel notes for Mahakaleshwar Ujjain darshan, Urbania vs Tempo Traveller selection and weekend road trips from Indore.',
         'canonical'        => "{$baseUrl}/blog",
         'og_title'         => 'Travel Blog & Road Trip Guides | OM Trip and Travels',
-        'og_description'   => 'Expert guides for planning spiritual and family trips from Indore across MP and Rajasthan.',
+        'og_description'   => 'Route notes and trip planning tips from Indore across MP and Rajasthan.',
         'og_image'         => "{$baseUrl}/assets/images/packages/ujjain.jpg",
     ],
     [
         'page_key'         => 'privacy',
         'title'            => 'Privacy Policy | OM Trip and Travels Indore',
-        'meta_description' => 'Privacy policy detailing how OM Trip and Travels handles and protects customer booking enquiries and contact information.',
+        'meta_description' => 'Privacy policy explaining how OM Trip and Travels handles and protects enquiry and booking contact details.',
         'canonical'        => "{$baseUrl}/privacy",
         'og_title'         => 'Privacy Policy | OM Trip and Travels',
-        'og_description'   => 'Learn how OM Trip and Travels protects your personal enquiry data.',
+        'og_description'   => 'How OM Trip and Travels handles your enquiry contact details.',
         'og_image'         => "{$baseUrl}/assets/images/og-default.jpg",
     ],
     [
         'page_key'         => 'terms',
         'title'            => 'Terms and Conditions | OM Trip and Travels Indore',
-        'meta_description' => 'Vehicle rental terms, interstate permit rules, toll/parking guidelines, and booking policies of OM Trip and Travels, Indore.',
+        'meta_description' => 'Standard rental terms, interstate permit rules, toll/parking notes and booking policy of OM Trip and Travels, Indore.',
         'canonical'        => "{$baseUrl}/terms",
         'og_title'         => 'Terms & Conditions | OM Trip and Travels',
-        'og_description'   => 'Rental policies and booking guidelines for OM Trip and Travels, Indore.',
+        'og_description'   => 'Vehicle rental terms and booking rules for OM Trip and Travels, Indore.',
         'og_image'         => "{$baseUrl}/assets/images/og-default.jpg",
     ],
 ];

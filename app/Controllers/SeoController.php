@@ -74,7 +74,9 @@ class SeoController extends Controller
             echo "  </url>\n";
         }
 
-        // Vehicles
+        // Vehicles (include primary + all gallery images for Google Image SEO)
+        $vehModel = new Vehicle();
+        $vehImgs  = $vehModel->getImagesForVehicleIds(array_column($vehicles, 'id'));
         foreach ($vehicles as $v) {
             $lastmod = !empty($v['updated_at']) ? date('Y-m-d', strtotime($v['updated_at'])) : $today;
             echo "  <url>\n";
@@ -82,10 +84,19 @@ class SeoController extends Controller
             echo "    <lastmod>{$lastmod}</lastmod>\n";
             echo "    <changefreq>weekly</changefreq>\n";
             echo "    <priority>0.90</priority>\n";
+            $seenImgs = [];
             if (!empty($v['primary_image'])) {
+                $seenImgs[$v['primary_image']] = $v['name'] . ' on Rent in Indore - OM Trip and Travels';
+            }
+            foreach (($vehImgs[(int)$v['id']] ?? []) as $vi) {
+                if (!empty($vi['image_path']) && !isset($seenImgs[$vi['image_path']])) {
+                    $seenImgs[$vi['image_path']] = $vi['alt_text'] ?: ($v['name'] . ' - OM Trip and Travels');
+                }
+            }
+            foreach ($seenImgs as $imgPath => $imgTitle) {
                 echo "    <image:image>\n";
-                echo "      <image:loc>" . htmlspecialchars($appUrl . $v['primary_image'], ENT_XML1) . "</image:loc>\n";
-                echo "      <image:title>" . htmlspecialchars($v['name'] . ' on Rent in Indore - OM Trip and Travels', ENT_XML1) . "</image:title>\n";
+                echo "      <image:loc>" . htmlspecialchars($appUrl . $imgPath, ENT_XML1) . "</image:loc>\n";
+                echo "      <image:title>" . htmlspecialchars($imgTitle, ENT_XML1) . "</image:title>\n";
                 echo "    </image:image>\n";
             }
             echo "  </url>\n";
@@ -135,11 +146,16 @@ class SeoController extends Controller
 
         header('Content-Type: text/plain; charset=utf-8');
         echo "User-agent: *\n";
+        echo "Allow: /\n";
         echo "Disallow: /admin/\n";
         echo "Disallow: /api/\n";
         echo "Disallow: /app/\n";
+        echo "Disallow: /bin/\n";
         echo "Disallow: /storage/\n";
-        echo "Allow: /\n\n";
+        echo "Disallow: /vendor/\n\n";
+        echo "User-agent: OAI-SearchBot\nAllow: /\nAllow: /llms.txt\nDisallow: /admin/\nDisallow: /api/\n\n";
+        echo "User-agent: PerplexityBot\nAllow: /\nAllow: /llms.txt\nDisallow: /admin/\nDisallow: /api/\n\n";
+        echo "User-agent: ClaudeBot\nAllow: /\nAllow: /llms.txt\nDisallow: /admin/\nDisallow: /api/\n\n";
         echo "Sitemap: {$appUrl}/sitemap.xml\n";
         exit;
     }
