@@ -14,7 +14,9 @@ class HomeController extends Controller
     public function index(array $params = []): void
     {
         $banners      = (new Banner())->getActive();
-        $featured     = (new Vehicle())->getFeatured(6);
+        $vehicleModel = new Vehicle();
+        $featured     = $vehicleModel->getFeatured(12);
+        $vehicleImages = $vehicleModel->getImagesForVehicleIds(array_column($featured, 'id'));
         $packages     = (new TourPackage())->getFeatured(4);
         $testimonials = (new Testimonial())->getFeatured(6);
         $blogs        = (new BlogPost())->getLatest(3);
@@ -38,7 +40,7 @@ class HomeController extends Controller
         ]);
 
         $this->render('home/index', array_merge($seo, compact(
-            'banners', 'featured', 'packages', 'testimonials',
+            'banners', 'featured', 'vehicleImages', 'packages', 'testimonials',
             'blogs', 'faqs', 'categories', 'phone', 'wa',
             'waUrl', 'waMsgTpl', 'appUrl', 'settings'
         )));

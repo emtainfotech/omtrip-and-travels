@@ -19,34 +19,78 @@
     <div class="row g-4">
         <!-- LEFT COLUMN: IMAGES & SPECS -->
         <div class="col-lg-7">
-            <!-- Main Image -->
+            <!-- Main Image Carousel -->
+            <?php
+            $pubPath = defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public');
+            $detailSlides = [];
+            $seenDetail = [];
+            if (!empty($images)) {
+                foreach ($images as $im) {
+                    if (!isset($seenDetail[$im['image_path']])) {
+                        $detailSlides[] = $im;
+                        $seenDetail[$im['image_path']] = true;
+                    }
+                }
+            }
+            if (empty($detailSlides)) {
+                $detailSlides[] = [
+                    'image_path' => $vehicle['primary_image'] ?: '/assets/images/vehicles/urbania.png',
+                    'alt_text'   => $vehicle['name'],
+                ];
+            }
+            ?>
             <div class="vehicle-gallery-main mb-3 shadow-sm">
-                <?php
-                $pubPath = defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public');
-                $vImg = $vehicle['primary_image'] ?: '/assets/images/vehicles/urbania.png';
-                $vImgVer = file_exists($pubPath . $vImg) ? filemtime($pubPath . $vImg) : time();
-                ?>
-                <img id="vehicle-main-img"
-                     src="<?= htmlspecialchars($vImg) ?>?v=<?= $vImgVer ?>"
-                     alt="<?= htmlspecialchars($vehicle['name']) ?>"
-                     onerror="this.src='/assets/images/vehicles/urbania.png'">
+                <div id="vehicle-detail-carousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3600" data-bs-pause="hover">
+                    <div class="carousel-inner">
+                        <?php foreach ($detailSlides as $idx => $sl):
+                            $sPath = $sl['image_path'];
+                            $sVer  = file_exists($pubPath . $sPath) ? filemtime($pubPath . $sPath) : time();
+                            $isPhoto = !(strpos($sPath, '/assets/images/vehicles/') === 0
+                                && stripos($sPath, 'interior') === false
+                                && stripos($sPath, 'seats') === false
+                                && stripos($sPath, 'dashboard') === false
+                                && stripos($sPath, 'scenic') === false);
+                        ?>
+                        <div class="carousel-item <?= $idx === 0 ? 'active' : '' ?>">
+                            <img src="<?= htmlspecialchars($sPath . '?v=' . $sVer) ?>"
+                                 alt="<?= htmlspecialchars($sl['alt_text'] ?: $vehicle['name']) ?>"
+                                 class="<?= $isPhoto ? 'is-interior' : '' ?>"
+                                 onerror="this.src='/assets/images/vehicles/urbania.png'">
+                            <?php if (!empty($sl['alt_text'])): ?>
+                            <div class="vehicle-detail-caption"><?= htmlspecialchars($sl['alt_text']) ?></div>
+                            <?php endif; ?>
+                        </div>
+                        <?php endforeach; ?>
+                    </div>
+                    <?php if (count($detailSlides) > 1): ?>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#vehicle-detail-carousel" data-bs-slide="prev" aria-label="Previous image">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#vehicle-detail-carousel" data-bs-slide="next" aria-label="Next image">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                    <?php endif; ?>
+                </div>
             </div>
 
-            <!-- Thumbnails (Exterior + Interior + Dashboard) -->
-            <?php if (!empty($images) && count($images) > 1): ?>
+            <!-- Thumbnails (All Exterior + Tour + Interior + Cabin Views) -->
+            <?php if (count($detailSlides) > 1): ?>
             <div class="vehicle-gallery-thumbs mb-4">
-                <?php foreach ($images as $idx => $img):
-                    $tVer = file_exists($pubPath . $img['image_path']) ? filemtime($pubPath . $img['image_path']) : time();
-                    $tSrc = $img['image_path'] . '?v=' . $tVer;
-                    $isInt = (stripos($img['image_path'], 'interior') !== false || stripos($img['image_path'], 'seats') !== false || stripos($img['image_path'], 'dashboard') !== false || stripos($img['image_path'], 'scenic') !== false);
+                <?php foreach ($detailSlides as $idx => $img):
+                    $sPath = $img['image_path'];
+                    $tVer  = file_exists($pubPath . $sPath) ? filemtime($pubPath . $sPath) : time();
+                    $tSrc  = $sPath . '?v=' . $tVer;
+                    $isInt = (stripos($sPath, 'interior') !== false || stripos($sPath, 'seats') !== false || stripos($sPath, 'dashboard') !== false || stripos($sPath, 'cabin') !== false || stripos($sPath, 'scenic') !== false || strpos($sPath, '/assets/images/fleet/') === 0);
                     $lbl = 'Exterior';
-                    if (stripos($img['image_path'], 'scenic') !== false) $lbl = 'On Road';
-                    elseif (stripos($img['image_path'], 'dashboard') !== false) $lbl = 'Dashboard';
-                    elseif (stripos($img['image_path'], 'seats') !== false) $lbl = 'Seats';
-                    elseif (stripos($img['image_path'], 'interior-2') !== false) $lbl = 'Cabin 2';
-                    elseif (stripos($img['image_path'], 'interior') !== false) $lbl = 'Interior';
+                    if (stripos($sPath, 'dashboard') !== false) $lbl = 'Dashboard';
+                    elseif (stripos($sPath, 'cabin') !== false) $lbl = 'Cabin';
+                    elseif (stripos($sPath, 'seats') !== false) $lbl = 'Seats';
+                    elseif (stripos($sPath, 'interior-2') !== false) $lbl = 'Cabin 2';
+                    elseif (stripos($sPath, 'interior') !== false) $lbl = 'Interior';
+                    elseif (stripos($sPath, 'scenic') !== false || strpos($sPath, '/assets/images/fleet/') === 0) $lbl = 'Tour View';
                 ?>
                 <div class="thumb-item <?= $idx === 0 ? 'active' : '' ?>"
+                     data-slide-to="<?= $idx ?>"
                      data-full="<?= htmlspecialchars($tSrc) ?>"
                      data-type="<?= $isInt ? 'interior' : 'exterior' ?>">
                     <img src="<?= htmlspecialchars($tSrc) ?>"

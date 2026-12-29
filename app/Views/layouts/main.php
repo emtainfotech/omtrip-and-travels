@@ -179,9 +179,12 @@ $flash = App\Core\Session::allFlash();
                         <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item" href="/fleet/force-urbania">Force Urbania (17 Seater)</a></li>
                         <li><a class="dropdown-item" href="/fleet/maharaja-tempo-traveller"><span class="badge bg-warning text-dark me-1">VIP</span> Maharaja Tempo Traveller</a></li>
+                        <li><a class="dropdown-item" href="/fleet/14-seater-tempo-traveller">14+1 Seater Tempo Traveller</a></li>
+                        <li><a class="dropdown-item" href="/fleet/16-seater-tempo-traveller">16+1 Seater Tempo Traveller</a></li>
+                        <li><a class="dropdown-item" href="/fleet/25-seater-tempo-traveller">25+1 Seater Tempo Traveller</a></li>
                         <li><a class="dropdown-item" href="/fleet/tempo-traveller">Tempo Traveller (12/17 Seater)</a></li>
-                        <li><a class="dropdown-item" href="/fleet/innova-crysta">Innova Crysta</a></li>
-                        <li><a class="dropdown-item" href="/fleet/toyota-fortuner">Toyota Fortuner</a></li>
+                        <li><a class="dropdown-item" href="/fleet/innova-crysta">Innova Crysta (7 Seater)</a></li>
+                        <li><a class="dropdown-item" href="/fleet/toyota-fortuner">Toyota Fortuner (7 Seater)</a></li>
                     </ul>
                 </li>
                 <li class="nav-item dropdown">

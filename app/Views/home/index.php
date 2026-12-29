@@ -218,133 +218,161 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
 
 
 
-<!-- 4. OUR FLEET SHOWCASE -->
+<!-- 4. OUR FLEET SHOWCASE (AUTO-SLIDING CAROUSEL + PER-CARD IMAGE SLIDER) -->
 <section class="py-5 fleet-showcase-section">
     <div class="container">
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
             <div>
                 <h2 class="section-heading mb-1">Our Fleet &ndash; Choose the Right Vehicle for Your Trip</h2>
                 <p class="text-muted mb-0">Well-maintained, comfortable and AC vehicles for every group size and travel need.</p>
             </div>
-            <a href="/fleet" class="btn btn-outline-primary btn-pill mt-3 mt-md-0">
-                View All Vehicles <i class="bi bi-arrow-right ms-1"></i>
-            </a>
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" class="fleet-nav-btn" id="fleet-carousel-prev" aria-label="Previous vehicle">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <button type="button" class="fleet-nav-btn" id="fleet-carousel-next" aria-label="Next vehicle">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+                <a href="/fleet" class="btn btn-outline-primary btn-pill ms-1">
+                    View All <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
         </div>
 
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-5 g-3 justify-content-center">
-            <?php
-            $fleetCards = [
-                'force-urbania' => [
-                    'name' => 'Force Urbania',
-                    'badge' => 'Premium',
-                    'badge_class' => 'badge-pill-orange',
-                    'img' => '/assets/images/vehicles/urbania.png',
-                    'specs' => [
-                        ['icon' => 'bi-people-fill', 'text' => '17 Seats'],
-                        ['icon' => 'bi-snow', 'text' => 'AC'],
-                        ['icon' => 'bi-briefcase-fill', 'text' => 'Spacious'],
-                    ],
-                    'ideal' => 'Family Trips, Corporate Tours, Weddings, Pilgrimage'
-                ],
-                'maharaja-tempo-traveller' => [
-                    'name' => 'Maharaja Tempo Traveller',
-                    'badge' => 'Royal Luxury',
-                    'badge_class' => 'badge-pill-orange',
-                    'img' => '/assets/images/vehicles/maharaja-tempo-traveller.png',
-                    'specs' => [
-                        ['icon' => 'bi-stars', 'text' => '1x1 VIP Seats'],
-                        ['icon' => 'bi-snow', 'text' => 'AC + LED Roof'],
-                        ['icon' => 'bi-gem', 'text' => 'Executive'],
-                    ],
-                    'ideal' => 'VIP Movement, Royal Weddings, Luxury Pilgrimages'
-                ],
-                'tempo-traveller' => [
-                    'name' => 'Tempo Traveller',
-                    'badge' => 'Group Favourite',
-                    'badge_class' => 'badge-pill-amber',
-                    'img' => '/assets/images/vehicles/tempo-traveller.png',
-                    'specs' => [
-                        ['icon' => 'bi-people-fill', 'text' => '12 / 17 Seats'],
-                        ['icon' => 'bi-snow', 'text' => 'AC'],
-                        ['icon' => 'bi-briefcase-fill', 'text' => 'Comfortable'],
-                    ],
-                    'ideal' => 'Group Tours, School/College Trips, Religious Yatra'
-                ],
-                'innova-crysta' => [
-                    'name' => 'Innova Crysta',
-                    'badge' => 'Family Choice',
-                    'badge_class' => 'badge-pill-orange',
-                    'img' => '/assets/images/vehicles/innova-crysta.png',
-                    'specs' => [
-                        ['icon' => 'bi-people-fill', 'text' => '7 / 8 Seats'],
-                        ['icon' => 'bi-snow', 'text' => 'AC'],
-                        ['icon' => 'bi-briefcase-fill', 'text' => 'Premium'],
-                    ],
-                    'ideal' => 'Family Travel, Outstation Trips, Business Travel'
-                ],
-                'toyota-fortuner' => [
-                    'name' => 'Toyota Fortuner',
-                    'badge' => 'Luxury',
-                    'badge_class' => 'badge-pill-amber',
-                    'img' => '/assets/images/vehicles/fortuner.png',
-                    'specs' => [
-                        ['icon' => 'bi-people-fill', 'text' => '7 Seats'],
-                        ['icon' => 'bi-snow', 'text' => 'AC'],
-                        ['icon' => 'bi-briefcase-fill', 'text' => 'SUV'],
-                    ],
-                    'ideal' => 'VIP Travel, Weddings, Corporate & Long Tours'
-                ]
-            ];
+        <?php
+        $badgeMap = [
+            'force-urbania'              => ['Premium',         'badge-pill-orange'],
+            'maharaja-tempo-traveller'   => ['Royal Luxury',    'badge-pill-orange'],
+            '14-seater-tempo-traveller'  => ['14+1 Seater',     'badge-pill-amber'],
+            '16-seater-tempo-traveller'  => ['16+1 Seater',     'badge-pill-orange'],
+            '25-seater-tempo-traveller'  => ['25+1 Coach',      'badge-pill-amber'],
+            'innova-crysta'              => ['Family Choice',   'badge-pill-orange'],
+            'toyota-fortuner'            => ['Luxury SUV',      'badge-pill-amber'],
+            'tempo-traveller'            => ['Group Favourite', 'badge-pill-amber'],
+        ];
+        $pubPath = defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public');
+        $fleetList = !empty($featured) ? $featured : [];
+        ?>
 
-            foreach ($fleetCards as $slug => $meta):
-                $vPage = "/fleet/{$slug}";
-                $vWaMsg = "Hello OM Trip and Travels, I am interested in booking the " . $meta['name'] . " on rent in Indore. Page: " . $appUrl . $vPage;
-                $vWaUrl = "https://wa.me/{$wa}?text=" . rawurlencode($vWaMsg);
-                $pubPath = defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public');
-                $imgVer = file_exists($pubPath . $meta['img']) ? filemtime($pubPath . $meta['img']) : time();
-                $extSrc = $meta['img'] . '?v=' . $imgVer;
-            ?>
-            <div class="col">
-                <div class="card mockup-vehicle-card h-100">
-                    <div class="mockup-card-img-wrap">
-                        <span class="mockup-corner-badge <?= $meta['badge_class'] ?>"><?= $meta['badge'] ?></span>
-                        <a href="<?= $vPage ?>" class="w-100 h-100 d-flex align-items-center justify-content-center">
-                            <img src="<?= htmlspecialchars($extSrc) ?>" alt="<?= htmlspecialchars($meta['name']) ?>" class="vehicle-mockup-img" loading="lazy">
-                        </a>
-                    </div>
-                    <div class="card-body d-flex flex-column p-3">
-                        <h3 class="mockup-vehicle-name mb-2">
-                            <a href="<?= $vPage ?>"><?= htmlspecialchars($meta['name']) ?></a>
-                        </h3>
+        <div class="fleet-carousel-viewport" id="home-fleet-viewport">
+            <div class="fleet-carousel-track" id="home-fleet-track">
+                <?php foreach ($fleetList as $vIdx => $v):
+                    $vid     = (int)$v['id'];
+                    $slug    = $v['slug'];
+                    $vPage   = "/fleet/{$slug}";
+                    $vWaMsg  = "Hello OM Trip and Travels, I am interested in booking the " . $v['name'] . " (" . (int)$v['seats'] . " Seater) on rent in Indore. Page: " . $appUrl . $vPage;
+                    $vWaUrl  = "https://wa.me/{$wa}?text=" . rawurlencode($vWaMsg);
+                    [$badgeTxt, $badgeCls] = $badgeMap[$slug] ?? [((int)$v['seats'] . ' Seater'), 'badge-pill-orange'];
 
-                        <!-- Specs row -->
-                        <div class="mockup-specs-row mb-2">
-                            <?php foreach ($meta['specs'] as $sp): ?>
-                            <span class="spec-tag"><i class="bi <?= $sp['icon'] ?> me-1"></i><?= $sp['text'] ?></span>
-                            <?php endforeach; ?>
+                    $features = json_decode($v['features'] ?? '[]', true) ?: [];
+                    $idealArr = json_decode($v['ideal_for'] ?? '[]', true) ?: [];
+                    $idealTxt = !empty($idealArr) ? implode(', ', array_slice($idealArr, 0, 3)) : ($v['short_description'] ?? '');
+
+                    // Build deduplicated carousel slides (primary_image + all vehicle_images)
+                    $slides = [];
+                    $seenPaths = [];
+                    if (!empty($v['primary_image'])) {
+                        $slides[] = ['image_path' => $v['primary_image'], 'alt_text' => $v['name']];
+                        $seenPaths[$v['primary_image']] = true;
+                    }
+                    foreach (($vehicleImages[$vid] ?? []) as $vi) {
+                        if (!isset($seenPaths[$vi['image_path']])) {
+                            $slides[] = $vi;
+                            $seenPaths[$vi['image_path']] = true;
+                        }
+                    }
+                    if (empty($slides)) {
+                        $slides[] = ['image_path' => '/assets/images/vehicles/urbania.png', 'alt_text' => $v['name']];
+                    }
+                    $carId = "home-veh-carousel-{$vid}";
+                    $intervalMs = 2600 + (($vIdx % 4) * 350);
+                ?>
+                <div class="fleet-carousel-slide">
+                    <div class="card mockup-vehicle-card h-100">
+                        <div class="mockup-card-img-wrap">
+                            <span class="mockup-corner-badge <?= $badgeCls ?>"><?= htmlspecialchars($badgeTxt) ?></span>
+
+                            <?php if (count($slides) > 1): ?>
+                            <div id="<?= $carId ?>" class="carousel slide carousel-fade vehicle-card-carousel w-100 h-100" data-bs-ride="carousel" data-bs-interval="<?= $intervalMs ?>" data-bs-pause="hover">
+                                <div class="carousel-inner w-100 h-100">
+                                    <?php foreach ($slides as $sIdx => $sl):
+                                        $sPath = $sl['image_path'];
+                                        $sVer  = file_exists($pubPath . $sPath) ? filemtime($pubPath . $sPath) : time();
+                                        $isStudio = (strpos($sPath, '/assets/images/vehicles/') === 0
+                                            && stripos($sPath, 'interior') === false
+                                            && stripos($sPath, 'seats') === false
+                                            && stripos($sPath, 'dashboard') === false
+                                            && stripos($sPath, 'scenic') === false);
+                                    ?>
+                                    <div class="carousel-item h-100 <?= $sIdx === 0 ? 'active' : '' ?>">
+                                        <a href="<?= $vPage ?>" class="w-100 h-100 d-flex align-items-center justify-content-center">
+                                            <img src="<?= htmlspecialchars($sPath . '?v=' . $sVer) ?>"
+                                                 alt="<?= htmlspecialchars($sl['alt_text'] ?: $v['name']) ?>"
+                                                 class="vehicle-mockup-img <?= $isStudio ? 'is-studio' : 'is-photo' ?>"
+                                                 loading="lazy">
+                                        </a>
+                                    </div>
+                                    <?php endforeach; ?>
+                                </div>
+                                <button class="carousel-control-prev card-carousel-ctrl" type="button" data-bs-target="#<?= $carId ?>" data-bs-slide="prev" aria-label="Previous image">
+                                    <span class="bi bi-chevron-left"></span>
+                                </button>
+                                <button class="carousel-control-next card-carousel-ctrl" type="button" data-bs-target="#<?= $carId ?>" data-bs-slide="next" aria-label="Next image">
+                                    <span class="bi bi-chevron-right"></span>
+                                </button>
+                                <div class="carousel-indicators card-carousel-dots">
+                                    <?php foreach (array_slice($slides, 0, 6) as $dIdx => $_): ?>
+                                    <button type="button" data-bs-target="#<?= $carId ?>" data-bs-slide-to="<?= $dIdx ?>" class="<?= $dIdx === 0 ? 'active' : '' ?>" aria-label="Slide <?= $dIdx + 1 ?>"></button>
+                                    <?php endforeach; ?>
+                                </div>
+                            </div>
+                            <?php else:
+                                $sPath = $slides[0]['image_path'];
+                                $sVer  = file_exists($pubPath . $sPath) ? filemtime($pubPath . $sPath) : time();
+                            ?>
+                            <a href="<?= $vPage ?>" class="w-100 h-100 d-flex align-items-center justify-content-center">
+                                <img src="<?= htmlspecialchars($sPath . '?v=' . $sVer) ?>" alt="<?= htmlspecialchars($v['name']) ?>" class="vehicle-mockup-img is-studio" loading="lazy">
+                            </a>
+                            <?php endif; ?>
                         </div>
 
-                        <!-- Ideal for -->
-                        <p class="mockup-ideal-text text-muted mb-3 flex-grow-1">
-                            <strong>Ideal for:</strong> <?= htmlspecialchars($meta['ideal']) ?>
-                        </p>
+                        <div class="card-body d-flex flex-column p-3">
+                            <h3 class="mockup-vehicle-name mb-2">
+                                <a href="<?= $vPage ?>"><?= htmlspecialchars($v['name']) ?></a>
+                            </h3>
 
-                        <!-- Dual Action Buttons -->
-                        <div class="fleet-card-actions">
-                            <div class="d-flex gap-2">
-                                <a href="tel:<?= htmlspecialchars($phone) ?>" class="btn-fleet-call flex-fill" data-log-call="1" title="Call to book <?= htmlspecialchars($meta['name']) ?>">
-                                    <i class="bi bi-telephone-fill"></i><span>Call Now</span>
-                                </a>
-                                <a href="<?= htmlspecialchars($vWaUrl) ?>" target="_blank" rel="noopener" class="btn-fleet-wa flex-fill" data-log-whatsapp="1" title="WhatsApp enquiry for <?= htmlspecialchars($meta['name']) ?>">
-                                    <i class="bi bi-whatsapp"></i><span>WhatsApp</span>
-                                </a>
+                            <!-- Specs row -->
+                            <div class="mockup-specs-row mb-2">
+                                <span class="spec-tag"><i class="bi bi-people-fill me-1"></i><?= (int)$v['seats'] ?> Seats</span>
+                                <span class="spec-tag"><i class="bi bi-snow me-1"></i><?= !empty($v['has_ac']) ? 'AC' : 'Non-AC' ?></span>
+                                <?php if (!empty($features[2] ?? $features[0])): ?>
+                                <span class="spec-tag"><i class="bi bi-check2-circle me-1"></i><?= htmlspecialchars(mb_strimwidth((string)($features[2] ?? $features[0]), 0, 16, '..')) ?></span>
+                                <?php endif; ?>
+                            </div>
+
+                            <!-- Ideal for -->
+                            <p class="mockup-ideal-text text-muted mb-3 flex-grow-1">
+                                <strong>Ideal for:</strong> <?= htmlspecialchars($idealTxt) ?>
+                            </p>
+
+                            <!-- Dual Action Buttons -->
+                            <div class="fleet-card-actions">
+                                <div class="d-flex gap-2">
+                                    <a href="tel:<?= htmlspecialchars($phone) ?>" class="btn-fleet-call flex-fill" data-log-call="1" data-vehicle-id="<?= $vid ?>" title="Call to book <?= htmlspecialchars($v['name']) ?>">
+                                        <i class="bi bi-telephone-fill"></i><span>Call Now</span>
+                                    </a>
+                                    <a href="<?= htmlspecialchars($vWaUrl) ?>" target="_blank" rel="noopener" class="btn-fleet-wa flex-fill" data-log-whatsapp="1" data-vehicle-id="<?= $vid ?>" title="WhatsApp enquiry for <?= htmlspecialchars($v['name']) ?>">
+                                        <i class="bi bi-whatsapp"></i><span>WhatsApp</span>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
+                <?php endforeach; ?>
             </div>
-            <?php endforeach; ?>
         </div>
+        <div class="fleet-carousel-dots mt-3" id="home-fleet-dots"></div>
     </div>
 </section>
 
@@ -376,21 +404,21 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                         </a>
                     </div>
                     <div class="col-md-4 col-sm-4">
-                        <a href="/fleet/tempo-traveller" class="group-size-card">
+                        <a href="/fleet/14-seater-tempo-traveller" class="group-size-card">
                             <div class="group-size-icon"><i class="bi bi-truck-front-fill"></i></div>
                             <div class="group-size-content">
-                                <div class="group-size-seats">8 &ndash; 12 Seats</div>
-                                <div class="group-size-names">Tempo Traveller <span class="sub">(12 Seater)</span></div>
+                                <div class="group-size-seats">12 &ndash; 14 Seats</div>
+                                <div class="group-size-names">Tempo Traveller <span class="sub">(Maharaja / 14+1)</span></div>
                             </div>
                             <i class="bi bi-chevron-right ms-auto"></i>
                         </a>
                     </div>
                     <div class="col-md-4 col-sm-4">
-                        <a href="/fleet/force-urbania" class="group-size-card">
+                        <a href="/fleet?category=tempo-traveller" class="group-size-card">
                             <div class="group-size-icon"><i class="bi bi-bus-front-fill"></i></div>
                             <div class="group-size-content">
-                                <div class="group-size-seats">13 &ndash; 17 Seats</div>
-                                <div class="group-size-names">Urbania / Tempo <span class="sub">(17 Seater)</span></div>
+                                <div class="group-size-seats">16 &ndash; 25+1 Seats</div>
+                                <div class="group-size-names">Urbania / Coach <span class="sub">(16+1, 17, 25+1)</span></div>
                             </div>
                             <i class="bi bi-chevron-right ms-auto"></i>
                         </a>

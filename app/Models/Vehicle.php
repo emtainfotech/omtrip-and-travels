@@ -79,6 +79,30 @@ class Vehicle extends BaseModel
     }
 
     /**
+     * Get all images grouped by vehicle_id for listing/home carousels in one query.
+     *
+     * @param int[] $vehicleIds
+     * @return array<int, array<int, array<string, mixed>>>
+     */
+    public function getImagesForVehicleIds(array $vehicleIds): array
+    {
+        $ids = array_values(array_unique(array_filter(array_map('intval', $vehicleIds))));
+        if (empty($ids)) {
+            return [];
+        }
+        $placeholders = implode(',', array_fill(0, count($ids), '?'));
+        $rows = $this->db->fetchAll(
+            "SELECT * FROM vehicle_images WHERE vehicle_id IN ({$placeholders}) ORDER BY sort_order ASC, is_primary DESC, id ASC",
+            $ids
+        );
+        $grouped = [];
+        foreach ($rows as $row) {
+            $grouped[(int)$row['vehicle_id']][] = $row;
+        }
+        return $grouped;
+    }
+
+    /**
      * Get all vehicles for admin (with category).
      */
     public function getAllForAdmin(string $search = '', int $categoryId = 0, int $page = 1, int $perPage = 20): array

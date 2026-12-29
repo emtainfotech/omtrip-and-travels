@@ -10,7 +10,7 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919826258844');
 <div class="page-hero">
     <div class="container text-center">
         <h1><?= $activeCategory ? htmlspecialchars($activeCategory['name']) . ' on Rent in Indore' : 'Our Vehicle Fleet in Indore' ?></h1>
-        <p class="text-white-50 max-w-600 mx-auto">Specialists in Force Urbania, Luxury Tempo Travellers (12, 14, 17 seater), Toyota Fortuner &amp; Innova Crysta for group journeys.</p>
+        <p class="text-white-50 max-w-600 mx-auto">Specialists in Force Urbania, 14+1, 16+1, 25+1 &amp; Maharaja Tempo Travellers, Toyota Fortuner &amp; Innova Crysta for group journeys.</p>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb justify-content-center mb-0">
                 <li class="breadcrumb-item"><a href="/">Home</a></li>
@@ -41,9 +41,11 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919826258844');
                 <select name="seats" id="seatSelect" class="form-select form-select-sm" onchange="this.form.submit()">
                     <option value="0">All Seating Capacities</option>
                     <option value="7"  <?= $seats === 7 ? 'selected' : '' ?>>7 Seater (Innova / Fortuner)</option>
-                    <option value="12" <?= $seats === 12 ? 'selected' : '' ?>>12 Seater (Urbania / Tempo)</option>
-                    <option value="14" <?= $seats === 14 ? 'selected' : '' ?>>14 Seater (Tempo Traveller)</option>
-                    <option value="17" <?= $seats === 17 ? 'selected' : '' ?>>17 Seater (Large Urbania / Tempo)</option>
+                    <option value="12" <?= $seats === 12 ? 'selected' : '' ?>>12 Seater (Maharaja Tempo)</option>
+                    <option value="14" <?= $seats === 14 ? 'selected' : '' ?>>14+1 Seater (Tempo Traveller)</option>
+                    <option value="16" <?= $seats === 16 ? 'selected' : '' ?>>16+1 Seater (Tempo Traveller)</option>
+                    <option value="17" <?= $seats === 17 ? 'selected' : '' ?>>17 Seater (Force Urbania / Tempo)</option>
+                    <option value="25" <?= $seats === 25 ? 'selected' : '' ?>>25+1 Seater (Large Coach Traveller)</option>
                 </select>
                 <?php if ($categorySlug): ?>
                 <input type="hidden" name="category" value="<?= htmlspecialchars($categorySlug) ?>">
@@ -66,26 +68,79 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919826258844');
     <?php else: ?>
     <div class="row g-4">
         <?php
-        foreach ($vehicles as $v):
+        $pubPath = defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public');
+        foreach ($vehicles as $vIdx => $v):
+            $vid = (int)$v['id'];
             $vUrl = '/fleet/' . htmlspecialchars($v['slug']);
             $vPageUrl = $appUrl . $vUrl;
             $vWaMsg = "Hello OM Trip and Travels, I am interested in booking the " . $v['name'] . ". Page: " . $vPageUrl;
             $vWaUrl = "https://wa.me/{$wa}?text=" . rawurlencode($vWaMsg);
             $features = json_decode($v['features'] ?? '[]', true) ?: [];
             $idealFor = json_decode($v['ideal_for'] ?? '[]', true) ?: [];
+
+            $slides = [];
+            $seenPaths = [];
+            if (!empty($v['primary_image'])) {
+                $slides[] = ['image_path' => $v['primary_image'], 'alt_text' => $v['name']];
+                $seenPaths[$v['primary_image']] = true;
+            }
+            foreach (($vehicleImages[$vid] ?? []) as $vi) {
+                if (!isset($seenPaths[$vi['image_path']])) {
+                    $slides[] = $vi;
+                    $seenPaths[$vi['image_path']] = true;
+                }
+            }
+            if (empty($slides)) {
+                $slides[] = ['image_path' => '/assets/images/vehicles/urbania.png', 'alt_text' => $v['name']];
+            }
+            $carId = "fleet-veh-carousel-{$vid}";
+            $intervalMs = 2700 + (($vIdx % 3) * 400);
         ?>
         <div class="col-lg-4 col-md-6">
             <div class="vehicle-card card">
                 <div class="card-img-wrap">
-                    <?php
-                    $pubPath = defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public');
-                    $vImg = $v['primary_image'] ?: '/assets/images/vehicles/urbania.png';
-                    $vImgVer = file_exists($pubPath . $vImg) ? filemtime($pubPath . $vImg) : time();
-                    $extSrc = $vImg . '?v=' . $vImgVer;
+                    <?php if (count($slides) > 1): ?>
+                    <div id="<?= $carId ?>" class="carousel slide carousel-fade vehicle-card-carousel w-100 h-100" data-bs-ride="carousel" data-bs-interval="<?= $intervalMs ?>" data-bs-pause="hover">
+                        <div class="carousel-inner w-100 h-100">
+                            <?php foreach ($slides as $sIdx => $sl):
+                                $sPath = $sl['image_path'];
+                                $sVer  = file_exists($pubPath . $sPath) ? filemtime($pubPath . $sPath) : time();
+                                $isStudio = (strpos($sPath, '/assets/images/vehicles/') === 0
+                                    && stripos($sPath, 'interior') === false
+                                    && stripos($sPath, 'seats') === false
+                                    && stripos($sPath, 'dashboard') === false
+                                    && stripos($sPath, 'scenic') === false);
+                            ?>
+                            <div class="carousel-item h-100 <?= $sIdx === 0 ? 'active' : '' ?>">
+                                <a href="<?= $vUrl ?>" class="w-100 h-100 d-flex align-items-center justify-content-center">
+                                    <img src="<?= htmlspecialchars($sPath . '?v=' . $sVer) ?>"
+                                         alt="<?= htmlspecialchars($sl['alt_text'] ?: $v['name']) ?>"
+                                         class="vehicle-card-img <?= $isStudio ? 'is-studio' : 'is-photo' ?>"
+                                         loading="lazy" onerror="this.src='/assets/images/vehicles/urbania.png'">
+                                </a>
+                            </div>
+                            <?php endforeach; ?>
+                        </div>
+                        <button class="carousel-control-prev card-carousel-ctrl" type="button" data-bs-target="#<?= $carId ?>" data-bs-slide="prev" aria-label="Previous image">
+                            <span class="bi bi-chevron-left"></span>
+                        </button>
+                        <button class="carousel-control-next card-carousel-ctrl" type="button" data-bs-target="#<?= $carId ?>" data-bs-slide="next" aria-label="Next image">
+                            <span class="bi bi-chevron-right"></span>
+                        </button>
+                        <div class="carousel-indicators card-carousel-dots">
+                            <?php foreach (array_slice($slides, 0, 6) as $dIdx => $_): ?>
+                            <button type="button" data-bs-target="#<?= $carId ?>" data-bs-slide-to="<?= $dIdx ?>" class="<?= $dIdx === 0 ? 'active' : '' ?>" aria-label="Slide <?= $dIdx + 1 ?>"></button>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                    <?php else:
+                        $sPath = $slides[0]['image_path'];
+                        $sVer  = file_exists($pubPath . $sPath) ? filemtime($pubPath . $sPath) : time();
                     ?>
                     <a href="<?= $vUrl ?>" class="w-100 h-100 d-flex align-items-center justify-content-center">
-                        <img src="<?= htmlspecialchars($extSrc) ?>" alt="<?= htmlspecialchars($v['name']) ?>" class="vehicle-card-img" loading="lazy" onerror="this.src='/assets/images/vehicles/urbania.png'">
+                        <img src="<?= htmlspecialchars($sPath . '?v=' . $sVer) ?>" alt="<?= htmlspecialchars($v['name']) ?>" class="vehicle-card-img is-studio" loading="lazy" onerror="this.src='/assets/images/vehicles/urbania.png'">
                     </a>
+                    <?php endif; ?>
                     <span class="badge-seats"><i class="bi bi-people-fill me-1"></i><?= (int)$v['seats'] ?> Seater</span>
                     <span class="badge-category"><?= htmlspecialchars($v['category_name']) ?></span>
                 </div>

@@ -15,19 +15,96 @@
 
     // ---- Hero Slider (Bootstrap Carousel already handles via data attrs) ----
 
-    // ---- Vehicle Gallery Thumbnails (Detail Page) ----
-    const mainImg = document.getElementById('vehicle-main-img');
-    const thumbs  = document.querySelectorAll('.vehicle-gallery-thumbs .thumb-item, .vehicle-gallery-thumbs img');
-    if (mainImg && thumbs.length) {
+    // ---- Vehicle Gallery Detail Carousel + Thumbnail Sync ----
+    const detailCarouselEl = document.getElementById('vehicle-detail-carousel');
+    const thumbs           = document.querySelectorAll('.vehicle-gallery-thumbs .thumb-item');
+    if (detailCarouselEl && thumbs.length && window.bootstrap) {
+        const detailCarousel = window.bootstrap.Carousel.getOrCreateInstance(detailCarouselEl, {
+            interval: 3600,
+            ride: 'carousel',
+            pause: 'hover'
+        });
         thumbs.forEach(thumb => {
             thumb.addEventListener('click', () => {
-                const fullSrc = thumb.dataset.full || thumb.querySelector('img')?.src || thumb.src;
-                mainImg.src = fullSrc;
-                mainImg.classList.toggle('is-interior', thumb.dataset.type === 'interior');
+                const idx = parseInt(thumb.dataset.slideTo || '0', 10);
+                detailCarousel.to(idx);
                 thumbs.forEach(t => t.classList.remove('active'));
                 thumb.classList.add('active');
             });
         });
+        detailCarouselEl.addEventListener('slid.bs.carousel', e => {
+            thumbs.forEach(t => t.classList.remove('active'));
+            const activeThumb = document.querySelector(`.vehicle-gallery-thumbs .thumb-item[data-slide-to="${e.to}"]`);
+            if (activeThumb) activeThumb.classList.add('active');
+        });
+    }
+
+    // ---- Homepage Horizontal Fleet Carousel (Auto-Sliding Multi-Card Track) ----
+    const fleetViewport = document.getElementById('home-fleet-viewport');
+    const fleetTrack    = document.getElementById('home-fleet-track');
+    const fleetPrev     = document.getElementById('fleet-carousel-prev');
+    const fleetNext     = document.getElementById('fleet-carousel-next');
+    const fleetDotsWrap = document.getElementById('home-fleet-dots');
+    if (fleetViewport && fleetTrack) {
+        const slides = Array.from(fleetTrack.querySelectorAll('.fleet-carousel-slide'));
+        let autoTimer = null;
+
+        const getStepWidth = () => {
+            if (!slides.length) return 300;
+            const gap = 16;
+            return slides[0].getBoundingClientRect().width + gap;
+        };
+
+        const scrollBySlide = (dir) => {
+            const step = getStepWidth();
+            const maxScroll = fleetViewport.scrollWidth - fleetViewport.clientWidth;
+            if (dir > 0 && fleetViewport.scrollLeft >= maxScroll - 8) {
+                fleetViewport.scrollTo({ left: 0, behavior: 'smooth' });
+            } else if (dir < 0 && fleetViewport.scrollLeft <= 8) {
+                fleetViewport.scrollTo({ left: maxScroll, behavior: 'smooth' });
+            } else {
+                fleetViewport.scrollBy({ left: dir * step, behavior: 'smooth' });
+            }
+        };
+
+        // Build dot buttons
+        if (fleetDotsWrap && slides.length > 1) {
+            slides.forEach((_, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.setAttribute('aria-label', `Go to vehicle ${i + 1}`);
+                if (i === 0) btn.classList.add('active');
+                btn.addEventListener('click', () => {
+                    fleetViewport.scrollTo({ left: i * getStepWidth(), behavior: 'smooth' });
+                });
+                fleetDotsWrap.appendChild(btn);
+            });
+            fleetViewport.addEventListener('scroll', () => {
+                const step = getStepWidth();
+                const idx = Math.min(slides.length - 1, Math.max(0, Math.round(fleetViewport.scrollLeft / step)));
+                fleetDotsWrap.querySelectorAll('button').forEach((b, j) => b.classList.toggle('active', j === idx));
+            }, { passive: true });
+        }
+
+        if (fleetPrev) fleetPrev.addEventListener('click', () => scrollBySlide(-1));
+        if (fleetNext) fleetNext.addEventListener('click', () => scrollBySlide(1));
+
+        const startAuto = () => {
+            if (autoTimer) clearInterval(autoTimer);
+            autoTimer = setInterval(() => scrollBySlide(1), 5000);
+        };
+        const stopAuto = () => {
+            if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+        };
+
+        fleetViewport.addEventListener('mouseenter', stopAuto);
+        fleetViewport.addEventListener('mouseleave', startAuto);
+        fleetViewport.addEventListener('touchstart', stopAuto, { passive: true });
+        fleetViewport.addEventListener('touchend', startAuto, { passive: true });
+        if (fleetPrev) { fleetPrev.addEventListener('mouseenter', stopAuto); fleetPrev.addEventListener('mouseleave', startAuto); }
+        if (fleetNext) { fleetNext.addEventListener('mouseenter', stopAuto); fleetNext.addEventListener('mouseleave', startAuto); }
+
+        startAuto();
     }
 
     // ---- CSRF Token helper ----

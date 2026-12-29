@@ -32,6 +32,7 @@ class FleetController extends Controller
         }
 
         $vehicles = $vehicleModel->getActiveVehicles($categoryId, $seats);
+        $vehicleImages = $vehicleModel->getImagesForVehicleIds(array_column($vehicles, 'id'));
 
         $appUrl = rtrim(env('APP_URL', ''), '/');
         $wa     = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919826258844');
@@ -42,7 +43,7 @@ class FleetController extends Controller
         $metaDescription = 'Explore our fleet of Urbania, Tempo Traveller, Innova, Fortuner on rent in Indore. Best rates for group travel.';
 
         $this->render('fleet/index', compact(
-            'vehicles', 'categories', 'activeCategory', 'categorySlug',
+            'vehicles', 'vehicleImages', 'categories', 'activeCategory', 'categorySlug',
             'seats', 'appUrl', 'wa', 'waUrl', 'pageTitle', 'metaDescription', 'settings'
         ));
     }
