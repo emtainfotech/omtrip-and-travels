@@ -31,9 +31,9 @@ class FaqController extends Controller
             (new Faq())->create([
                 'question'   => sanitize($this->post('question')),
                 'answer'     => $this->post('answer'),
-                'category'   => sanitize($this->post('category', 'General')),
+                'category'   => sanitize($this->post('category', 'General')) ?: 'General',
                 'sort_order' => $this->postInt('sort_order', 0),
-                'is_active'  => $this->postInt('is_active', 1),
+                'is_active'  => isset($_POST['is_active']) ? 1 : 0,
             ]);
             Session::flash('success', 'FAQ question added.');
         }
@@ -50,9 +50,9 @@ class FaqController extends Controller
             $faqModel->update($id, [
                 'question'   => sanitize($this->post('question')),
                 'answer'     => $this->post('answer'),
-                'category'   => sanitize($this->post('category', 'General')),
+                'category'   => sanitize($this->post('category', 'General')) ?: 'General',
                 'sort_order' => $this->postInt('sort_order', 0),
-                'is_active'  => $this->postInt('is_active', 1),
+                'is_active'  => isset($_POST['is_active']) ? 1 : 0,
             ]);
             Session::flash('success', 'FAQ updated.');
         }

@@ -100,10 +100,14 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926900522');
                     </div>
 
                     <!-- 3. ADDITIONAL NOTES -->
-                    <h3 class="h6 fw-bold text-primary text-uppercase mb-3 border-bottom pb-2">3. Additional Trip Requirements</h3>
+                    <h3 class="h6 fw-bold text-primary text-uppercase mb-3 border-bottom pb-2">3. Additional Trip Requirements &amp; Luggage</h3>
+                    <div class="alert alert-light border small text-muted mb-3 py-2 px-3">
+                        <i class="bi bi-luggage text-primary me-1"></i>
+                        <strong>Not sure which vehicle fits?</strong> Mention your number of large suitcases and small bags below (or check our <a href="/fleet#vehicle-selection-guide" class="fw-semibold text-decoration-none">Vehicle Selection &amp; Luggage Guide</a>).
+                    </div>
                     <div class="mb-4">
-                        <label class="form-label">Notes, Itinerary or Special Instructions</label>
-                        <textarea name="message" class="form-control" rows="3" placeholder="e.g. Traveling with senior citizens, need pushback seats and extra luggage space."></textarea>
+                        <label class="form-label">Notes, Luggage Count (Suitcases / Small Bags), or Special Instructions</label>
+                        <textarea name="message" class="form-control" rows="3" placeholder="e.g. 10 adults + 8 large suitcases + 4 backpacks, round trip with senior citizens."></textarea>
                     </div>
 
                     <div class="d-grid gap-2">

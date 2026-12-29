@@ -107,10 +107,10 @@ foreach ($vehUpdates as $slug => [$sd, $fd]) {
     $updVeh->execute([$sd, $fd, $slug]);
 }
 
-// 6. Clean FAQs
+// 6. Clean FAQs (including Alt phone with / and Vehicle Selection Guide Q&As)
 $faqs = [
-    1 => 'Call +91 99269 00522 (or +91 98262 58844) or message us on WhatsApp with your trip dates, route and headcount. No online card payment is needed to hold your booking.',
-    2 => 'Yes. Every Force Urbania, Tempo Traveller (12 VIP, 14+1, 16+1, 25+1), Innova Crysta and Fortuner in our fleet comes with working front and rear AC.',
+    1 => 'Call +91 99269 00522 / +91 98262 58844 or message us on WhatsApp with your trip dates, route, passenger count and luggage details. No online card payment is needed to hold your booking.',
+    2 => 'Yes. Every Force Urbania Maharaja, Force Traveller (14+1, 16+1, 20+1, 22+1, 25+1), Toyota Innova Crysta and Toyota Fortuner in our fleet comes with working front and rear AC.',
     3 => 'Yes, we handle 24/7 pickups across Vijay Nagar, Palasia, Rau, Super Corridor, Indore Junction Railway Station and Devi Ahilyabai Holkar Airport (IDR).',
     4 => 'Yes. Our commercial fleet holds All-India tourist permits for trips from Indore to Rajasthan (Khatu Shyam Ji, Jaipur, Udaipur), Gujarat (Dwarka, Somnath, Statue of Unity), Shirdi, Mathura and beyond.',
 ];

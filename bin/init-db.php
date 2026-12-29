@@ -436,7 +436,7 @@ if (!$hasTests) {
 $hasFaqs = $pdo->query("SELECT COUNT(*) FROM faqs")->fetchColumn();
 if (!$hasFaqs) {
     $faqs = [
-        ['How do I confirm my vehicle booking with OM Trip and Travels?', 'Simply call us at +91 99269 00522 (or alternate +91 98262 58844) or send a WhatsApp message with your travel dates and passenger count. No online advance payment or card details are required.', 'Booking', 1],
+        ['How do I confirm my vehicle booking with OM Trip and Travels?', 'Call +91 99269 00522 / +91 98262 58844 or send a WhatsApp message with your travel dates, passenger count and luggage details. No online advance payment or card details are required.', 'Booking', 1],
         ['Are all vehicles air-conditioned?', 'Yes, 100% of our fleet including Force Urbania, Tempo Travellers, and SUVs have powerful front and rear air-conditioning systems.', 'Fleet', 2],
         ['Do you provide pickup from Indore Airport or Railway Station?', 'Yes, we provide 24/7 doorstep pickup anywhere in Indore, including Devi Ahilyabai Holkar Airport, Indore Junction, and all major residential areas.', 'Services', 3],
         ['Can we rent Urbania or Tempo Traveller for outstation trips outside MP?', 'Yes, all our commercial vehicles have All-India tourist permits. We frequently operate trips to Shirdi, Dwarka, Somnath, Rajasthan, and across India.', 'Booking', 4],

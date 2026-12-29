@@ -38,7 +38,22 @@
                     </td>
                     <td><?= (int)$f['sort_order'] ?></td>
                     <td><span class="badge <?= $f['is_active'] ? 'bg-success' : 'bg-danger' ?>"><?= $f['is_active'] ? 'Active' : 'Disabled' ?></span></td>
-                    <td class="text-end">
+                    <td class="text-end text-nowrap">
+                        <button type="button"
+                                class="btn btn-sm btn-outline-primary me-1 btn-edit-faq"
+                                title="Edit FAQ"
+                                data-bs-toggle="modal"
+                                data-bs-target="#editFaqModal"
+                                data-faq='<?= htmlspecialchars(json_encode([
+                                    'id'         => (int)$f['id'],
+                                    'question'   => (string)$f['question'],
+                                    'category'   => (string)($f['category'] ?? 'General'),
+                                    'answer'     => (string)$f['answer'],
+                                    'sort_order' => (int)$f['sort_order'],
+                                    'is_active'  => (int)$f['is_active'],
+                                ], JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8') ?>'>
+                            <i class="bi bi-pencil-square me-1"></i>Edit
+                        </button>
                         <form action="/admin/faqs/<?= $f['id'] ?>/delete" method="POST" class="d-inline" onsubmit="return confirm('Delete this FAQ?');">
                             <?= csrfField() ?>
                             <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
@@ -101,4 +116,61 @@
         </form>
     </div>
 </div>
+
+<!-- EDIT FAQ MODAL -->
+<div class="modal fade" id="editFaqModal" tabindex="-1">
+    <div class="modal-dialog">
+        <form id="editFaqForm" action="/admin/faqs/0/edit" method="POST" class="modal-content">
+            <?= csrfField() ?>
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Edit FAQ Question</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">Question *</label>
+                    <input type="text" name="question" id="editFaqQuestion" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Category</label>
+                    <input type="text" name="category" id="editFaqCategory" class="form-control" list="faqCats">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Answer *</label>
+                    <textarea name="answer" id="editFaqAnswer" class="form-control" rows="5" required></textarea>
+                </div>
+                <div class="row g-2">
+                    <div class="col-6">
+                        <label class="form-label">Sort Order</label>
+                        <input type="number" name="sort_order" id="editFaqSortOrder" class="form-control form-control-sm" value="0">
+                    </div>
+                    <div class="col-6 d-flex align-items-end mb-1">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" name="is_active" value="1" id="editFaqActive">
+                            <label class="form-check-label small fw-bold" for="editFaqActive">Active</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary btn-sm">Update FAQ</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.querySelectorAll('.btn-edit-faq').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        var data = JSON.parse(this.getAttribute('data-faq') || '{}');
+        document.getElementById('editFaqForm').action = '/admin/faqs/' + data.id + '/edit';
+        document.getElementById('editFaqQuestion').value = data.question || '';
+        document.getElementById('editFaqCategory').value = data.category || 'General';
+        document.getElementById('editFaqAnswer').value = data.answer || '';
+        document.getElementById('editFaqSortOrder').value = data.sort_order || 0;
+        document.getElementById('editFaqActive').checked = Number(data.is_active) === 1;
+    });
+});
+</script>
 

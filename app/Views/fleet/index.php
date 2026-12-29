@@ -2,15 +2,31 @@
 /**
  * Fleet listing view.
  */
-$phone = $settings['phone'] ?? env('PHONE_NUMBER', '+91 99269 00522');
-$wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926900522');
+$phone          = $settings['phone'] ?? env('PHONE_NUMBER', '+91 99269 00522');
+$phoneSecondary = $settings['phone_secondary'] ?? env('PHONE_SECONDARY', '+91 98262 58844');
+$wa             = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926900522');
+$seatBadgeLabels = [
+    'force-urbania-maharaja'    => '7–16 Pax (1x1 VIP)',
+    '14-seater-tempo-traveller' => '14+1 (14 Pax + 1)',
+    '16-seater-tempo-traveller' => '16+1 (16 Pax + 1)',
+    '21-seater-force-traveller' => '20+1 (20 Pax + 1)',
+    '23-seater-force-traveller' => '22+1 (22 Pax + 1)',
+    '25-seater-tempo-traveller' => '25+1 (25 Pax + 1)',
+    'innova-crysta'             => '7+1 Pax (Variant*)',
+    'toyota-fortuner'           => '6+1 Pax (1–6 Max)',
+];
 ?>
 
 <!-- PAGE HERO -->
 <div class="page-hero">
     <div class="container text-center">
         <h1><?= $activeCategory ? htmlspecialchars($activeCategory['name']) . ' on Rent in Indore' : 'Our Vehicle Fleet in Indore' ?></h1>
-        <p class="text-white-50 max-w-600 mx-auto">Specialists in Force Urbania, 14+1, 16+1, 25+1 &amp; Maharaja Tempo Travellers, Toyota Fortuner &amp; Innova Crysta for group journeys.</p>
+        <p class="text-white-50 max-w-600 mx-auto">Force Urbania Maharaja, 15, 17, 21, 23 &amp; 26 Seater Force Travellers (14+1 to 25+1 config), Toyota Innova Crysta &amp; Toyota Fortuner.</p>
+        <div class="mt-3 mb-2">
+            <a href="#vehicle-selection-guide" class="btn btn-sm btn-outline-light rounded-pill px-3">
+                <i class="bi bi-compass me-1"></i>Which Vehicle Should You Book? (Luggage &amp; Group Guide)
+            </a>
+        </div>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb justify-content-center mb-0">
                 <li class="breadcrumb-item"><a href="/">Home</a></li>
@@ -40,11 +56,14 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926900522');
                 <label for="seatSelect" class="form-label small fw-bold mb-1">Passenger Capacity</label>
                 <select name="seats" id="seatSelect" class="form-select form-select-sm" onchange="this.form.submit()">
                     <option value="0">All Seating Capacities</option>
-                    <option value="7"  <?= $seats === 7 ? 'selected' : '' ?>>7 Seater (Innova / Fortuner)</option>
+                    <option value="6"  <?= $seats === 6 ? 'selected' : '' ?>>Up to 6+1 (Toyota Fortuner)</option>
+                    <option value="7"  <?= $seats === 7 ? 'selected' : '' ?>>7+1 Seater (Toyota Innova Crysta)</option>
                     <option value="12" <?= $seats === 12 ? 'selected' : '' ?>>7&ndash;16 Seater (Force Urbania Maharaja)</option>
-                    <option value="14" <?= $seats === 14 ? 'selected' : '' ?>>14+1 Seater (Tempo Traveller)</option>
-                    <option value="16" <?= $seats === 16 ? 'selected' : '' ?>>16+1 Seater (Tempo Traveller)</option>
-                    <option value="25" <?= $seats === 25 ? 'selected' : '' ?>>25+1 Seater (Group Coach)</option>
+                    <option value="14" <?= $seats === 14 ? 'selected' : '' ?>>15 Seater Force Traveller (14+1)</option>
+                    <option value="16" <?= $seats === 16 ? 'selected' : '' ?>>17 Seater Force Traveller (16+1)</option>
+                    <option value="20" <?= $seats === 20 ? 'selected' : '' ?>>21 Seater Force Traveller (20+1)</option>
+                    <option value="22" <?= $seats === 22 ? 'selected' : '' ?>>23 Seater Force Traveller (22+1)</option>
+                    <option value="25" <?= $seats === 25 ? 'selected' : '' ?>>26 Seater Force Traveller (25+1)</option>
                 </select>
                 <?php if ($categorySlug): ?>
                 <input type="hidden" name="category" value="<?= htmlspecialchars($categorySlug) ?>">
@@ -140,7 +159,7 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926900522');
                         <img src="<?= htmlspecialchars($sPath . '?v=' . $sVer) ?>" alt="<?= htmlspecialchars($v['name']) ?>" class="vehicle-card-img is-studio" loading="lazy" onerror="this.src='/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg'">
                     </a>
                     <?php endif; ?>
-                    <span class="badge-seats"><i class="bi bi-people-fill me-1"></i><?= (int)$v['seats'] ?> Seater</span>
+                    <span class="badge-seats"><i class="bi bi-people-fill me-1"></i><?= htmlspecialchars($seatBadgeLabels[$v['slug']] ?? ((int)$v['seats'] . '+1 Config')) ?></span>
                     <span class="badge-category"><?= htmlspecialchars($v['category_name']) ?></span>
                 </div>
                 <div class="card-body d-flex flex-column">
@@ -181,5 +200,7 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926900522');
         <?php endforeach; ?>
     </div>
     <?php endif; ?>
+
+    <?php require APP_PATH . '/Views/partials/vehicle_selection_guide.php'; ?>
 </div>
 

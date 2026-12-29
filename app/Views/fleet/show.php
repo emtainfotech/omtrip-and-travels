@@ -109,12 +109,25 @@
                 </div>
 
                 <!-- SPECIFICATIONS TABLE -->
+                <?php
+                $configMap = [
+                    'force-urbania-maharaja'    => '7 to 16 Guests + 1 Driver (Vehicle-Specific 1x1 VIP Config)',
+                    '14-seater-tempo-traveller' => '14 Passengers + 1 Driver (14+1 Config — Best for 10–14 Guests)',
+                    '16-seater-tempo-traveller' => '16 Passengers + 1 Driver (16+1 Config — Best for 14–16 Guests)',
+                    '21-seater-force-traveller' => '20 Passengers + 1 Driver (20+1 Config — Best for 17–20 Guests)',
+                    '23-seater-force-traveller' => '22 Passengers + 1 Driver (22+1 Config — Best for 20–22 Guests)',
+                    '25-seater-tempo-traveller' => '25 Passengers + 1 Driver (25+1 Config — Best for 23–25 Guests)',
+                    'innova-crysta'             => '7 Passengers + 1 Driver* (Variant Confirmed on Booking — Ideal 4–7 Guests)',
+                    'toyota-fortuner'           => 'Up to 6 Passengers + 1 Driver (6+1 — Ideal 1–6 Guests)',
+                ];
+                $configDesc = $configMap[$vehicle['slug']] ?? ((int)$vehicle['seats'] . ' Passengers + 1 Driver');
+                ?>
                 <h3 class="h6 fw-bold mb-3">Vehicle Specifications</h3>
-                <table class="table table-bordered vehicle-spec-table small mb-4">
+                <table class="table table-bordered vehicle-spec-table small mb-3">
                     <tbody>
                         <tr>
-                            <td class="fw-bold w-40"><i class="bi bi-people-fill text-primary me-2"></i>Seating Capacity</td>
-                            <td><?= (int)$vehicle['seats'] ?> Passengers + 1 Driver</td>
+                            <td class="fw-bold w-40"><i class="bi bi-people-fill text-primary me-2"></i>Passenger Configuration</td>
+                            <td><strong><?= htmlspecialchars($configDesc) ?></strong></td>
                         </tr>
                         <tr>
                             <td class="fw-bold"><i class="bi bi-snow text-info me-2"></i>Air Conditioning</td>
@@ -134,6 +147,10 @@
                         </tr>
                     </tbody>
                 </table>
+                <div class="alert alert-light border small text-muted mb-4 py-2 px-3">
+                    <i class="bi bi-luggage text-primary me-1"></i>
+                    <strong>Luggage &amp; Configuration Tip:</strong> Carrying large suitcases or airport bags? Choose a vehicle with spare capacity rather than filling every seat. <a href="/fleet#vehicle-selection-guide" class="fw-semibold text-decoration-none">See our Vehicle Selection &amp; Luggage Guide &rarr;</a>
+                </div>
 
                 <!-- FEATURES LIST -->
                 <?php if (!empty($features)): ?>

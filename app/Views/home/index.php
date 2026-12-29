@@ -226,25 +226,42 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                 <h2 class="section-heading mb-1">Our Fleet &ndash; Choose the Right Vehicle for Your Trip</h2>
                 <p class="text-muted mb-0">Well-maintained, comfortable and AC vehicles for every group size and travel need.</p>
             </div>
-            <a href="/fleet" class="btn btn-outline-primary btn-pill mt-2 mt-md-0">
-                View All Vehicles <i class="bi bi-arrow-right ms-1"></i>
-            </a>
+            <div class="d-flex flex-wrap gap-2 mt-2 mt-md-0">
+                <a href="/fleet#vehicle-selection-guide" class="btn btn-outline-secondary btn-pill">
+                    <i class="bi bi-compass me-1"></i>Selection Guide
+                </a>
+                <a href="/fleet" class="btn btn-outline-primary btn-pill">
+                    View All Vehicles <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
         </div>
 
         <?php
         $badgeMap = [
             'force-urbania-maharaja'     => ['Luxury 1x1 VIP',  'badge-pill-orange'],
-            '14-seater-tempo-traveller'  => ['14+1 Seater',     'badge-pill-amber'],
-            '16-seater-tempo-traveller'  => ['16+1 Seater',     'badge-pill-orange'],
+            '14-seater-tempo-traveller'  => ['14+1 Config',     'badge-pill-amber'],
+            '16-seater-tempo-traveller'  => ['16+1 Config',     'badge-pill-orange'],
+            '21-seater-force-traveller'  => ['20+1 Config',     'badge-pill-amber'],
+            '23-seater-force-traveller'  => ['22+1 Config',     'badge-pill-orange'],
             '25-seater-tempo-traveller'  => ['25+1 Coach',      'badge-pill-amber'],
-            'innova-crysta'              => ['Family Choice',   'badge-pill-orange'],
-            'toyota-fortuner'            => ['Luxury SUV',      'badge-pill-amber'],
+            'innova-crysta'              => ['7+1 Variant*',    'badge-pill-orange'],
+            'toyota-fortuner'            => ['6+1 Luxury SUV',  'badge-pill-amber'],
+        ];
+        $seatShortMap = [
+            'force-urbania-maharaja'     => '7–16 Pax',
+            '14-seater-tempo-traveller'  => '14+1 Pax',
+            '16-seater-tempo-traveller'  => '16+1 Pax',
+            '21-seater-force-traveller'  => '20+1 Pax',
+            '23-seater-force-traveller'  => '22+1 Pax',
+            '25-seater-tempo-traveller'  => '25+1 Pax',
+            'innova-crysta'              => '7+1 Pax*',
+            'toyota-fortuner'            => '6+1 Pax',
         ];
         $pubPath = defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public');
         $fleetList = !empty($featured) ? $featured : [];
         ?>
 
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 justify-content-center">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 justify-content-center">
             <?php foreach ($fleetList as $vIdx => $v):
                     $vid     = (int)$v['id'];
                     $slug    = $v['slug'];
@@ -332,7 +349,7 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
 
                             <!-- Specs row -->
                             <div class="mockup-specs-row mb-2">
-                                <span class="spec-tag"><i class="bi bi-people-fill me-1"></i><?= (int)$v['seats'] ?> Seats</span>
+                                <span class="spec-tag"><i class="bi bi-people-fill me-1"></i><?= htmlspecialchars($seatShortMap[$slug] ?? ((int)$v['seats'] . ' Seats')) ?></span>
                                 <span class="spec-tag"><i class="bi bi-snow me-1"></i><?= !empty($v['has_ac']) ? 'AC' : 'Non-AC' ?></span>
                                 <?php if (!empty($features[2] ?? $features[0])): ?>
                                 <span class="spec-tag"><i class="bi bi-check2-circle me-1"></i><?= htmlspecialchars(mb_strimwidth((string)($features[2] ?? $features[0]), 0, 16, '..')) ?></span>
@@ -384,8 +401,8 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                         <a href="/fleet?category=suv" class="group-size-card">
                             <div class="group-size-icon"><i class="bi bi-car-front-fill"></i></div>
                             <div class="group-size-content">
-                                <div class="group-size-seats">5 &ndash; 7 Seats</div>
-                                <div class="group-size-names">Cars &amp; SUVs <span class="sub">(Innova, Crysta, Fortuner)</span></div>
+                                <div class="group-size-seats">1 &ndash; 7 Seats</div>
+                                <div class="group-size-names">Fortuner &amp; Innova <span class="sub">(6+1 &amp; 7+1* Config)</span></div>
                             </div>
                             <i class="bi bi-chevron-right ms-auto"></i>
                         </a>
@@ -404,8 +421,8 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                         <a href="/fleet?category=tempo-traveller" class="group-size-card">
                             <div class="group-size-icon"><i class="bi bi-bus-front-fill"></i></div>
                             <div class="group-size-content">
-                                <div class="group-size-seats">14+1 &ndash; 25+1 Seats</div>
-                                <div class="group-size-names">Tempo Travellers <span class="sub">(14+1, 16+1, 25+1)</span></div>
+                                <div class="group-size-seats">14+1 &ndash; 25+1 Pax</div>
+                                <div class="group-size-names">Force Travellers <span class="sub">(15/17/21/23/26 Seater)</span></div>
                             </div>
                             <i class="bi bi-chevron-right ms-auto"></i>
                         </a>
