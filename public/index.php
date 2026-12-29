@@ -140,9 +140,12 @@ $router->post('/admin/enquiries/{id}/delete', 'App\Controllers\Admin\EnquiryCont
 // Vehicles
 $router->get('/admin/vehicles',               'App\Controllers\Admin\VehicleController', 'index');
 $router->any('/admin/vehicles/create',        'App\Controllers\Admin\VehicleController', 'create');
-$router->any('/admin/vehicles/{id}/edit',     'App\Controllers\Admin\VehicleController', 'edit');
-$router->post('/admin/vehicles/{id}/delete',  'App\Controllers\Admin\VehicleController', 'delete');
-$router->post('/admin/vehicles/{id}/toggle',  'App\Controllers\Admin\VehicleController', 'toggle');
+$router->any('/admin/vehicles/{id}/edit',                 'App\Controllers\Admin\VehicleController', 'edit');
+$router->post('/admin/vehicles/{id}/primary-image/delete', 'App\Controllers\Admin\VehicleController', 'deletePrimaryImage');
+$router->post('/admin/vehicles/{id}/images/{imgId}/primary', 'App\Controllers\Admin\VehicleController', 'setPrimaryGalleryImage');
+$router->post('/admin/vehicles/{id}/images/{imgId}/delete',  'App\Controllers\Admin\VehicleController', 'deleteGalleryImage');
+$router->post('/admin/vehicles/{id}/delete',              'App\Controllers\Admin\VehicleController', 'delete');
+$router->post('/admin/vehicles/{id}/toggle',              'App\Controllers\Admin\VehicleController', 'toggle');
 
 // Packages
 $router->get('/admin/packages',               'App\Controllers\Admin\PackageController', 'index');

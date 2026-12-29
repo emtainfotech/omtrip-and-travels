@@ -151,41 +151,93 @@ $idealFor = $isEdit ? implode(', ', json_decode($vehicle['ideal_for'] ?? '[]', t
 
             <!-- PRIMARY IMAGE CARD -->
             <div class="admin-card card mb-4">
-                <div class="card-header">
+                <div class="card-header d-flex justify-content-between align-items-center">
                     <span><i class="bi bi-image text-primary me-2"></i>Primary Image</span>
+                    <?php if ($isEdit && !empty($vehicle['primary_image'])): ?>
+                    <button type="submit" form="form-del-primary-img"
+                            class="btn btn-outline-danger btn-sm py-0 px-2"
+                            onclick="return confirm('Remove current primary image?');">
+                        <i class="bi bi-trash me-1"></i>Delete
+                    </button>
+                    <?php endif; ?>
                 </div>
                 <div class="card-body">
-                    <?php if (!empty($vehicle['primary_image'])): ?>
-                    <div class="mb-3 text-center">
-                        <img src="<?= htmlspecialchars($vehicle['primary_image']) ?>" class="img-fluid rounded border shadow-sm" style="max-height:160px; object-fit:cover;">
-                        <small class="d-block text-muted mt-1">Current Primary Image</small>
+                    <div class="mb-3 text-center <?= empty($vehicle['primary_image']) ? 'd-none' : '' ?>" id="primary-img-preview-box">
+                        <img src="<?= htmlspecialchars($vehicle['primary_image'] ?? '') ?>"
+                             id="primary-img-preview"
+                             class="img-fluid rounded border shadow-sm"
+                             style="max-height:160px; object-fit:contain; background:#fff;">
+                        <small class="d-block text-muted mt-1" id="primary-img-caption">Current Primary Image</small>
                     </div>
-                    <?php endif; ?>
 
-                    <label class="form-label">Upload Image (JPG, PNG, WebP)</label>
-                    <input type="file" name="primary_image" class="form-control form-control-sm" accept="image/*">
-                    <small class="form-text">Auto-converted to WebP with aspect ratio preservation.</small>
+                    <label class="form-label"><?= !empty($vehicle['primary_image']) ? 'Replace / Edit Primary Image' : 'Upload Image (JPG, PNG, WebP)' ?></label>
+                    <input type="file" name="primary_image" id="input-primary-image" class="form-control form-control-sm" accept="image/*">
+                    <small class="form-text">Supports JPG, PNG &amp; WebP. Selecting a new file previews and replaces on Save.</small>
                 </div>
             </div>
 
             <!-- GALLERY IMAGES -->
             <div class="admin-card card mb-4">
-                <div class="card-header">
-                    <span><i class="bi bi-images text-primary me-2"></i>Additional Photos</span>
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-images text-primary me-2"></i>Additional Photos (<?= count($images) ?>)</span>
                 </div>
                 <div class="card-body">
                     <?php if (!empty($images)): ?>
-                    <div class="d-flex flex-wrap gap-2 mb-3">
-                        <?php foreach ($images as $img): ?>
-                        <div class="position-relative">
-                            <img src="<?= htmlspecialchars($img['image_path']) ?>" style="width:60px; height:50px; object-fit:cover; border-radius:4px; border:1px solid #ddd;">
+                    <div class="d-flex flex-column gap-2 mb-3">
+                        <?php foreach ($images as $img):
+                            $imgId = (int)$img['id'];
+                            $isPrim = !empty($img['is_primary']) || (($vehicle['primary_image'] ?? '') === $img['image_path']);
+                        ?>
+                        <div class="border rounded p-2 bg-light-subtle">
+                            <div class="d-flex align-items-start gap-2">
+                                <div class="position-relative flex-shrink-0">
+                                    <img src="<?= htmlspecialchars($img['image_path']) ?>"
+                                         id="gal-preview-<?= $imgId ?>"
+                                         style="width:76px; height:58px; object-fit:cover; border-radius:6px; border:1px solid #cbd5e1; background:#fff;">
+                                    <?php if ($isPrim): ?>
+                                    <span class="badge bg-primary position-absolute top-0 start-0 m-1" style="font-size:0.6rem;">Primary</span>
+                                    <?php endif; ?>
+                                </div>
+                                <div class="flex-grow-1 min-w-0">
+                                    <input type="text" name="image_alt[<?= $imgId ?>]"
+                                           class="form-control form-control-sm mb-1"
+                                           value="<?= htmlspecialchars($img['alt_text'] ?? '') ?>"
+                                           placeholder="Caption / Alt text">
+                                    <div class="d-flex flex-wrap align-items-center gap-1">
+                                        <label class="btn btn-outline-primary btn-sm py-0 px-2 mb-0" style="font-size:0.72rem; cursor:pointer;" title="Replace this photo">
+                                            <i class="bi bi-pencil-square me-1"></i>Edit
+                                            <input type="file" name="replace_image[<?= $imgId ?>]" class="d-none gallery-replace-input" data-preview-id="gal-preview-<?= $imgId ?>" accept="image/*">
+                                        </label>
+                                        <?php if ($isEdit && !$isPrim): ?>
+                                        <button type="submit" form="form-set-primary-<?= $imgId ?>"
+                                                class="btn btn-outline-success btn-sm py-0 px-2" style="font-size:0.72rem;" title="Make this the Primary Image">
+                                            <i class="bi bi-star me-1"></i>Primary
+                                        </button>
+                                        <?php endif; ?>
+                                        <?php if ($isEdit): ?>
+                                        <button type="submit" form="form-del-gal-<?= $imgId ?>"
+                                                class="btn btn-outline-danger btn-sm py-0 px-2" style="font-size:0.72rem;"
+                                                onclick="return confirm('Delete this photo from <?= htmlspecialchars($vehicle['name'] ?? 'this vehicle') ?>?');" title="Delete photo">
+                                            <i class="bi bi-trash me-1"></i>Delete
+                                        </button>
+                                        <?php endif; ?>
+                                        <input type="number" name="image_sort[<?= $imgId ?>]"
+                                               class="form-control form-control-sm ms-auto"
+                                               style="width:54px; font-size:0.72rem; padding:1px 4px;"
+                                               value="<?= (int)($img['sort_order'] ?? 0) ?>" title="Order">
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <?php endforeach; ?>
                     </div>
+                    <?php else: ?>
+                    <p class="text-muted small mb-3">No additional photos uploaded yet.</p>
                     <?php endif; ?>
 
                     <label class="form-label">Add More Photos (Multi-select)</label>
                     <input type="file" name="gallery_images[]" class="form-control form-control-sm" multiple accept="image/*">
+                    <small class="form-text">After choosing replacement or new files, click "Save Changes" below.</small>
                 </div>
             </div>
 
@@ -222,6 +274,47 @@ $idealFor = $isEdit ? implode(', ', json_decode($vehicle['ideal_for'] ?? '[]', t
         </div>
     </div>
 </form>
+
+<?php if ($isEdit): ?>
+<!-- Standalone action forms for deleting/promoting individual images (HTML5 form="" targets) -->
+<form id="form-del-primary-img" action="/admin/vehicles/<?= (int)$vehicle['id'] ?>/primary-image/delete" method="POST" class="d-none">
+    <?= csrfField() ?>
+</form>
+<?php foreach ($images as $img): $imgId = (int)$img['id']; ?>
+<form id="form-set-primary-<?= $imgId ?>" action="/admin/vehicles/<?= (int)$vehicle['id'] ?>/images/<?= $imgId ?>/primary" method="POST" class="d-none">
+    <?= csrfField() ?>
+</form>
+<form id="form-del-gal-<?= $imgId ?>" action="/admin/vehicles/<?= (int)$vehicle['id'] ?>/images/<?= $imgId ?>/delete" method="POST" class="d-none">
+    <?= csrfField() ?>
+</form>
+<?php endforeach; ?>
+<?php endif; ?>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const primInput = document.getElementById('input-primary-image');
+    const primBox   = document.getElementById('primary-img-preview-box');
+    const primImg   = document.getElementById('primary-img-preview');
+    const primCap   = document.getElementById('primary-img-caption');
+    if (primInput && primImg) {
+        primInput.addEventListener('change', function () {
+            if (this.files && this.files[0]) {
+                primImg.src = URL.createObjectURL(this.files[0]);
+                if (primBox) primBox.classList.remove('d-none');
+                if (primCap) primCap.textContent = 'New Primary Image (click Save Changes to apply)';
+            }
+        });
+    }
+    document.querySelectorAll('.gallery-replace-input').forEach(function (inp) {
+        inp.addEventListener('change', function () {
+            if (this.files && this.files[0]) {
+                const target = document.getElementById(this.dataset.previewId);
+                if (target) target.src = URL.createObjectURL(this.files[0]);
+            }
+        });
+    });
+});
+</script>
 
 <!-- Include TinyMCE from CDN for rich descriptions -->
 <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>

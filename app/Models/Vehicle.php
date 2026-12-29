@@ -185,6 +185,45 @@ class Vehicle extends BaseModel
     }
 
     /**
+     * Find a single gallery image belonging to a vehicle.
+     */
+    public function findImage(int $vehicleId, int $imageId): ?array
+    {
+        return $this->db->fetchOne(
+            "SELECT * FROM vehicle_images WHERE id = ? AND vehicle_id = ? LIMIT 1",
+            [$imageId, $vehicleId]
+        );
+    }
+
+    /**
+     * Update metadata or path for a vehicle gallery image.
+     */
+    public function updateImage(int $imageId, array $data): int|false
+    {
+        return $this->db->update('vehicle_images', $data, ['id' => $imageId]);
+    }
+
+    /**
+     * Delete a single vehicle gallery image safely.
+     */
+    public function deleteSingleImage(int $vehicleId, int $imageId): void
+    {
+        $img = $this->findImage($vehicleId, $imageId);
+        if (!$img) {
+            return;
+        }
+        $relPath = (string) ($img['image_path'] ?? '');
+        if ($relPath !== '' && strpos($relPath, '/uploads/') === 0) {
+            $publicRoot = defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public');
+            $path = $publicRoot . $relPath;
+            if (is_file($path)) {
+                @unlink($path);
+            }
+        }
+        $this->db->query("DELETE FROM vehicle_images WHERE id = ? AND vehicle_id = ?", [$imageId, $vehicleId]);
+    }
+
+    /**
      * Get related vehicles (same category).
      */
     public function getRelated(int $vehicleId, int $categoryId, int $limit = 3): array

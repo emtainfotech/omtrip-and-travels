@@ -180,12 +180,66 @@ class VehicleController extends Controller
             if (!empty($_FILES['primary_image']['name'])) {
                 $upload = ImageUploader::upload($_FILES['primary_image'], 'vehicles');
                 if ($upload['success']) {
+                    $oldPrimary = (string) ($vehicle['primary_image'] ?? '');
+                    if ($oldPrimary !== '' && strpos($oldPrimary, '/uploads/') === 0) {
+                        $publicRoot = defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 3) . '/public');
+                        if (is_file($publicRoot . $oldPrimary)) {
+                            @unlink($publicRoot . $oldPrimary);
+                        }
+                    }
                     $data['primary_image'] = $upload['path'];
                     $data['og_image']      = $upload['path'];
                 }
             }
 
             $vehicleModel->update($id, $data);
+
+            // Update existing gallery photo captions, sort order, or replaced image files
+            $altInputs  = $_POST['image_alt'] ?? [];
+            $sortInputs = $_POST['image_sort'] ?? [];
+            if (is_array($altInputs) || is_array($sortInputs)) {
+                $existingImages = $vehicleModel->getImages($id);
+                foreach ($existingImages as $exImg) {
+                    $exId = (int) $exImg['id'];
+                    $updFields = [];
+                    if (isset($altInputs[$exId])) {
+                        $updFields['alt_text'] = sanitize((string) $altInputs[$exId]);
+                    }
+                    if (isset($sortInputs[$exId])) {
+                        $updFields['sort_order'] = (int) $sortInputs[$exId];
+                    }
+                    // Handle single image replacement upload
+                    if (!empty($_FILES['replace_image']['name'][$exId])) {
+                        $repFile = [
+                            'name'     => $_FILES['replace_image']['name'][$exId],
+                            'type'     => $_FILES['replace_image']['type'][$exId],
+                            'tmp_name' => $_FILES['replace_image']['tmp_name'][$exId],
+                            'error'    => $_FILES['replace_image']['error'][$exId],
+                            'size'     => $_FILES['replace_image']['size'][$exId],
+                        ];
+                        $repUp = ImageUploader::upload($repFile, 'vehicles');
+                        if ($repUp['success']) {
+                            $oldPath = (string) ($exImg['image_path'] ?? '');
+                            if ($oldPath !== '' && strpos($oldPath, '/uploads/') === 0) {
+                                $publicRoot = defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 3) . '/public');
+                                if (is_file($publicRoot . $oldPath)) {
+                                    @unlink($publicRoot . $oldPath);
+                                }
+                            }
+                            $updFields['image_path'] = $repUp['path'];
+                            if (($vehicle['primary_image'] ?? '') === $oldPath) {
+                                $vehicleModel->update($id, [
+                                    'primary_image' => $repUp['path'],
+                                    'og_image'      => $repUp['path'],
+                                ]);
+                            }
+                        }
+                    }
+                    if (!empty($updFields)) {
+                        $vehicleModel->updateImage($exId, $updFields);
+                    }
+                }
+            }
 
             // Handle additional gallery images
             if (!empty($_FILES['gallery_images']['name'][0])) {
@@ -207,6 +261,90 @@ class VehicleController extends Controller
             'categories' => $categories,
             'images'     => $images,
         ], 'layouts/admin');
+    }
+
+    public function deletePrimaryImage(array $params = []): void
+    {
+        $this->requireSuperAdmin();
+        $this->verifyCsrf();
+
+        $id = (int) ($params['id'] ?? 0);
+        $vehicleModel = new Vehicle();
+        $vehicle = $vehicleModel->find($id);
+
+        if ($vehicle) {
+            $oldPath = (string) ($vehicle['primary_image'] ?? '');
+            if ($oldPath !== '' && strpos($oldPath, '/uploads/') === 0) {
+                $publicRoot = defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 3) . '/public');
+                if (is_file($publicRoot . $oldPath)) {
+                    @unlink($publicRoot . $oldPath);
+                }
+            }
+            $vehicleModel->update($id, ['primary_image' => null, 'og_image' => null]);
+            logActivity(Session::getAdmin()['id'] ?? 0, 'update', 'vehicle', $id, "Removed primary image of vehicle '{$vehicle['name']}'");
+            Session::flash('success', 'Primary image deleted. Upload a new one or set one from Additional Photos.');
+        }
+
+        $this->redirect("/admin/vehicles/{$id}/edit");
+    }
+
+    public function setPrimaryGalleryImage(array $params = []): void
+    {
+        $this->requireSuperAdmin();
+        $this->verifyCsrf();
+
+        $id    = (int) ($params['id'] ?? 0);
+        $imgId = (int) ($params['imgId'] ?? 0);
+        $vehicleModel = new Vehicle();
+        $vehicle = $vehicleModel->find($id);
+        $img     = $vehicleModel->findImage($id, $imgId);
+
+        if ($vehicle && $img) {
+            $vehicleModel->setPrimaryImage($id, $imgId);
+            $vehicleModel->update($id, [
+                'primary_image' => $img['image_path'],
+                'og_image'      => $img['image_path'],
+            ]);
+            logActivity(Session::getAdmin()['id'] ?? 0, 'update', 'vehicle', $id, "Set primary image for vehicle '{$vehicle['name']}'");
+            Session::flash('success', 'Primary image updated.');
+        }
+
+        $this->redirect("/admin/vehicles/{$id}/edit");
+    }
+
+    public function deleteGalleryImage(array $params = []): void
+    {
+        $this->requireSuperAdmin();
+        $this->verifyCsrf();
+
+        $id    = (int) ($params['id'] ?? 0);
+        $imgId = (int) ($params['imgId'] ?? 0);
+        $vehicleModel = new Vehicle();
+        $vehicle = $vehicleModel->find($id);
+        $img     = $vehicleModel->findImage($id, $imgId);
+
+        if ($vehicle && $img) {
+            $deletedPath = $img['image_path'];
+            $vehicleModel->deleteSingleImage($id, $imgId);
+
+            // Reassign primary_image if the deleted gallery image was also primary
+            if (($vehicle['primary_image'] ?? '') === $deletedPath) {
+                $remaining = $vehicleModel->getImages($id);
+                $nextPath  = $remaining[0]['image_path'] ?? null;
+                $vehicleModel->update($id, [
+                    'primary_image' => $nextPath,
+                    'og_image'      => $nextPath,
+                ]);
+                if (!empty($remaining[0]['id'])) {
+                    $vehicleModel->setPrimaryImage($id, (int) $remaining[0]['id']);
+                }
+            }
+
+            logActivity(Session::getAdmin()['id'] ?? 0, 'delete', 'vehicle_image', $imgId, "Deleted gallery photo from '{$vehicle['name']}'");
+            Session::flash('success', 'Photo deleted.');
+        }
+
+        $this->redirect("/admin/vehicles/{$id}/edit");
     }
 
     public function delete(array $params = []): void
