@@ -147,10 +147,16 @@ class Vehicle extends BaseModel
      */
     public function deleteImages(int $vehicleId): void
     {
+        $publicRoot = defined('PUBLIC_PATH') ? PUBLIC_PATH : (dirname(__DIR__, 2) . '/public');
         $images = $this->getImages($vehicleId);
         foreach ($images as $img) {
-            $path = BASE_PATH . '/public' . $img['image_path'];
-            if (file_exists($path)) @unlink($path);
+            $relPath = (string) ($img['image_path'] ?? '');
+            if ($relPath !== '' && strpos($relPath, '/uploads/') === 0) {
+                $path = $publicRoot . $relPath;
+                if (is_file($path)) {
+                    @unlink($path);
+                }
+            }
         }
         $this->db->query("DELETE FROM vehicle_images WHERE vehicle_id = ?", [$vehicleId]);
     }

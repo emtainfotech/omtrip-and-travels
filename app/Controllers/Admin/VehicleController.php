@@ -220,7 +220,12 @@ class VehicleController extends Controller
 
         if ($vehicle) {
             $vehicleModel->deleteImages($id);
-            $vehicleModel->delete($id);
+            $this->db->query("DELETE FROM package_vehicles WHERE vehicle_id = ?", [$id]);
+            $deleted = $vehicleModel->delete($id);
+            if ($deleted === false) {
+                Session::flash('error', 'Could not delete vehicle cleanly. Please check if it is referenced by active records.');
+                $this->redirect('/admin/vehicles');
+            }
             logActivity(Session::getAdmin()['id'] ?? 0, 'delete', 'vehicle', $id, "Deleted vehicle '{$vehicle['name']}'");
             Session::flash('success', 'Vehicle deleted.');
         }
