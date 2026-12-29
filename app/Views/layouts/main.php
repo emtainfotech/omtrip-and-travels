@@ -209,14 +209,12 @@ $flash = App\Core\Session::allFlash();
                         <li><a class="dropdown-item" href="/fleet">All Vehicles</a></li>
                         <li><a class="dropdown-item text-primary fw-semibold" href="/fleet#vehicle-selection-guide"><i class="bi bi-compass me-1"></i>Vehicle Selection Guide</a></li>
                         <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item" href="/fleet/force-urbania-maharaja"><span class="badge bg-warning text-dark me-1">VIP</span> Force Urbania Maharaja (7–16)</a></li>
-                        <li><a class="dropdown-item" href="/fleet/14-seater-tempo-traveller">15 Seater Force Traveller (14+1)</a></li>
-                        <li><a class="dropdown-item" href="/fleet/16-seater-tempo-traveller">17 Seater Force Traveller (16+1)</a></li>
-                        <li><a class="dropdown-item" href="/fleet/21-seater-force-traveller">21 Seater Force Traveller (20+1)</a></li>
-                        <li><a class="dropdown-item" href="/fleet/23-seater-force-traveller">23 Seater Force Traveller (22+1)</a></li>
-                        <li><a class="dropdown-item" href="/fleet/25-seater-tempo-traveller">26 Seater Force Traveller (25+1)</a></li>
-                        <li><a class="dropdown-item" href="/fleet/innova-crysta">Toyota Innova Crysta (7+1*)</a></li>
-                        <li><a class="dropdown-item" href="/fleet/toyota-fortuner">Toyota Fortuner (6+1)</a></li>
+                        <li><a class="dropdown-item" href="/fleet/force-urbania-maharaja"><span class="badge bg-warning text-dark me-1">VIP</span> Force Urbania Maharaja</a></li>
+                        <li><a class="dropdown-item" href="/fleet/14-seater-tempo-traveller">14+1 Seater Tempo Traveller</a></li>
+                        <li><a class="dropdown-item" href="/fleet/16-seater-tempo-traveller">16+1 Seater Tempo Traveller</a></li>
+                        <li><a class="dropdown-item" href="/fleet/25-seater-tempo-traveller">25+1 Seater Tempo Traveller</a></li>
+                        <li><a class="dropdown-item" href="/fleet/innova-crysta">Innova Crysta (7 Seater)</a></li>
+                        <li><a class="dropdown-item" href="/fleet/toyota-fortuner">Toyota Fortuner (7 Seater)</a></li>
                     </ul>
                 </li>
                 <li class="nav-item dropdown">

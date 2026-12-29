@@ -6,7 +6,7 @@ Phone (Primary): +91 99269 00522
 Phone (Secondary): +91 98262 58844
 
 /* SERVICES */
-Fleet: Force Urbania Maharaja (7-16 Pax), 15 Seater (14+1), 17 Seater (16+1), 21 Seater (20+1), 23 Seater (22+1), 26 Seater (25+1), Toyota Innova Crysta (7+1*), Toyota Fortuner (6+1)
+Fleet: Force Urbania Maharaja, 14+1 Seater, 16+1 Seater, 25+1 Seater, Toyota Innova Crysta, Toyota Fortuner
 Destinations: Indore, Ujjain, Omkareshwar, Maheshwar, Mandu, Pachmarhi, Bhopal, Khajuraho, Shirdi, Dwarka, Khatu Shyam Ji, Sanwaliya Seth, Chittorgarh, Jaipur, Udaipur, Jodhpur, Jaisalmer
 
 /* TECHNOLOGY */
