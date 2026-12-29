@@ -144,7 +144,10 @@ img { max-width: 100%; height: auto; }
 .site-navbar .nav-link:hover {
     color: var(--primary) !important;
 }
-.nav-pill-active {
+.site-navbar .nav-link.nav-pill-active,
+.site-navbar .nav-link.active,
+.site-navbar .nav-link.nav-pill-active:hover,
+.site-navbar .nav-link.active:hover {
     background: var(--primary) !important;
     color: #ffffff !important;
     border-radius: 20px !important;
@@ -1279,7 +1282,12 @@ footer ul li { margin-bottom: .4rem; }
 footer ul li a { color: rgba(255,255,255,.7); font-size: .9rem; transition: color var(--transition); }
 footer ul li a:hover { color: var(--primary-light); }
 footer .footer-contact { font-size: .9rem; }
-footer .footer-contact i { color: var(--primary-light); width: 20px; }
+footer .footer-contact .contact-icon {
+    background: rgba(22, 125, 135, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+footer .footer-contact i { color: #ffffff; width: auto; }
 footer .footer-bottom {
     background: rgba(0,0,0,.2);
     padding: 1rem 0;
