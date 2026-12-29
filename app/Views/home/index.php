@@ -218,25 +218,17 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
 
 
 
-<!-- 4. OUR FLEET SHOWCASE (AUTO-SLIDING CAROUSEL + PER-CARD IMAGE SLIDER) -->
+<!-- 4. OUR FLEET SHOWCASE (RESPONSIVE CARD GRID + AUTO-SLIDING IMAGE CAROUSEL) -->
 <section class="py-5 fleet-showcase-section">
     <div class="container">
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
             <div>
                 <h2 class="section-heading mb-1">Our Fleet &ndash; Choose the Right Vehicle for Your Trip</h2>
                 <p class="text-muted mb-0">Well-maintained, comfortable and AC vehicles for every group size and travel need.</p>
             </div>
-            <div class="d-flex align-items-center gap-2">
-                <button type="button" class="fleet-nav-btn" id="fleet-carousel-prev" aria-label="Previous vehicle">
-                    <i class="bi bi-chevron-left"></i>
-                </button>
-                <button type="button" class="fleet-nav-btn" id="fleet-carousel-next" aria-label="Next vehicle">
-                    <i class="bi bi-chevron-right"></i>
-                </button>
-                <a href="/fleet" class="btn btn-outline-primary btn-pill ms-1">
-                    View All <i class="bi bi-arrow-right ms-1"></i>
-                </a>
-            </div>
+            <a href="/fleet" class="btn btn-outline-primary btn-pill mt-2 mt-md-0">
+                View All Vehicles <i class="bi bi-arrow-right ms-1"></i>
+            </a>
         </div>
 
         <?php
@@ -254,9 +246,8 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
         $fleetList = !empty($featured) ? $featured : [];
         ?>
 
-        <div class="fleet-carousel-viewport" id="home-fleet-viewport">
-            <div class="fleet-carousel-track" id="home-fleet-track">
-                <?php foreach ($fleetList as $vIdx => $v):
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 g-3 g-lg-4 justify-content-center">
+            <?php foreach ($fleetList as $vIdx => $v):
                     $vid     = (int)$v['id'];
                     $slug    = $v['slug'];
                     $vPage   = "/fleet/{$slug}";
@@ -287,7 +278,7 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                     $carId = "home-veh-carousel-{$vid}";
                     $intervalMs = 2600 + (($vIdx % 4) * 350);
                 ?>
-                <div class="fleet-carousel-slide">
+                <div class="col">
                     <div class="card mockup-vehicle-card h-100">
                         <div class="mockup-card-img-wrap">
                             <span class="mockup-corner-badge <?= $badgeCls ?>"><?= htmlspecialchars($badgeTxt) ?></span>
@@ -369,10 +360,8 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                         </div>
                     </div>
                 </div>
-                <?php endforeach; ?>
-            </div>
+            <?php endforeach; ?>
         </div>
-        <div class="fleet-carousel-dots mt-3" id="home-fleet-dots"></div>
     </div>
 </section>
 
