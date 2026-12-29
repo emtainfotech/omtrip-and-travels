@@ -41,11 +41,9 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926900522');
                 <select name="seats" id="seatSelect" class="form-select form-select-sm" onchange="this.form.submit()">
                     <option value="0">All Seating Capacities</option>
                     <option value="7"  <?= $seats === 7 ? 'selected' : '' ?>>7 Seater (Innova / Fortuner)</option>
-                    <option value="12" <?= $seats === 12 ? 'selected' : '' ?>>12 Seater (Maharaja Tempo)</option>
                     <option value="14" <?= $seats === 14 ? 'selected' : '' ?>>14+1 Seater (Tempo Traveller)</option>
                     <option value="16" <?= $seats === 16 ? 'selected' : '' ?>>16+1 Seater (Tempo Traveller)</option>
-                    <option value="17" <?= $seats === 17 ? 'selected' : '' ?>>17 Seater (Force Urbania / Tempo)</option>
-                    <option value="25" <?= $seats === 25 ? 'selected' : '' ?>>25+1 Seater (Large Coach Traveller)</option>
+                    <option value="25" <?= $seats === 25 ? 'selected' : '' ?>>25+1 Seater (Group Coach)</option>
                 </select>
                 <?php if ($categorySlug): ?>
                 <input type="hidden" name="category" value="<?= htmlspecialchars($categorySlug) ?>">
@@ -91,7 +89,7 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926900522');
                 }
             }
             if (empty($slides)) {
-                $slides[] = ['image_path' => '/assets/images/vehicles/urbania.png', 'alt_text' => $v['name']];
+                $slides[] = ['image_path' => '/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg', 'alt_text' => $v['name']];
             }
             $carId = "fleet-veh-carousel-{$vid}";
             $intervalMs = 2700 + (($vIdx % 3) * 400);
@@ -116,7 +114,7 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926900522');
                                     <img src="<?= htmlspecialchars($sPath . '?v=' . $sVer) ?>"
                                          alt="<?= htmlspecialchars($sl['alt_text'] ?: $v['name']) ?>"
                                          class="vehicle-card-img <?= $isStudio ? 'is-studio' : 'is-photo' ?>"
-                                         loading="lazy" onerror="this.src='/assets/images/vehicles/urbania.png'">
+                                         loading="lazy" onerror="this.src='/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg'">
                                 </a>
                             </div>
                             <?php endforeach; ?>
@@ -138,7 +136,7 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926900522');
                         $sVer  = file_exists($pubPath . $sPath) ? filemtime($pubPath . $sPath) : time();
                     ?>
                     <a href="<?= $vUrl ?>" class="w-100 h-100 d-flex align-items-center justify-content-center">
-                        <img src="<?= htmlspecialchars($sPath . '?v=' . $sVer) ?>" alt="<?= htmlspecialchars($v['name']) ?>" class="vehicle-card-img is-studio" loading="lazy" onerror="this.src='/assets/images/vehicles/urbania.png'">
+                        <img src="<?= htmlspecialchars($sPath . '?v=' . $sVer) ?>" alt="<?= htmlspecialchars($v['name']) ?>" class="vehicle-card-img is-studio" loading="lazy" onerror="this.src='/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg'">
                     </a>
                     <?php endif; ?>
                     <span class="badge-seats"><i class="bi bi-people-fill me-1"></i><?= (int)$v['seats'] ?> Seater</span>

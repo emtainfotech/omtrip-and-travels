@@ -8,61 +8,42 @@ $pdo = new PDO('sqlite:' . __DIR__ . '/../storage/database.sqlite');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 
-// EnsureTempo Traveller category exists
 $catStmt = $pdo->prepare("SELECT id FROM vehicle_categories WHERE slug = ? LIMIT 1");
 $catStmt->execute(['tempo-traveller']);
 $ttCatId = (int)($catStmt->fetchColumn() ?: 2);
-$catStmt->execute(['urbania']);
-$urbCatId = (int)($catStmt->fetchColumn() ?: 1);
 $catStmt->execute(['suv']);
 $suvCatId = (int)($catStmt->fetchColumn() ?: 3);
 
-// 1. Upsert all fleet vehicles (preserving existing ones & adding 14+1, 16+1, 25+1)
+// Remove old legacy vehicles (Force Urbania, Maharaja Tempo Traveller, classic 12/17 Tempo Traveller)
+$legacySlugs = ['force-urbania', 'maharaja-tempo-traveller', 'tempo-traveller'];
+$findLegacy = $pdo->prepare("SELECT id FROM vehicles WHERE slug = ? LIMIT 1");
+foreach ($legacySlugs as $lSlug) {
+    $findLegacy->execute([$lSlug]);
+    $lid = $findLegacy->fetchColumn();
+    if ($lid) {
+        $pdo->prepare("DELETE FROM vehicle_images WHERE vehicle_id = ?")->execute([(int)$lid]);
+        $pdo->prepare("DELETE FROM package_vehicles WHERE vehicle_id = ?")->execute([(int)$lid]);
+        $pdo->prepare("DELETE FROM vehicles WHERE id = ?")->execute([(int)$lid]);
+        echo "Removed legacy vehicle: {$lSlug}\n";
+    }
+}
+
+// Active 5 fleet vehicles aligned with Downloads.rar
 $vehiclesSpec = [
-    [
-        'slug'        => 'force-urbania',
-        'category_id' => $urbCatId,
-        'name'        => 'Force Urbania',
-        'seats'       => 17,
-        'luggage'     => '15-18 Suitcases + Boot Space',
-        'short_desc'  => 'Next-gen 17-seater Force Urbania with individual AC vents, USB charging sockets, and silent European-style cabin.',
-        'desc'        => '<p>The Force Urbania is Indore\'s most demanded luxury group transport van. Designed with world-class safety, individual AC vents, USB charging sockets at each seat, and silent cabin acoustics for long outstation journeys.</p>',
-        'features'    => ['17 Reclining Seats', 'Individual AC Vents', 'Spacious Legroom', 'USB Charging', 'Music System', 'LED Ambient Lighting'],
-        'ideal_for'   => ['Family Trips', 'Corporate Tours', 'Weddings', 'Pilgrimage'],
-        'primary_img' => '/assets/images/vehicles/urbania.png',
-        'sort_order'  => 1,
-        'meta_title'  => 'Force Urbania 17 Seater on Rent in Indore | OM Trip and Travels',
-        'meta_desc'   => 'Book luxury 17-seater white Force Urbania on rent in Indore for Ujjain, Omkareshwar, Khatu Shyam Ji, Rajasthan & corporate tours.',
-    ],
-    [
-        'slug'        => 'maharaja-tempo-traveller',
-        'category_id' => $ttCatId,
-        'name'        => 'Maharaja Tempo Traveller',
-        'seats'       => 12,
-        'luggage'     => '12-15 Medium Bags / Rooftop Carrier',
-        'short_desc'  => 'Ultra-luxury 1x1 VIP seating Maharaja Tempo Traveller with plush captain recliners and ambient LED ceiling.',
-        'desc'        => '<p>Experience first-class road travel in our 12-Seater 1x1 VIP Maharaja Tempo Traveller. Equipped with wide leather recliner captain seats, mood LED ceiling, dual-zone chilling AC, curtains, and ample luggage capacity.</p>',
-        'features'    => ['1x1 VIP Seats', 'AC + LED Roof', 'Executive Recliners', 'USB Charging', 'Music System', 'Wi-Fi & TV'],
-        'ideal_for'   => ['VIP Movement', 'Royal Weddings', 'Luxury Pilgrimages', 'Corporate Delegates'],
-        'primary_img' => '/assets/images/vehicles/maharaja-tempo-traveller.png',
-        'sort_order'  => 2,
-        'meta_title'  => '12 Seater Maharaja Tempo Traveller Hire in Indore | OM Trip and Travels',
-        'meta_desc'   => 'Hire 1x1 luxury Maharaja Tempo Traveller 12-seater in Indore with pushback captain seats and chilling AC.',
-    ],
     [
         'slug'        => '14-seater-tempo-traveller',
         'category_id' => $ttCatId,
         'name'        => '14+1 Seater Tempo Traveller',
         'seats'       => 14,
         'luggage'     => '14-16 Bags + Rooftop Carrier',
-        'short_desc'  => 'Comfortable 14+1 Seater Force Tempo Traveller featuring quilted beige pushback seats, chilling AC, USB charging, and music system.',
-        'desc'        => '<p>Our 14+1 Seater Tempo Traveller is ideal for family pilgrimages and outstation group tours across Ujjain Mahakaleshwar, Omkareshwar, Maheshwar, Pachmarhi, Khatu Shyam Ji, Jaipur, and Ayodhya. Designed with diamond-stitched luxury pushback seating, individual AC louvers, curtains, and spacious aisle walk-through.</p>',
+        'short_desc'  => '14+1 Seater AC Tempo Traveller with quilted pushback seats, USB ports, individual AC vents and music system.',
+        'desc'        => '<p>Our 14+1 Seater Tempo Traveller works well for family yatras and group tours to Ujjain, Omkareshwar, Khatu Shyam Ji, Jaipur and Pachmarhi. Equipped with comfortable pushback seats, window curtains and spacious carrier storage.</p>',
         'features'    => ['14+1 Pushback Seats', 'Powerful Dual AC', 'USB Charging Ports', 'Individual AC Vents', 'Music System', 'Ample Luggage Space'],
         'ideal_for'   => ['Mahakaleshwar & Omkareshwar', 'Khatu Shyam & Jaipur', 'Family Tours', 'Pachmarhi Getaways'],
         'primary_img' => '/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg',
-        'sort_order'  => 3,
+        'sort_order'  => 1,
         'meta_title'  => '14+1 Seater Tempo Traveller on Rent in Indore | OM Trip and Travels',
-        'meta_desc'   => 'Book OM Trip and Travels 14+1 Seater AC Tempo Traveller in Indore with luxury pushback seats for Ujjain, Omkareshwar, Khatu Shyam Ji & Jaipur tours.',
+        'meta_desc'   => 'Book OM Trip and Travels 14+1 Seater AC Tempo Traveller in Indore with pushback seats for Ujjain, Omkareshwar, Khatu Shyam Ji and Jaipur tours.',
     ],
     [
         'slug'        => '16-seater-tempo-traveller',
@@ -70,14 +51,14 @@ $vehiclesSpec = [
         'name'        => '16+1 Seater Tempo Traveller',
         'seats'       => 16,
         'luggage'     => '16-18 Suitcases + Carrier',
-        'short_desc'  => 'Spacious 16+1 Seater Force Tempo Traveller with high-roof cabin, overhead storage racks, individual AC vents, and cushioned headrests.',
-        'desc'        => '<p>Travel together effortlessly in our 16+1 Seater AC Tempo Traveller. Crafted for mid-sized families, friends, and spiritual groups touring Statue of Unity, Mathura-Vrindavan, Agra, Bhedaghat, and Rajasthan circuits with overhead cabin racks, panoramic curtains, and comfortable reclining seats.</p>',
+        'short_desc'  => '16+1 Seater High-Roof Tempo Traveller with overhead luggage racks, reclining seats and individual AC cooling.',
+        'desc'        => '<p>Ideal for mid-sized families, wedding guest transfers, and group tours heading to Mathura, Agra, Statue of Unity, Bhedaghat or Rajasthan. Overhead storage racks keep aisle clutter-free on long highways.</p>',
         'features'    => ['16+1 Reclining Seats', 'High-Roof Cabin', 'Individual AC Vents', 'Overhead Storage', 'Premium Audio System', 'GPS Tracked'],
         'ideal_for'   => ['Group Tours', 'Mathura & Agra Circuit', 'Wedding Guest Transfers', 'Corporate Offsites'],
         'primary_img' => '/assets/images/fleet/16-seater/buland-darwaza-traveller-adventure.jpg',
-        'sort_order'  => 4,
+        'sort_order'  => 2,
         'meta_title'  => '16+1 Seater Tempo Traveller on Rent in Indore | OM Trip and Travels',
-        'meta_desc'   => 'Hire 16+1 Seater luxury AC Tempo Traveller in Indore for group tours, college trips, weddings, and all-India highway travel.',
+        'meta_desc'   => 'Hire 16+1 Seater AC Tempo Traveller in Indore for group tours, college trips, weddings and all-India highway travel.',
     ],
     [
         'slug'        => '25-seater-tempo-traveller',
@@ -85,14 +66,14 @@ $vehiclesSpec = [
         'name'        => '25+1 Seater Tempo Traveller',
         'seats'       => 25,
         'luggage'     => '25+ Suitcases + Separate Luggage Boot',
-        'short_desc'  => 'Heavy-duty 25+1 Seater AC Coach Traveller for large wedding parties, corporate teams, school trips, and pan-India yatras.',
-        'desc'        => '<p>Our 25+1 Seater Tempo Traveller Coach delivers unmatched space and comfort for large groups up to 25 passengers. Built for long highway and hill journeys including Ladakh, Vaishno Devi, Mount Abu, Nainital, and Kerala, featuring wooden-finish flooring, branded ergonomic seats, overhead luggage bays, and high-capacity roof AC.</p>',
-        'features'    => ['25+1 Coach Seating', 'High-Capacity AC', 'Overhead Luggage Racks', 'Wooden Finish Flooring', 'Public Address & Music', 'Long-Route Suspension'],
+        'short_desc'  => '25+1 Seater AC Tempo Traveller Coach built for big family groups, wedding baraats, college tours and long yatras.',
+        'desc'        => '<p>Take up to 25 passengers together in one spacious AC coach without booking multiple cars. Comes with comfortable pushback seating, wooden-finish flooring, overhead bays and rooftop luggage space for multi-day trips across India.</p>',
+        'features'    => ['25+1 Coach Seating', 'High-Capacity AC', 'Overhead Luggage Racks', 'Wooden Finish Flooring', 'Music & Mic System', 'Long-Route Suspension'],
         'ideal_for'   => ['Large Wedding Baraat', 'Corporate Group Tours', 'College Excursions', 'Long All-India Yatras'],
         'primary_img' => '/assets/images/fleet/25-seater/ladakh-journey-with-om-traveller.jpg',
-        'sort_order'  => 5,
+        'sort_order'  => 3,
         'meta_title'  => '25+1 Seater Tempo Traveller & Mini Bus on Rent in Indore | OM Trip and Travels',
-        'meta_desc'   => 'Book 25+1 Seater AC Tempo Traveller coach in Indore for weddings, corporate outings, pilgrimages, and long-distance group travel.',
+        'meta_desc'   => 'Book 25+1 Seater AC Tempo Traveller coach in Indore for weddings, corporate outings, pilgrimages and long group tours.',
     ],
     [
         'slug'        => 'innova-crysta',
@@ -100,14 +81,14 @@ $vehiclesSpec = [
         'name'        => 'Innova Crysta',
         'seats'       => 7,
         'luggage'     => '5-6 Large Bags',
-        'short_desc'  => 'Toyota Innova Crysta 7/8 seater — the gold standard for executive and family road trips from Indore.',
-        'desc'        => '<p>Experience effortless long journeys to Ujjain, Omkareshwar, Bhopal, or Pachmarhi in our super-white Toyota Innova Crysta with plush beige leather captain seats, touchscreen infotainment, and dual-zone automatic climate control.</p>',
+        'short_desc'  => 'White Toyota Innova Crysta 7/8 seater with beige leather captain seats and dual-zone AC for family or corporate travel.',
+        'desc'        => '<p>Our white Toyota Innova Crysta is a dependable choice for Indore airport pickups, corporate guests and family highway drives to Ujjain, Bhopal, Pachmarhi or Rajasthan.</p>',
         'features'    => ['7 / 8 Seats', 'Dual-Zone AC', 'Captain Seats', 'Touchscreen Infotainment', 'GPS Tracked'],
         'ideal_for'   => ['Family Travel', 'Outstation Trips', 'Business Travel', 'Airport Taxi'],
         'primary_img' => '/assets/images/vehicles/innova-crysta.png',
-        'sort_order'  => 6,
+        'sort_order'  => 4,
         'meta_title'  => 'Toyota Innova Crysta on Rent in Indore | OM Trip and Travels',
-        'meta_desc'   => 'Book white Toyota Innova Crysta with captain seats in Indore for airport pickups, Ujjain darshan, corporate travel & family trips.',
+        'meta_desc'   => 'Book white Toyota Innova Crysta with captain seats in Indore for airport pickups, Ujjain darshan, corporate travel and family trips.',
     ],
     [
         'slug'        => 'toyota-fortuner',
@@ -115,29 +96,14 @@ $vehiclesSpec = [
         'name'        => 'Toyota Fortuner',
         'seats'       => 7,
         'luggage'     => '5 Suitcases',
-        'short_desc'  => 'Dominant luxury SUV Toyota Fortuner 4x4 for VIP arrivals, executive travel, and royal wedding processions.',
-        'desc'        => '<p>Premium Toyota Fortuner in pristine super white, featuring chamois/tan leather upholstery, ventilated front seats, automatic climate control, and commanding road presence for VIPs and weddings.</p>',
+        'short_desc'  => 'White Toyota Fortuner 7 seater luxury SUV for VIP arrivals, groom/wedding entries and outstation executive travel.',
+        'desc'        => '<p>Arrive comfortably in our pristine white Toyota Fortuner featuring tan leather upholstery, ventilated seats, strong climate control and confident road presence for weddings and VIP tours.</p>',
         'features'    => ['7 Seats', 'Dual-Zone Climate Control', 'Tan Leather Interior', '4WD Capability', 'Premium Infotainment'],
         'ideal_for'   => ['VIP Travel', 'Weddings', 'Corporate & Long Tours', 'Airport VIP'],
         'primary_img' => '/assets/images/vehicles/fortuner.png',
-        'sort_order'  => 7,
+        'sort_order'  => 5,
         'meta_title'  => 'Toyota Fortuner Luxury SUV Rental in Indore | OM Trip and Travels',
-        'meta_desc'   => 'Hire white Toyota Fortuner SUV in Indore for weddings, VIP guests, corporate executives, and outstation luxury road trips.',
-    ],
-    [
-        'slug'        => 'tempo-traveller',
-        'category_id' => $ttCatId,
-        'name'        => 'Tempo Traveller (12 / 17 Seater)',
-        'seats'       => 17,
-        'luggage'     => '12-16 Bags + Carrier',
-        'short_desc'  => 'Classic 12 to 17 seater AC Force Traveller N with pushback seating and high-roof cabin for MP & Rajasthan tours.',
-        'desc'        => '<p>Our Force Tempo Travellers are meticulously maintained and sanitized. Featuring pushback executive seats, separate luggage compartment, charging points, and entertainment screen.</p>',
-        'features'    => ['12 / 17 Seats', 'Dual AC', 'Pushback Seats', 'Luggage Space', 'Music System'],
-        'ideal_for'   => ['Group Tours', 'School/College Trips', 'Religious Yatra', 'Family Outstation'],
-        'primary_img' => '/assets/images/vehicles/tempo-traveller.png',
-        'sort_order'  => 8,
-        'meta_title'  => '12 & 17 Seater Tempo Traveller on Rent in Indore | OM Trip and Travels',
-        'meta_desc'   => 'Reliable 12 and 17 seater AC Tempo Traveller rental in Indore for Ujjain, Omkareshwar, Mandu, Pachmarhi & Rajasthan tours.',
+        'meta_desc'   => 'Hire white Toyota Fortuner SUV in Indore for weddings, VIP guests, corporate executives and outstation road trips.',
     ],
 ];
 
@@ -181,29 +147,15 @@ foreach ($vehiclesSpec as $v) {
             $v['sort_order'], $v['meta_title'], $v['meta_desc']
         ]);
         $vehIds[$v['slug']] = (int)$pdo->lastInsertId();
-        echo "Inserted new vehicle: {$v['name']} ({$v['slug']})\n";
+        echo "Inserted vehicle: {$v['name']} ({$v['slug']})\n";
     }
 }
 
-// 2. Rebuild vehicle_images with all 33 RAR images + existing studio/interior PNGs
+// Rebuild vehicle_images cleanly for all 5 active vehicles
 $pdo->exec("DELETE FROM vehicle_images");
 $insImg = $pdo->prepare("INSERT INTO vehicle_images (vehicle_id, image_path, alt_text, sort_order, is_primary) VALUES (?, ?, ?, ?, ?)");
 
 $galleryMap = [
-    'force-urbania' => [
-        ['/assets/images/vehicles/urbania.png',           'Force Urbania White Exterior Studio View', 1],
-        ['/assets/images/vehicles/urbania-scenic.png',    'Force Urbania White Luxury Coach Exterior', 2],
-        ['/assets/images/vehicles/urbania-interior.png',  'Force Urbania Luxury Passenger Cabin Interior', 3],
-        ['/assets/images/vehicles/urbania-seats.png',     'Force Urbania Individual Reclining Seats', 4],
-        ['/assets/images/vehicles/urbania-dashboard.png', 'Force Urbania Cockpit & Dashboard', 5],
-    ],
-    'maharaja-tempo-traveller' => [
-        ['/assets/images/vehicles/maharaja-tempo-traveller.png',            'Maharaja Tempo Traveller White Exterior', 1],
-        ['/assets/images/vehicles/maharaja-scenic.png',                     'Maharaja Tempo Traveller Luxury Coach Scenic View', 2],
-        ['/assets/images/vehicles/maharaja-tempo-traveller-interior.png',   'Maharaja 1x1 VIP Captain Seats & LED Cabin Interior', 3],
-        ['/assets/images/vehicles/maharaja-tempo-traveller-interior-2.png', 'Maharaja Tempo Traveller Pushback Seats View', 4],
-        ['/assets/images/vehicles/tempo-traveller-dashboard.png',           'Maharaja Tempo Traveller Driver Cockpit', 5],
-    ],
     '14-seater-tempo-traveller' => [
         ['/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg',      'OM Traveller 14+1 Seater at Mahakaleshwar Temple Ujjain', 1],
         ['/assets/images/fleet/14-seater/omkareshwar-sunset-traveller-advertisement.jpg', '14+1 Tempo Traveller Omkareshwar Sunset Tour', 2],
@@ -249,12 +201,6 @@ $galleryMap = [
         ['/assets/images/fleet/fortuner/toyota-fortuner-tan-leather-cabin-by-kerala-backwaters.jpg', 'Toyota Fortuner Tan Leather Passenger Cabin', 5],
         ['/assets/images/fleet/fortuner/toyota-fortuner-cabin-at-tropical-sunset.jpg',              'Toyota Fortuner Front Cockpit & Infotainment Dashboard', 6],
     ],
-    'tempo-traveller' => [
-        ['/assets/images/vehicles/tempo-traveller.png',           'Force Tempo Traveller N White Exterior', 1],
-        ['/assets/images/vehicles/tempo-scenic.png',              'Force Tempo Traveller N Highway Tour View', 2],
-        ['/assets/images/vehicles/tempo-traveller-interior.png',  'Tempo Traveller Pushback Passenger Seats Interior', 3],
-        ['/assets/images/vehicles/tempo-traveller-dashboard.png', 'Tempo Traveller Front Cockpit & AC Dashboard', 4],
-    ],
 ];
 
 $totalInserted = 0;
@@ -266,30 +212,9 @@ foreach ($galleryMap as $slug => $imgs) {
         $totalInserted++;
     }
 }
-echo "Inserted {$totalInserted} total vehicle_images rows across " . count($galleryMap) . " vehicles.\n";
+echo "Inserted {$totalInserted} vehicle_images rows across " . count($galleryMap) . " vehicles.\n";
 
-// 3. Add all 33 RAR images to gallery_items (skip duplicates)
-$chkGal = $pdo->prepare("SELECT id FROM gallery_items WHERE image_path = ? LIMIT 1");
-$insGal = $pdo->prepare("INSERT INTO gallery_items (title, image_path, alt_text, category, sort_order, is_active) VALUES (?, ?, ?, ?, ?, 1)");
-
-$rarGalleryCatMap = [
-    '14-seater-tempo-traveller' => '14+1 Seater',
-    '16-seater-tempo-traveller' => '16+1 Seater',
-    '25-seater-tempo-traveller' => '25+1 Seater',
-    'innova-crysta'             => 'Innova Crysta',
-    'toyota-fortuner'           => 'Toyota Fortuner',
-];
-
-$gSort = 30;
-$addedGal = 0;
-foreach ($rarGalleryCatMap as $slug => $catLabel) {
-    foreach ($galleryMap[$slug] as [$path, $alt, $_]) {
-        if (strpos($path, '/assets/images/fleet/') !== 0) continue;
-        $chkGal->execute([$path]);
-        if (!$chkGal->fetchColumn()) {
-            $insGal->execute([$alt, $path, $alt, $catLabel, $gSort++]);
-            $addedGal++;
-        }
-    }
-}
-echo "Added {$addedGal} new gallery items from Downloads.rar.\n";
+// Keep Urbania category inactive so it doesn't show empty filter pill on /fleet
+$pdo->exec("UPDATE vehicle_categories SET is_active = 0 WHERE slug = 'urbania'");
+$pdo->exec("DELETE FROM gallery_items WHERE image_path LIKE '%urbania%' OR image_path LIKE '%maharaja-tempo%' OR image_path LIKE '%tempo-scenic%' OR image_path LIKE '%/tempo-traveller%'");
+echo "Cleaned legacy categories and gallery entries.\n";

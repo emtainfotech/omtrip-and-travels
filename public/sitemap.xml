@@ -80,12 +80,6 @@
     <priority>0.30</priority>
   </url>
   <url>
-    <loc>https://omtripandtravels.com/fleet?category=urbania</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://omtripandtravels.com/fleet?category=tempo-traveller</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -108,58 +102,6 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://omtripandtravels.com/fleet/force-urbania</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <image:image>
-      <image:loc>https://omtripandtravels.com/assets/images/vehicles/urbania.png</image:loc>
-      <image:title>Force Urbania on Rent in Indore - OM Trip and Travels</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://omtripandtravels.com/assets/images/vehicles/urbania-scenic.png</image:loc>
-      <image:title>Force Urbania White Luxury Coach Exterior</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://omtripandtravels.com/assets/images/vehicles/urbania-interior.png</image:loc>
-      <image:title>Force Urbania Luxury Passenger Cabin Interior</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://omtripandtravels.com/assets/images/vehicles/urbania-seats.png</image:loc>
-      <image:title>Force Urbania Individual Reclining Seats</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://omtripandtravels.com/assets/images/vehicles/urbania-dashboard.png</image:loc>
-      <image:title>Force Urbania Cockpit &amp; Dashboard</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://omtripandtravels.com/fleet/maharaja-tempo-traveller</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <image:image>
-      <image:loc>https://omtripandtravels.com/assets/images/vehicles/maharaja-tempo-traveller.png</image:loc>
-      <image:title>Maharaja Tempo Traveller on Rent in Indore - OM Trip and Travels</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://omtripandtravels.com/assets/images/vehicles/maharaja-scenic.png</image:loc>
-      <image:title>Maharaja Tempo Traveller Luxury Coach Scenic View</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://omtripandtravels.com/assets/images/vehicles/maharaja-tempo-traveller-interior.png</image:loc>
-      <image:title>Maharaja 1x1 VIP Captain Seats &amp; LED Cabin Interior</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://omtripandtravels.com/assets/images/vehicles/maharaja-tempo-traveller-interior-2.png</image:loc>
-      <image:title>Maharaja Tempo Traveller Pushback Seats View</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://omtripandtravels.com/assets/images/vehicles/tempo-traveller-dashboard.png</image:loc>
-      <image:title>Maharaja Tempo Traveller Driver Cockpit</image:title>
-    </image:image>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet/14-seater-tempo-traveller</loc>
@@ -329,28 +271,6 @@
     <image:image>
       <image:loc>https://omtripandtravels.com/assets/images/fleet/fortuner/toyota-fortuner-cabin-at-tropical-sunset.jpg</image:loc>
       <image:title>Toyota Fortuner Front Cockpit &amp; Infotainment Dashboard</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://omtripandtravels.com/fleet/tempo-traveller</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <image:image>
-      <image:loc>https://omtripandtravels.com/assets/images/vehicles/tempo-traveller.png</image:loc>
-      <image:title>Tempo Traveller (12 / 17 Seater) on Rent in Indore - OM Trip and Travels</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://omtripandtravels.com/assets/images/vehicles/tempo-scenic.png</image:loc>
-      <image:title>Force Tempo Traveller N Highway Tour View</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://omtripandtravels.com/assets/images/vehicles/tempo-traveller-interior.png</image:loc>
-      <image:title>Tempo Traveller Pushback Passenger Seats Interior</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://omtripandtravels.com/assets/images/vehicles/tempo-traveller-dashboard.png</image:loc>
-      <image:title>Tempo Traveller Front Cockpit &amp; AC Dashboard</image:title>
     </image:image>
   </url>
   <url>

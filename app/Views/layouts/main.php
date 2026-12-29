@@ -43,12 +43,17 @@ $flash = App\Core\Session::allFlash();
     <meta name="keywords" content="<?= htmlspecialchars($metaKeywords, ENT_QUOTES) ?>">
     <meta name="robots" content="<?= htmlspecialchars($metaRobots, ENT_QUOTES) ?>">
     <meta name="author" content="<?= htmlspecialchars($bizName, ENT_QUOTES) ?>">
-    <meta name="theme-color" content="#f26522">
+    <meta name="theme-color" content="#0d5c63">
     <link rel="canonical" href="<?= htmlspecialchars($canonical, ENT_QUOTES) ?>">
     <link rel="alternate" hreflang="en-IN" href="<?= htmlspecialchars($canonical, ENT_QUOTES) ?>">
     <link rel="alternate" hreflang="x-default" href="<?= htmlspecialchars($canonical, ENT_QUOTES) ?>">
     <link rel="manifest" href="/site.webmanifest">
     <link rel="apple-touch-icon" href="/assets/images/logo.png">
+
+    <!-- Subtle Modern Typography (Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 
     <!-- Local Geo SEO Tags (Indore, MP) -->
     <meta name="geo.region" content="IN-MP">
@@ -203,12 +208,9 @@ $flash = App\Core\Session::allFlash();
                     <ul class="dropdown-menu border-0 shadow">
                         <li><a class="dropdown-item" href="/fleet">All Vehicles</a></li>
                         <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item" href="/fleet/force-urbania">Force Urbania (17 Seater)</a></li>
-                        <li><a class="dropdown-item" href="/fleet/maharaja-tempo-traveller"><span class="badge bg-warning text-dark me-1">VIP</span> Maharaja Tempo Traveller</a></li>
                         <li><a class="dropdown-item" href="/fleet/14-seater-tempo-traveller">14+1 Seater Tempo Traveller</a></li>
                         <li><a class="dropdown-item" href="/fleet/16-seater-tempo-traveller">16+1 Seater Tempo Traveller</a></li>
                         <li><a class="dropdown-item" href="/fleet/25-seater-tempo-traveller">25+1 Seater Tempo Traveller</a></li>
-                        <li><a class="dropdown-item" href="/fleet/tempo-traveller">Tempo Traveller (12/17 Seater)</a></li>
                         <li><a class="dropdown-item" href="/fleet/innova-crysta">Innova Crysta (7 Seater)</a></li>
                         <li><a class="dropdown-item" href="/fleet/toyota-fortuner">Toyota Fortuner (7 Seater)</a></li>
                     </ul>

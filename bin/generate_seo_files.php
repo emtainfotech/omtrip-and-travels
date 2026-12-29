@@ -145,7 +145,7 @@ $pagesSeo = [
         'canonical'        => "{$baseUrl}/fleet",
         'og_title'         => 'Our Vehicle Fleet in Indore | OM Trip and Travels',
         'og_description'   => 'Hire Force Urbania, 14+1, 16+1, 25+1 Tempo Travellers, Innova Crysta and Fortuner in Indore.',
-        'og_image'         => "{$baseUrl}/assets/images/vehicles/urbania.png",
+        'og_image'         => "{$baseUrl}/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg",
     ],
     [
         'page_key'         => 'packages',
@@ -199,7 +199,7 @@ $pagesSeo = [
         'canonical'        => "{$baseUrl}/gallery",
         'og_title'         => 'Photo Gallery | OM Trip and Travels Indore',
         'og_description'   => 'Browse exterior and cabin photos of our Indore fleet and pilgrimage routes.',
-        'og_image'         => "{$baseUrl}/assets/images/vehicles/urbania.png",
+        'og_image'         => "{$baseUrl}/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg",
     ],
     [
         'page_key'         => 'testimonials',

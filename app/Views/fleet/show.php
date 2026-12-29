@@ -34,7 +34,7 @@
             }
             if (empty($detailSlides)) {
                 $detailSlides[] = [
-                    'image_path' => $vehicle['primary_image'] ?: '/assets/images/vehicles/urbania.png',
+                    'image_path' => $vehicle['primary_image'] ?: '/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg',
                     'alt_text'   => $vehicle['name'],
                 ];
             }
@@ -55,7 +55,7 @@
                             <img src="<?= htmlspecialchars($sPath . '?v=' . $sVer) ?>"
                                  alt="<?= htmlspecialchars($sl['alt_text'] ?: $vehicle['name']) ?>"
                                  class="<?= $isPhoto ? 'is-interior' : '' ?>"
-                                 onerror="this.src='/assets/images/vehicles/urbania.png'">
+                                 onerror="this.src='/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg'">
                             <?php if (!empty($sl['alt_text'])): ?>
                             <div class="vehicle-detail-caption"><?= htmlspecialchars($sl['alt_text']) ?></div>
                             <?php endif; ?>

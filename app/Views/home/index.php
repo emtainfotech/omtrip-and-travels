@@ -246,7 +246,7 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
         $fleetList = !empty($featured) ? $featured : [];
         ?>
 
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 g-3 g-lg-4 justify-content-center">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-5 g-3 justify-content-center">
             <?php foreach ($fleetList as $vIdx => $v):
                     $vid     = (int)$v['id'];
                     $slug    = $v['slug'];
@@ -273,7 +273,7 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                         }
                     }
                     if (empty($slides)) {
-                        $slides[] = ['image_path' => '/assets/images/vehicles/urbania.png', 'alt_text' => $v['name']];
+                        $slides[] = ['image_path' => '/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg', 'alt_text' => $v['name']];
                     }
                     $carId = "home-veh-carousel-{$vid}";
                     $intervalMs = 2600 + (($vIdx % 4) * 350);
@@ -396,8 +396,8 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                         <a href="/fleet/14-seater-tempo-traveller" class="group-size-card">
                             <div class="group-size-icon"><i class="bi bi-truck-front-fill"></i></div>
                             <div class="group-size-content">
-                                <div class="group-size-seats">12 &ndash; 14 Seats</div>
-                                <div class="group-size-names">Tempo Traveller <span class="sub">(Maharaja / 14+1)</span></div>
+                                <div class="group-size-seats">14+1 Seats</div>
+                                <div class="group-size-names">Tempo Traveller <span class="sub">(Family &amp; Yatra)</span></div>
                             </div>
                             <i class="bi bi-chevron-right ms-auto"></i>
                         </a>
@@ -406,8 +406,8 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                         <a href="/fleet?category=tempo-traveller" class="group-size-card">
                             <div class="group-size-icon"><i class="bi bi-bus-front-fill"></i></div>
                             <div class="group-size-content">
-                                <div class="group-size-seats">16 &ndash; 25+1 Seats</div>
-                                <div class="group-size-names">Urbania / Coach <span class="sub">(16+1, 17, 25+1)</span></div>
+                                <div class="group-size-seats">16+1 &ndash; 25+1 Seats</div>
+                                <div class="group-size-names">Group Coaches <span class="sub">(Weddings &amp; Tours)</span></div>
                             </div>
                             <i class="bi bi-chevron-right ms-auto"></i>
                         </a>
