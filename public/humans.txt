@@ -2,7 +2,8 @@
 Business: OM Trip and Travels
 Location: 123, Scheme 54, Vijay Nagar, Indore, Madhya Pradesh 452010, India
 Contact: info@omtripandtravels.com
-Phone: +91 98262 58844
+Phone (Primary): +91 99269 00522
+Phone (Secondary): +91 98262 58844
 
 /* SERVICES */
 Fleet: Force Urbania 17-Seater, Maharaja Tempo Traveller, Tempo Traveller 12/17-Seater, Toyota Innova Crysta, Toyota Fortuner

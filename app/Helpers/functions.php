@@ -202,7 +202,7 @@ if (!function_exists('whatsappUrl')) {
      */
     function whatsappUrl(string $templateKey = 'wa_message_general', array $placeholders = []): string
     {
-        $number  = env('WHATSAPP_NUMBER', setting('whatsapp_number', '919826258844'));
+        $number  = env('WHATSAPP_NUMBER', setting('whatsapp_number', '919926900522'));
         $message = setting($templateKey, 'Hello OM Trip and Travels!');
 
         $placeholders['{page_url}'] = currentUrl();
@@ -220,7 +220,7 @@ if (!function_exists('phoneUrl')) {
      */
     function phoneUrl(): string
     {
-        $phone = env('PHONE_NUMBER', setting('phone', '+919826258844'));
+        $phone = env('PHONE_NUMBER', setting('phone', '+919926900522'));
         return 'tel:' . preg_replace('/\s+/', '', $phone);
     }
 }

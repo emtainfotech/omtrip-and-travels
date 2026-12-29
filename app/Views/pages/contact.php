@@ -2,8 +2,9 @@
 /**
  * Contact Us view.
  */
-$phone = $settings['phone'] ?? env('PHONE_NUMBER', '+91 98262 58844');
-$wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919826258844');
+$phone          = $settings['phone'] ?? env('PHONE_NUMBER', '+91 99269 00522');
+$phoneSecondary = $settings['phone_secondary'] ?? env('PHONE_SECONDARY', '+91 98262 58844');
+$wa             = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926900522');
 $waUrl = 'https://wa.me/' . $wa . '?text=' . rawurlencode('Hello OM Trip and Travels, I want to enquire about your services.');
 ?>
 <!-- PAGE HERO -->
@@ -38,8 +39,11 @@ $waUrl = 'https://wa.me/' . $wa . '?text=' . rawurlencode('Hello OM Trip and Tra
                 <div class="d-flex align-items-start mb-4">
                     <div class="contact-icon me-3"><i class="bi bi-telephone-fill"></i></div>
                     <div>
-                        <h3 class="h6 fw-bold mb-1">Phone Number</h3>
-                        <p class="text-muted small mb-1"><a href="tel:<?= htmlspecialchars($phone) ?>" class="text-decoration-none text-secondary fw-bold"><?= htmlspecialchars($phone) ?></a></p>
+                        <h3 class="h6 fw-bold mb-1">Phone Numbers</h3>
+                        <p class="text-muted small mb-1"><a href="tel:<?= htmlspecialchars(preg_replace('/\s+/', '', $phone)) ?>" class="text-decoration-none text-secondary fw-bold"><?= htmlspecialchars($phone) ?></a> <span class="badge bg-primary-subtle text-primary ms-1">Primary</span></p>
+                        <?php if (!empty($phoneSecondary)): ?>
+                        <p class="text-muted small mb-1"><a href="tel:<?= htmlspecialchars(preg_replace('/\s+/', '', $phoneSecondary)) ?>" class="text-decoration-none text-secondary fw-semibold"><?= htmlspecialchars($phoneSecondary) ?></a> <span class="badge bg-light text-muted border ms-1">Secondary</span></p>
+                        <?php endif; ?>
                         <small class="text-success"><i class="bi bi-check-circle me-1"></i>Available 24/7 for immediate dispatch</small>
                     </div>
                 </div>
@@ -104,7 +108,7 @@ $waUrl = 'https://wa.me/' . $wa . '?text=' . rawurlencode('Hello OM Trip and Tra
                             <label class="form-label">Mobile Number (10 digits) *</label>
                             <div class="input-group">
                                 <span class="input-group-text">+91</span>
-                                <input type="tel" name="phone" class="form-control" required placeholder="9826258844" maxlength="10">
+                                <input type="tel" name="phone" class="form-control" required placeholder="9926900522" maxlength="10">
                             </div>
                         </div>
                     </div>

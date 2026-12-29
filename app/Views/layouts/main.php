@@ -11,8 +11,9 @@ $settings = function(string $k, string $d='') {
     return htmlspecialchars($m[$k] ?? $d, ENT_QUOTES, 'UTF-8');
 };
 
-$phone   = $settings('phone', env('PHONE_NUMBER', '+91 98262 58844'));
-$wa      = $settings('whatsapp_number', env('WHATSAPP_NUMBER', '919826258844'));
+$phone          = $settings('phone', env('PHONE_NUMBER', '+91 99269 00522'));
+$phoneSecondary = $settings('phone_secondary', env('PHONE_SECONDARY', '+91 98262 58844'));
+$wa             = $settings('whatsapp_number', env('WHATSAPP_NUMBER', '919926900522'));
 $bizName = $settings('business_name', 'OM Trip and Travels');
 $appUrl  = rtrim(env('APP_URL', ''), '/');
 
@@ -92,7 +93,7 @@ $flash = App\Core\Session::allFlash();
         "url": "<?= $appUrl ?: 'https://omtripandtravels.com' ?>",
         "logo": "<?= $appUrl ?: 'https://omtripandtravels.com' ?>/assets/images/logo.png",
         "image": "<?= $appUrl ?: 'https://omtripandtravels.com' ?>/assets/images/og-default.jpg",
-        "telephone": "<?= $settings('phone', '+91 98262 58844') ?>",
+        "telephone": "<?= $settings('phone', '+91 99269 00522') ?>",
         "email": "<?= $settings('email', 'info@omtripandtravels.com') ?>",
         "address": {
             "@type": "PostalAddress",
@@ -293,7 +294,12 @@ $flash = App\Core\Session::allFlash();
                     </div>
                     <div class="d-flex align-items-center mb-2">
                         <span class="contact-icon"><i class="bi bi-telephone-fill"></i></span>
-                        <a href="tel:<?= htmlspecialchars($phone) ?>" class="text-white-50 hover-primary"><?= htmlspecialchars($phone) ?></a>
+                        <div>
+                            <a href="tel:<?= htmlspecialchars(preg_replace('/\s+/', '', $phone)) ?>" class="text-white hover-primary fw-semibold d-block"><?= htmlspecialchars($phone) ?> <small class="text-white-50">(Primary)</small></a>
+                            <?php if (!empty($phoneSecondary)): ?>
+                            <a href="tel:<?= htmlspecialchars(preg_replace('/\s+/', '', $phoneSecondary)) ?>" class="text-white-50 hover-primary small d-block"><?= htmlspecialchars($phoneSecondary) ?> <span style="opacity:.7;">(Alt)</span></a>
+                            <?php endif; ?>
+                        </div>
                     </div>
                     <div class="d-flex align-items-center mb-2">
                         <span class="contact-icon"><i class="bi bi-whatsapp"></i></span>

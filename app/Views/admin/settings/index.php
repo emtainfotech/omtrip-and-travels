@@ -29,13 +29,17 @@
                         <input type="text" name="settings[tagline]" class="form-control" value="<?= htmlspecialchars($settings['tagline'] ?? '') ?>">
                     </div>
                     <div class="row g-2 mb-3">
-                        <div class="col-6">
-                            <label class="form-label">Phone Number (Call Now)</label>
-                            <input type="text" name="settings[phone]" class="form-control" value="<?= htmlspecialchars($settings['phone'] ?? '+91 98262 58844') ?>">
+                        <div class="col-md-4">
+                            <label class="form-label">Primary Phone (On Website)</label>
+                            <input type="text" name="settings[phone]" class="form-control" value="<?= htmlspecialchars($settings['phone'] ?? '+91 99269 00522') ?>">
                         </div>
-                        <div class="col-6">
-                            <label class="form-label">WhatsApp Number (e.g. 919826258844)</label>
-                            <input type="text" name="settings[whatsapp_number]" class="form-control" value="<?= htmlspecialchars($settings['whatsapp_number'] ?? '919826258844') ?>">
+                        <div class="col-md-4">
+                            <label class="form-label">Secondary Phone</label>
+                            <input type="text" name="settings[phone_secondary]" class="form-control" value="<?= htmlspecialchars($settings['phone_secondary'] ?? '+91 98262 58844') ?>">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">WhatsApp Number (e.g. 919926900522)</label>
+                            <input type="text" name="settings[whatsapp_number]" class="form-control" value="<?= htmlspecialchars($settings['whatsapp_number'] ?? '919926900522') ?>">
                         </div>
                     </div>
                     <div class="mb-3">

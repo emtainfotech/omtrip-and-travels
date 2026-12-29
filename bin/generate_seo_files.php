@@ -121,7 +121,7 @@ $pagesSeo = [
     [
         'page_key'         => 'home',
         'title'            => 'OM Trip and Travels | Force Urbania, Maharaja Tempo Traveller & Cab Rental in Indore',
-        'meta_description' => 'Book Force Urbania 17-Seater, Maharaja Tempo Traveller, Innova Crysta & Toyota Fortuner on rent in Indore. Tour packages for Ujjain, Omkareshwar, Khatu Shyam Ji, Sanwaliya Seth, Chittorgarh, Jaipur & Rajasthan. Call +91 98262 58844.',
+        'meta_description' => 'Book Force Urbania 17-Seater, Maharaja Tempo Traveller, Innova Crysta & Toyota Fortuner on rent in Indore. Tour packages for Ujjain, Omkareshwar, Khatu Shyam Ji, Sanwaliya Seth, Chittorgarh, Jaipur & Rajasthan. Call +91 99269 00522.',
         'canonical'        => "{$baseUrl}/",
         'og_title'         => 'OM Trip and Travels — Luxury Urbania & Tempo Traveller Rental in Indore',
         'og_description'   => 'Indore\'s trusted group travel partner for Ujjain, Omkareshwar, Khatu Shyam Ji, Sanwaliya Seth, Jaipur, Udaipur & MP/Rajasthan tours.',
@@ -156,11 +156,11 @@ $pagesSeo = [
     ],
     [
         'page_key'         => 'contact',
-        'title'            => 'Contact Us | Cab & Tempo Traveller Booking Indore (+91 98262 58844)',
+        'title'            => 'Contact Us | Cab & Tempo Traveller Booking Indore (+91 99269 00522)',
         'meta_description' => 'Contact OM Trip and Travels at Scheme 54 Vijay Nagar, Indore for instant quotes on Force Urbania, Tempo Traveller, Innova Crysta, and tour packages.',
         'canonical'        => "{$baseUrl}/contact",
         'og_title'         => 'Contact OM Trip and Travels Indore',
-        'og_description'   => 'Call or WhatsApp +91 98262 58844 for instant vehicle quotes in Indore.',
+        'og_description'   => 'Call or WhatsApp +91 99269 00522 for instant vehicle quotes in Indore.',
         'og_image'         => "{$baseUrl}/assets/images/og-default.jpg",
     ],
     [
@@ -175,7 +175,7 @@ $pagesSeo = [
     [
         'page_key'         => 'booking',
         'title'            => 'Booking Request | Hire Urbania, Tempo Traveller & SUV in Indore',
-        'meta_description' => 'Request a quick callback and quotation for Force Urbania, Maharaja Tempo Traveller, Innova Crysta, or tour packages from Indore. Call +91 98262 58844.',
+        'meta_description' => 'Request a quick callback and quotation for Force Urbania, Maharaja Tempo Traveller, Innova Crysta, or tour packages from Indore. Call +91 99269 00522.',
         'canonical'        => "{$baseUrl}/booking",
         'og_title'         => 'Quick Booking Enquiry | OM Trip and Travels Indore',
         'og_description'   => 'Submit your trip dates and group size for instant transparent pricing with zero hidden charges.',
