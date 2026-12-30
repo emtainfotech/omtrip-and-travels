@@ -7,7 +7,7 @@ SET NAMES utf8mb4;
 START TRANSACTION;
 
 INSERT INTO `settings` (`key`, `value`, `type`, `group`, `label`)
-VALUES ('address', 'C/O Udayraj Singh Kushwah, C-2/202, Mahesh Gard Line, Indore, PO: Army Head Quarter, Dist: Indore, Madhya Pradesh - 452006', 'textarea', 'general', 'Full Address')
+VALUES ('address', 'C-2/202, Mahesh Gard Line, Indore, PO: Army Head Quarter, Dist: Indore, Madhya Pradesh - 452006', 'textarea', 'general', 'Full Address')
 ON DUPLICATE KEY UPDATE `value` = VALUES(`value`);
 
 INSERT INTO `settings` (`key`, `value`, `type`, `group`, `label`)

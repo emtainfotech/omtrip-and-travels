@@ -32,7 +32,7 @@ $waUrl = 'https://wa.me/' . $wa . '?text=' . rawurlencode('Hello OM Trip and Tra
                     <div class="contact-icon me-3"><i class="bi bi-geo-alt-fill"></i></div>
                     <div>
                         <h3 class="h6 fw-bold mb-1">Our Office</h3>
-                        <p class="text-muted small mb-0"><?= nl2br(htmlspecialchars($settings['address'] ?? 'C/O Udayraj Singh Kushwah, C-2/202, Mahesh Gard Line, Indore, PO: Army Head Quarter, Dist: Indore, Madhya Pradesh - 452006')) ?></p>
+                        <p class="text-muted small mb-0"><?= nl2br(htmlspecialchars($settings['address'] ?? 'C-2/202, Mahesh Gard Line, Indore, PO: Army Head Quarter, Dist: Indore, Madhya Pradesh - 452006')) ?></p>
                     </div>
                 </div>
 

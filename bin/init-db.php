@@ -329,7 +329,7 @@ if (!$hasSettings) {
         ['phone_secondary', '+91 98262 58844', 'text', 'general', 'Secondary Phone Number'],
         ['whatsapp_number', '919926900522', 'text', 'general', 'WhatsApp Number'],
         ['email', 'info@omtripandtravels.com', 'text', 'general', 'Email Address'],
-        ['address', 'C/O Udayraj Singh Kushwah, C-2/202, Mahesh Gard Line, Indore, PO: Army Head Quarter, Dist: Indore, Madhya Pradesh - 452006', 'textarea', 'general', 'Full Address'],
+        ['address', 'C-2/202, Mahesh Gard Line, Indore, PO: Army Head Quarter, Dist: Indore, Madhya Pradesh - 452006', 'textarea', 'general', 'Full Address'],
         ['city', 'Indore', 'text', 'general', 'City'],
         ['state', 'Madhya Pradesh', 'text', 'general', 'State'],
         ['pincode', '452006', 'text', 'general', 'Pincode'],

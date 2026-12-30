@@ -127,7 +127,7 @@ $flash = App\Core\Session::allFlash();
         ],
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": "<?= $settings('address', 'C/O Udayraj Singh Kushwah, C-2/202, Mahesh Gard Line, PO: Army Head Quarter') ?>",
+            "streetAddress": "<?= $settings('address', 'C-2/202, Mahesh Gard Line, PO: Army Head Quarter') ?>",
             "addressLocality": "Indore",
             "addressRegion": "Madhya Pradesh",
             "postalCode": "<?= $settings('pincode', '452006') ?>",
@@ -320,7 +320,7 @@ $flash = App\Core\Session::allFlash();
                 <div class="footer-contact">
                     <div class="d-flex align-items-start mb-2">
                         <span class="contact-icon"><i class="bi bi-geo-alt-fill"></i></span>
-                        <span><?= nl2br(htmlspecialchars($settings('address', 'C/O Udayraj Singh Kushwah, C-2/202, Mahesh Gard Line, Indore, PO: Army Head Quarter, Dist: Indore, Madhya Pradesh - 452006'))) ?></span>
+                        <span><?= nl2br(htmlspecialchars($settings('address', 'C-2/202, Mahesh Gard Line, Indore, PO: Army Head Quarter, Dist: Indore, Madhya Pradesh - 452006'))) ?></span>
                     </div>
                     <div class="d-flex align-items-center mb-2">
                         <span class="contact-icon"><i class="bi bi-telephone-fill"></i></span>

@@ -82,7 +82,7 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926900522');
         <div class="row align-items-center g-4">
             <div class="col-md-8">
                 <h3 class="h4 fw-bold mb-2">Visit Our Indore Office</h3>
-                <p class="text-muted mb-2"><i class="bi bi-geo-alt-fill text-danger me-2"></i><?= nl2br(htmlspecialchars($settings['address'] ?? 'C/O Udayraj Singh Kushwah, C-2/202, Mahesh Gard Line, Indore, PO: Army Head Quarter, Dist: Indore, Madhya Pradesh - 452006')) ?></p>
+                <p class="text-muted mb-2"><i class="bi bi-geo-alt-fill text-danger me-2"></i><?= nl2br(htmlspecialchars($settings['address'] ?? 'C-2/202, Mahesh Gard Line, Indore, PO: Army Head Quarter, Dist: Indore, Madhya Pradesh - 452006')) ?></p>
                 <p class="text-muted mb-0"><i class="bi bi-clock-fill text-primary me-2"></i><strong>Working Hours:</strong> <?= htmlspecialchars($settings['working_hours'] ?? '24 Hours / 7 Days a week') ?></p>
             </div>
             <div class="col-md-4 text-md-end">

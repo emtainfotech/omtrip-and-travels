@@ -350,7 +350,7 @@ SET FOREIGN_KEY_CHECKS = 1;
 
 -- ============================================================================
 -- OM Trip and Travels — MySQL Seed Data (synced from live SQLite DB)
--- Generated: 2026-12-30 10:15:55
+-- Generated: 2026-12-30 13:04:59
 -- ============================================================================
 
 SET NAMES utf8mb4;
@@ -367,7 +367,7 @@ INSERT INTO `settings` (`id`, `key`, `value`, `type`, `group`, `label`, `updated
 INSERT INTO `settings` (`id`, `key`, `value`, `type`, `group`, `label`, `updated_at`) VALUES (3, 'phone', '+91 99269 00522', 'text', 'general', 'Primary Phone Number', '2026-11-05 10:26:09');
 INSERT INTO `settings` (`id`, `key`, `value`, `type`, `group`, `label`, `updated_at`) VALUES (4, 'whatsapp_number', '919926900522', 'text', 'general', 'WhatsApp Number', '2026-11-05 10:26:09');
 INSERT INTO `settings` (`id`, `key`, `value`, `type`, `group`, `label`, `updated_at`) VALUES (5, 'email', 'info@omtripandtravels.com', 'text', 'general', 'Email Address', '2026-11-05 10:26:09');
-INSERT INTO `settings` (`id`, `key`, `value`, `type`, `group`, `label`, `updated_at`) VALUES (6, 'address', 'C/O Udayraj Singh Kushwah, C-2/202, Mahesh Gard Line, Indore, PO: Army Head Quarter, Dist: Indore, Madhya Pradesh - 452006', 'textarea', 'general', 'Full Address', '2026-11-05 10:26:09');
+INSERT INTO `settings` (`id`, `key`, `value`, `type`, `group`, `label`, `updated_at`) VALUES (6, 'address', 'C-2/202, Mahesh Gard Line, Indore, PO: Army Head Quarter, Dist: Indore, Madhya Pradesh - 452006', 'textarea', 'general', 'Full Address', '2026-11-05 10:26:09');
 INSERT INTO `settings` (`id`, `key`, `value`, `type`, `group`, `label`, `updated_at`) VALUES (7, 'city', 'Indore', 'text', 'general', 'City', '2026-11-05 10:26:09');
 INSERT INTO `settings` (`id`, `key`, `value`, `type`, `group`, `label`, `updated_at`) VALUES (8, 'state', 'Madhya Pradesh', 'text', 'general', 'State', '2026-11-05 10:26:09');
 INSERT INTO `settings` (`id`, `key`, `value`, `type`, `group`, `label`, `updated_at`) VALUES (9, 'pincode', '452006', 'text', 'general', 'Pincode', '2026-11-05 10:26:09');
