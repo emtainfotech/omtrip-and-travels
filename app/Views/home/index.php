@@ -91,9 +91,9 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
             <input type="hidden" name="source_page" value="Home Quick Quote Card">
             <div style="display:none;"><input type="text" name="website_url"></div>
 
-            <div class="row g-3 align-items-center">
+            <div class="row g-3 align-items-center quick-quote-grid">
                 <!-- Title block -->
-                <div class="col-lg-2 col-md-12">
+                <div class="col-lg-auto col-md-12 qq-col-title">
                     <div class="quote-title-block">
                         <span class="quote-badge">Plan Your Trip</span>
                         <h4 class="quote-headline mb-0">Get a Quick Quote</h4>
@@ -101,8 +101,8 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                 </div>
 
                 <!-- Input: Pickup Location -->
-                <div class="col-lg-2 col-md-6 col-sm-6">
-                    <div class="quote-field-box">
+                <div class="col-lg-auto col-md-6 col-sm-6 qq-col-pickup">
+                    <div class="quote-field-box h-100">
                         <label class="form-label-micro"><i class="bi bi-geo-alt text-primary me-1"></i>Pickup Location</label>
                         <select name="pickup_location" class="form-select quote-input" required>
                             <option value="Indore" selected>Indore</option>
@@ -115,38 +115,38 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                 </div>
 
                 <!-- Input: Destination -->
-                <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="quote-field-box">
+                <div class="col-lg-auto col-md-6 col-sm-6 qq-col-dest">
+                    <div class="quote-field-box h-100">
                         <label class="form-label-micro"><i class="bi bi-geo-alt-fill text-primary me-1"></i>Destination</label>
                         <input type="text" name="drop_location" class="form-control quote-input" placeholder="e.g. Ujjain, Omkareshwar" required>
                     </div>
                 </div>
 
                 <!-- Input: Travel Date -->
-                <div class="col-lg-2 col-md-6 col-sm-6">
-                    <div class="quote-field-box">
+                <div class="col-lg-auto col-md-6 col-sm-6 qq-col-date">
+                    <div class="quote-field-box h-100">
                         <label class="form-label-micro"><i class="bi bi-calendar-event text-primary me-1"></i>Travel Date</label>
                         <input type="date" name="travel_date" class="form-control quote-input" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>" required>
                     </div>
                 </div>
 
                 <!-- Input: Passengers -->
-                <div class="col-lg-1 col-md-6 col-sm-6">
-                    <div class="quote-field-box">
+                <div class="col-lg-auto col-md-6 col-sm-6 qq-col-pax">
+                    <div class="quote-field-box h-100">
                         <label class="form-label-micro"><i class="bi bi-people text-primary me-1"></i>Passengers</label>
                         <select name="passengers" class="form-select quote-input" required>
                             <option value="" disabled selected>Select</option>
                             <option value="4">4-6</option>
                             <option value="7">7-8</option>
-                            <option value="12">9-12</option>
-                            <option value="17">13-17</option>
-                            <option value="20">17+</option>
+                            <option value="14">9-14</option>
+                            <option value="17">15-17</option>
+                            <option value="25">18-25</option>
                         </select>
                     </div>
                 </div>
 
                 <!-- Submit Button -->
-                <div class="col-lg-2 col-md-12">
+                <div class="col-lg-auto col-md-12 qq-col-btn">
                     <button type="submit" class="btn btn-quote-submit w-100">
                         <i class="bi bi-send-fill me-1"></i> Send Enquiry
                     </button>
