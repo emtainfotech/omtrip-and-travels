@@ -206,49 +206,49 @@ $guideWaUrl        = $waUrl ?? ("https://wa.me/{$guideWa}?text=" . rawurlencode(
                         <td><a href="/fleet/toyota-fortuner" class="fw-bold text-dark text-decoration-none">Toyota Fortuner</a></td>
                         <td><span class="vsg-config-pill">Up to 6 Passengers + 1 Driver</span></td>
                         <td class="text-secondary">Premium family travel, VIP arrivals, weddings &amp; business trips</td>
-                        <td class="text-end"><a href="/fleet/toyota-fortuner" class="btn btn-xs btn-outline-primary py-1 px-3 rounded-pill">View</a></td>
+                        <td class="text-end"><a href="/fleet/toyota-fortuner" class="btn btn-outline-primary vsg-view-btn">View</a></td>
                     </tr>
                     <tr>
                         <td><span class="vsg-group-pill">4&ndash;7 Guests</span></td>
                         <td><a href="/fleet/innova-crysta" class="fw-bold text-dark text-decoration-none">Innova Crysta</a></td>
                         <td><span class="vsg-config-pill">7 Passengers + 1 Driver*</span></td>
                         <td class="text-secondary">Family holidays, airport transfers, outstation &amp; business travel</td>
-                        <td class="text-end"><a href="/fleet/innova-crysta" class="btn btn-xs btn-outline-primary py-1 px-3 rounded-pill">View</a></td>
+                        <td class="text-end"><a href="/fleet/innova-crysta" class="btn btn-outline-primary vsg-view-btn">View</a></td>
                     </tr>
-                    <tr class="is-vip-row">
+                    <tr>
                         <td><span class="vsg-group-pill">7&ndash;16 Guests</span></td>
                         <td><a href="/fleet/force-urbania-maharaja" class="fw-bold text-dark text-decoration-none">Force Urbania Maharaja</a></td>
                         <td><span class="vsg-config-pill is-vip"><i class="bi bi-star-fill me-1"></i>1x1 VIP Luxury Cabin (7&ndash;16 Pax)</span></td>
                         <td class="text-secondary">VIP family holidays, Rajasthan tours, pilgrimages &amp; executive travel</td>
-                        <td class="text-end"><a href="/fleet/force-urbania-maharaja" class="btn btn-xs btn-primary py-1 px-3 rounded-pill">View</a></td>
+                        <td class="text-end"><a href="/fleet/force-urbania-maharaja" class="btn btn-outline-primary vsg-view-btn">View</a></td>
                     </tr>
                     <tr>
                         <td><span class="vsg-group-pill">10&ndash;14 Guests</span></td>
                         <td><a href="/fleet/14-seater-tempo-traveller" class="fw-bold text-dark text-decoration-none">14+1 Seater Tempo Traveller</a></td>
                         <td><span class="vsg-config-pill">14 Passengers + 1 Driver (14+1)</span></td>
                         <td class="text-secondary">Family groups, Ujjain/Omkareshwar pilgrimages &amp; Jaipur tours</td>
-                        <td class="text-end"><a href="/fleet/14-seater-tempo-traveller" class="btn btn-xs btn-outline-primary py-1 px-3 rounded-pill">View</a></td>
+                        <td class="text-end"><a href="/fleet/14-seater-tempo-traveller" class="btn btn-outline-primary vsg-view-btn">View</a></td>
                     </tr>
                     <tr>
                         <td><span class="vsg-group-pill">14&ndash;16 Guests</span></td>
                         <td><a href="/fleet/force-urbania-16-seater" class="fw-bold text-dark text-decoration-none">Force Urbania 16+1</a></td>
                         <td><span class="vsg-config-pill">16 Passengers + 1 Driver (16+1)</span></td>
                         <td class="text-secondary">Monocoque comfort, corporate tours, family vacations &amp; Rajasthan circuits</td>
-                        <td class="text-end"><a href="/fleet/force-urbania-16-seater" class="btn btn-xs btn-outline-primary py-1 px-3 rounded-pill">View</a></td>
+                        <td class="text-end"><a href="/fleet/force-urbania-16-seater" class="btn btn-outline-primary vsg-view-btn">View</a></td>
                     </tr>
                     <tr>
                         <td><span class="vsg-group-pill">15&ndash;17 Guests</span></td>
                         <td><a href="/fleet/16-seater-tempo-traveller" class="fw-bold text-dark text-decoration-none">17+1 Seater Tempo Traveller</a></td>
                         <td><span class="vsg-config-pill">17 Passengers + 1 Driver (17+1)</span></td>
                         <td class="text-secondary">Weddings, group tours, Mathura/Agra circuits &amp; larger families</td>
-                        <td class="text-end"><a href="/fleet/16-seater-tempo-traveller" class="btn btn-xs btn-outline-primary py-1 px-3 rounded-pill">View</a></td>
+                        <td class="text-end"><a href="/fleet/16-seater-tempo-traveller" class="btn btn-outline-primary vsg-view-btn">View</a></td>
                     </tr>
                     <tr>
                         <td><span class="vsg-group-pill">17&ndash;25 Guests</span></td>
                         <td><a href="/fleet/25-seater-tempo-traveller" class="fw-bold text-dark text-decoration-none">25+1 Seater Tempo Traveller</a></td>
                         <td><span class="vsg-config-pill">25 Passengers + 1 Driver (25+1)</span></td>
                         <td class="text-secondary">Large family groups, wedding baraats, sangat &amp; all-India yatras</td>
-                        <td class="text-end"><a href="/fleet/25-seater-tempo-traveller" class="btn btn-xs btn-outline-primary py-1 px-3 rounded-pill">View</a></td>
+                        <td class="text-end"><a href="/fleet/25-seater-tempo-traveller" class="btn btn-outline-primary vsg-view-btn">View</a></td>
                     </tr>
                 </tbody>
             </table>
@@ -260,26 +260,26 @@ $guideWaUrl        = $waUrl ?? ("https://wa.me/{$guideWa}?text=" . rawurlencode(
     </div>
 
     <!-- 3. LUGGAGE GUIDE & REAL EXAMPLES -->
-    <div class="row g-4 mb-4">
+    <div class="row g-4 mb-4 align-items-stretch">
         <div class="col-lg-6">
-            <div class="card border-0 shadow-sm h-100 p-4 rounded-4">
+            <div class="card border border-light-subtle shadow-sm h-100 p-4 rounded-4 d-flex flex-column">
                 <h3 class="h5 fw-bold mb-2"><i class="bi bi-suitcase2-fill text-primary me-2"></i>Don't Forget the Luggage</h3>
                 <p class="text-muted small mb-3">Why seat count alone isn't enough: suitcases, wedding gift boxes, prams and winter bags take real space.</p>
 
-                <div class="d-flex flex-column gap-2 small">
-                    <div class="p-2 px-3 rounded bg-light border d-flex gap-2 align-items-start">
+                <div class="d-flex flex-column gap-2 small flex-grow-1 justify-content-between">
+                    <div class="p-3 rounded-3 bg-light border d-flex gap-2 align-items-start">
                         <i class="bi bi-check2-circle text-success fs-6 mt-1"></i>
                         <span><strong>6 guests + heavy luggage:</strong> Innova Crysta or Force Urbania Maharaja avoids squeezing bags into an SUV boot.</span>
                     </div>
-                    <div class="p-2 px-3 rounded bg-light border d-flex gap-2 align-items-start">
+                    <div class="p-3 rounded-3 bg-light border d-flex gap-2 align-items-start">
                         <i class="bi bi-check2-circle text-success fs-6 mt-1"></i>
                         <span><strong>10 guests + small backpacks:</strong> 14+1 Seater Tempo Traveller fits easily and economically.</span>
                     </div>
-                    <div class="p-2 px-3 rounded bg-light border d-flex gap-2 align-items-start">
+                    <div class="p-3 rounded-3 bg-light border d-flex gap-2 align-items-start">
                         <i class="bi bi-check2-circle text-success fs-6 mt-1"></i>
                         <span><strong>10&ndash;16 guests + large suitcases:</strong> Force Urbania Maharaja, Force Urbania 16+1 or 17+1 Seater Tempo Traveller keeps aisles clear.</span>
                     </div>
-                    <div class="p-2 px-3 rounded bg-light border d-flex gap-2 align-items-start">
+                    <div class="p-3 rounded-3 bg-light border d-flex gap-2 align-items-start">
                         <i class="bi bi-check2-circle text-success fs-6 mt-1"></i>
                         <span><strong>18&ndash;25 guests + tour bags:</strong> 25+1 Seater Tempo Traveller gives overhead bays plus a separate luggage boot &amp; carrier.</span>
                     </div>
@@ -287,79 +287,104 @@ $guideWaUrl        = $waUrl ?? ("https://wa.me/{$guideWa}?text=" . rawurlencode(
             </div>
         </div>
         <div class="col-lg-6">
-            <div class="card border-0 shadow-sm h-100 overflow-hidden rounded-4">
+            <div class="card border border-light-subtle shadow-sm h-100 overflow-hidden rounded-4 d-flex flex-column">
                 <div class="card-header bg-white py-3 px-4 border-bottom">
                     <h3 class="h5 fw-bold mb-0"><i class="bi bi-luggage-fill text-primary me-2"></i>A Simple Luggage Guide</h3>
                 </div>
-                <div class="bg-white small">
+                <div class="bg-white small vsg-luggage-list">
                     <div class="vsg-luggage-row">
                         <span class="fw-semibold text-dark">Small bags / backpacks</span>
-                        <span class="badge bg-light text-secondary border">Standard seat capacity fits</span>
+                        <span class="vsg-luggage-tag bg-light text-secondary border">Standard seat capacity fits</span>
                     </div>
                     <div class="vsg-luggage-row">
                         <span class="fw-semibold text-dark">One suitcase per guest</span>
-                        <span class="badge bg-primary-subtle text-primary border">Keep spare seats / carrier</span>
+                        <span class="vsg-luggage-tag bg-primary-subtle text-primary border">Keep spare seats / carrier</span>
                     </div>
                     <div class="vsg-luggage-row">
                         <span class="fw-semibold text-dark">Large family suitcases</span>
-                        <span class="badge bg-warning-subtle text-dark border">Step up 1 vehicle tier</span>
+                        <span class="vsg-luggage-tag bg-warning-subtle text-dark border">Step up 1 vehicle tier</span>
                     </div>
                     <div class="vsg-luggage-row">
                         <span class="fw-semibold text-dark">International airport pickup</span>
-                        <span class="badge bg-primary-subtle text-primary border">Allow extra luggage room</span>
+                        <span class="vsg-luggage-tag bg-primary-subtle text-primary border">Allow extra luggage room</span>
                     </div>
                     <div class="vsg-luggage-row">
                         <span class="fw-semibold text-dark">Wedding luggage / gift boxes</span>
-                        <span class="badge bg-warning-subtle text-dark border">Share count before booking</span>
+                        <span class="vsg-luggage-tag bg-warning-subtle text-dark border">Share count before booking</span>
                     </div>
                     <div class="vsg-luggage-row">
                         <span class="fw-semibold text-dark">Pram / wheelchair / gear</span>
-                        <span class="badge bg-light text-secondary border">Inform dispatch in advance</span>
+                        <span class="vsg-luggage-tag bg-light text-secondary border">Inform dispatch in advance</span>
                     </div>
                     <div class="vsg-luggage-row">
                         <span class="fw-semibold text-dark">Pilgrimage with bags</span>
-                        <span class="badge bg-primary-subtle text-primary border">Leave spare aisle comfort</span>
+                        <span class="vsg-luggage-tag bg-primary-subtle text-primary border">Leave spare aisle comfort</span>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- 4. BEST CHOICES BY TRIP TYPE -->
-    <div class="row g-3 mb-4">
-        <div class="col-md-6 col-lg-4">
+    <!-- 4. BEST CHOICES BY TRIP TYPE (BALANCED 3x2 GRID) -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 mb-4">
+        <div class="col">
             <div class="vsg-trip-card">
-                <h4 class="h6 fw-bold text-primary mb-1"><i class="bi bi-house-heart me-1"></i>For Family Holidays</h4>
-                <div class="small fw-semibold mb-1 text-dark">Innova Crysta &rarr; Force Urbania &rarr; Tempo Traveller</div>
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="vsg-trip-icon"><i class="bi bi-house-heart-fill"></i></span>
+                    <h4 class="h6 fw-bold text-dark mb-0">For Family Holidays</h4>
+                </div>
+                <div class="small fw-semibold mb-1 text-primary">Innova Crysta &rarr; Force Urbania &rarr; Tempo Traveller</div>
                 <p class="small text-muted mb-0">Innova Crysta suits small families; larger families enjoy travelling together in Urbania or Tempo Traveller.</p>
             </div>
         </div>
-        <div class="col-md-6 col-lg-4">
+        <div class="col">
             <div class="vsg-trip-card">
-                <h4 class="h6 fw-bold text-primary mb-1"><i class="bi bi-airplane-fill me-1"></i>For Airport Transfers</h4>
-                <div class="small fw-semibold mb-1 text-dark">Innova Crysta &rarr; Force Urbania &rarr; Tempo Traveller</div>
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="vsg-trip-icon"><i class="bi bi-airplane-fill"></i></span>
+                    <h4 class="h6 fw-bold text-dark mb-0">For Airport Transfers</h4>
+                </div>
+                <div class="small fw-semibold mb-1 text-primary">Innova Crysta &rarr; Force Urbania &rarr; Tempo Traveller</div>
                 <p class="small text-muted mb-0">Airport arrivals carry multiple large bags &mdash; avoid selecting strictly by passenger seat count alone.</p>
             </div>
         </div>
-        <div class="col-md-6 col-lg-4">
+        <div class="col">
             <div class="vsg-trip-card">
-                <h4 class="h6 fw-bold text-primary mb-1"><i class="bi bi-brightness-high-fill me-1"></i>For Pilgrimage &amp; Yatras</h4>
-                <div class="small fw-semibold mb-1 text-dark">Force Urbania &rarr; 14+1 / 17+1 / 25+1 Tempo Traveller</div>
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="vsg-trip-icon"><i class="bi bi-brightness-high-fill"></i></span>
+                    <h4 class="h6 fw-bold text-dark mb-0">For Pilgrimage &amp; Yatras</h4>
+                </div>
+                <div class="small fw-semibold mb-1 text-primary">Force Urbania &rarr; 14+1 / 17+1 / 25+1 Traveller</div>
                 <p class="small text-muted mb-0">Ujjain, Omkareshwar, Khatu Shyam Ji, Sanwaliya Seth, Haridwar or Vaishno Devi tours stay relaxed together.</p>
             </div>
         </div>
-        <div class="col-md-6 col-lg-6">
+        <div class="col">
             <div class="vsg-trip-card">
-                <h4 class="h6 fw-bold text-primary mb-1"><i class="bi bi-gem me-1"></i>For Weddings &amp; Baraat Groups</h4>
-                <div class="small fw-semibold mb-1 text-dark">Fortuner (VIP) / Force Urbania &rarr; 14+1 / 17+1 / 25+1 Seater</div>
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="vsg-trip-icon"><i class="bi bi-gem"></i></span>
+                    <h4 class="h6 fw-bold text-dark mb-0">For Weddings &amp; Baraat</h4>
+                </div>
+                <div class="small fw-semibold mb-1 text-primary">Fortuner / Force Urbania &rarr; 14+1 / 17+1 / 25+1</div>
                 <p class="small text-muted mb-0">Wedding groups travel with outfits, gift boxes and guest bags &mdash; always leave spare seat capacity.</p>
             </div>
         </div>
-        <div class="col-md-6 col-lg-6">
+        <div class="col">
             <div class="vsg-trip-card">
-                <h4 class="h6 fw-bold text-primary mb-1"><i class="bi bi-briefcase-fill me-1"></i>For Corporate Groups</h4>
-                <div class="small fw-semibold mb-1 text-dark">Fortuner &rarr; Innova Crysta &rarr; Force Urbania &rarr; Tempo Traveller</div>
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="vsg-trip-icon"><i class="bi bi-briefcase-fill"></i></span>
+                    <h4 class="h6 fw-bold text-dark mb-0">For Corporate Groups</h4>
+                </div>
+                <div class="small fw-semibold mb-1 text-primary">Fortuner &rarr; Crysta &rarr; Urbania &rarr; Traveller</div>
                 <p class="small text-muted mb-0">Fortuner or Crysta for senior guests; Urbania Maharaja, Urbania 16+1 or Tempo Travellers for team offsites.</p>
+            </div>
+        </div>
+        <div class="col">
+            <div class="vsg-trip-card">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="vsg-trip-icon"><i class="bi bi-compass-fill"></i></span>
+                    <h4 class="h6 fw-bold text-dark mb-0">For Outstation Road Trips</h4>
+                </div>
+                <div class="small fw-semibold mb-1 text-primary">Urbania Maharaja / 16+1 &rarr; 14+1 / 17+1 / 25+1</div>
+                <p class="small text-muted mb-0">Multi-day Jaipur, Udaipur, Pachmarhi &amp; Gujarat circuits benefit from monocoque suspension and individual AC.</p>
             </div>
         </div>
     </div>
