@@ -31,7 +31,7 @@ foreach ($legacySlugs as $lSlug) {
     }
 }
 
-// Active 6 fleet vehicles (Force Urbania Maharaja + 5 Downloads.rar vehicles)
+// Active 7 fleet vehicles (Force Urbania Maharaja + Force Urbania 16+1 Original + 14+1, 17+1, 25+1 Tempo Travellers + Innova Crysta + Fortuner)
 $vehiclesSpec = [
     [
         'slug'        => 'force-urbania-maharaja',
@@ -49,6 +49,21 @@ $vehiclesSpec = [
         'meta_desc'   => 'Hire Force Urbania Maharaja (7 to 16 pax 1x1 VIP cabin) in Indore with monocoque ride, individual AC vents and experienced driver for Ujjain, Rajasthan and wedding tours.',
     ],
     [
+        'slug'        => 'force-urbania-16-seater',
+        'category_id' => $urbCatId,
+        'name'        => 'Force Urbania 16+1',
+        'seats'       => 16,
+        'luggage'     => '16 Suitcases + Wide Rear & Overhead Storage',
+        'short_desc'  => '16+1 Seater white Force Urbania with factory 2+1 reclining seats, monocoque quiet suspension, triple roof AC vents and ABS disc brakes.',
+        'desc'        => '<p>Book our white <strong>Force Urbania 16+1 (16 Passengers + 1 Driver)</strong> featuring Force Motors\' factory-built wide-body monocoque cabin. Designed with comfortable 2+1 high-back reclining seats, sealed panoramic windows, individual reading lamps and USB charging ports at every row, it bridges premium comfort and full 16-guest capacity cleanly.</p><ul><li><strong>Engine &amp; Ride:</strong> 2,596 cc FM2.6CR common-rail diesel (114 bhp, 350 Nm torque) with independent front suspension for car-like highway stability.</li><li><strong>Safety:</strong> All-wheel disc brakes with ABS &amp; EBD, dual front airbags, 3-point ELR seatbelts and reverse parking camera/sensors.</li><li><strong>Cooling &amp; Storage:</strong> Roof-mounted triple-zone AC louvers, overhead luggage bays and dedicated rear boot space.</li></ul>',
+        'features'    => ['16+1 Reclining Seats', 'Monocoque Quiet Cabin', 'Roof AC + Individual Vents', 'ABS + EBD & 4-Wheel Disc', 'USB Charging at Rows', 'Panoramic Sealed Glass'],
+        'ideal_for'   => ['16-Guest Family Holidays', 'Corporate Executive Offsites', 'Airport Group Transfers', 'Rajasthan & MP Pilgrimages'],
+        'primary_img' => '/assets/images/vehicles/urbania.png',
+        'sort_order'  => 2,
+        'meta_title'  => 'Force Urbania 16+1 Seater on Rent in Indore | OM Trip and Travels',
+        'meta_desc'   => 'Rent white Force Urbania 16+1 Seater in Indore with factory 2+1 reclining seats, quiet monocoque cabin, individual AC vents and USB ports for outstation tours.',
+    ],
+    [
         'slug'        => '14-seater-tempo-traveller',
         'category_id' => $ttCatId,
         'name'        => '14+1 Seater Tempo Traveller',
@@ -59,24 +74,24 @@ $vehiclesSpec = [
         'features'    => ['14+1 Pushback Seats', 'Powerful Dual AC', 'USB Charging Ports', 'Individual AC Vents', 'Music System', 'Ample Luggage Space'],
         'ideal_for'   => ['Mahakaleshwar & Omkareshwar', 'Khatu Shyam & Jaipur', 'Family Tours', 'Pachmarhi Getaways'],
         'primary_img' => '/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg',
-        'sort_order'  => 2,
+        'sort_order'  => 3,
         'meta_title'  => '14+1 Seater Tempo Traveller on Rent in Indore | OM Trip and Travels',
         'meta_desc'   => 'Book OM Trip and Travels 14+1 Seater AC Tempo Traveller in Indore with pushback seats for Ujjain, Omkareshwar, Khatu Shyam Ji and Jaipur tours.',
     ],
     [
         'slug'        => '16-seater-tempo-traveller',
         'category_id' => $ttCatId,
-        'name'        => '16+1 Seater Tempo Traveller',
-        'seats'       => 16,
-        'luggage'     => '16-18 Suitcases + Carrier',
-        'short_desc'  => '16+1 Seater High-Roof Tempo Traveller with overhead luggage racks, reclining seats and individual AC cooling.',
-        'desc'        => '<p>Ideal for mid-sized families, wedding guest transfers, and group tours heading to Mathura, Agra, Statue of Unity, Bhedaghat or Rajasthan. Overhead storage racks keep aisle clutter-free on long highways.</p>',
-        'features'    => ['16+1 Reclining Seats', 'High-Roof Cabin', 'Individual AC Vents', 'Overhead Storage', 'Premium Audio System', 'GPS Tracked'],
+        'name'        => '17+1 Seater Tempo Traveller',
+        'seats'       => 17,
+        'luggage'     => '17-19 Suitcases + Carrier',
+        'short_desc'  => '17+1 Seater High-Roof Tempo Traveller with overhead luggage racks, reclining seats and individual AC cooling.',
+        'desc'        => '<p>Ideal for mid-sized families, wedding guest transfers, and group tours of up to 17 passengers heading to Mathura, Agra, Statue of Unity, Bhedaghat or Rajasthan. Overhead storage racks keep aisle clutter-free on long highways.</p>',
+        'features'    => ['17+1 Reclining Seats', 'High-Roof Cabin', 'Individual AC Vents', 'Overhead Storage', 'Premium Audio System', 'GPS Tracked'],
         'ideal_for'   => ['Group Tours', 'Mathura & Agra Circuit', 'Wedding Guest Transfers', 'Corporate Offsites'],
         'primary_img' => '/assets/images/fleet/16-seater/buland-darwaza-traveller-adventure.jpg',
-        'sort_order'  => 3,
-        'meta_title'  => '16+1 Seater Tempo Traveller on Rent in Indore | OM Trip and Travels',
-        'meta_desc'   => 'Hire 16+1 Seater AC Tempo Traveller in Indore for group tours, college trips, weddings and all-India highway travel.',
+        'sort_order'  => 4,
+        'meta_title'  => '17+1 Seater Tempo Traveller on Rent in Indore | OM Trip and Travels',
+        'meta_desc'   => 'Hire 17+1 Seater AC Tempo Traveller in Indore for group tours, college trips, weddings and all-India highway travel.',
     ],
     [
         'slug'        => '25-seater-tempo-traveller',
@@ -89,7 +104,7 @@ $vehiclesSpec = [
         'features'    => ['25+1 Coach Seating', 'High-Capacity AC', 'Overhead Luggage Racks', 'Wooden Finish Flooring', 'Music & Mic System', 'Long-Route Suspension'],
         'ideal_for'   => ['Large Wedding Baraat', 'Corporate Group Tours', 'College Excursions', 'Long All-India Yatras'],
         'primary_img' => '/assets/images/fleet/25-seater/ladakh-journey-with-om-traveller.jpg',
-        'sort_order'  => 4,
+        'sort_order'  => 5,
         'meta_title'  => '25+1 Seater Tempo Traveller & Mini Bus on Rent in Indore | OM Trip and Travels',
         'meta_desc'   => 'Book 25+1 Seater AC Tempo Traveller coach in Indore for weddings, corporate outings, pilgrimages and long group tours.',
     ],
@@ -104,7 +119,7 @@ $vehiclesSpec = [
         'features'    => ['7 / 8 Seats', 'Dual-Zone AC', 'Captain Seats', 'Touchscreen Infotainment', 'GPS Tracked'],
         'ideal_for'   => ['Family Travel', 'Outstation Trips', 'Business Travel', 'Airport Taxi'],
         'primary_img' => '/assets/images/vehicles/innova-crysta.png',
-        'sort_order'  => 5,
+        'sort_order'  => 6,
         'meta_title'  => 'Toyota Innova Crysta on Rent in Indore | OM Trip and Travels',
         'meta_desc'   => 'Book white Toyota Innova Crysta with captain seats in Indore for airport pickups, Ujjain darshan, corporate travel and family trips.',
     ],
@@ -119,7 +134,7 @@ $vehiclesSpec = [
         'features'    => ['7 Seats', 'Dual-Zone Climate Control', 'Tan Leather Interior', '4WD Capability', 'Premium Infotainment'],
         'ideal_for'   => ['VIP Travel', 'Weddings', 'Corporate & Long Tours', 'Airport VIP'],
         'primary_img' => '/assets/images/vehicles/fortuner.png',
-        'sort_order'  => 6,
+        'sort_order'  => 7,
         'meta_title'  => 'Toyota Fortuner Luxury SUV Rental in Indore | OM Trip and Travels',
         'meta_desc'   => 'Hire white Toyota Fortuner SUV in Indore for weddings, VIP guests, corporate executives and outstation road trips.',
     ],
@@ -184,6 +199,13 @@ $galleryMap = [
         ['/assets/images/fleet/urbania-maharaja/luxury-minibus-interior-with-om-branding.jpg',     'Force Urbania Maharaja 1x1 Recliner Interior with OM Branding', 7],
         ['/assets/images/fleet/urbania-maharaja/luxury-van-interior-with-travel-signage.jpg',      'Force Urbania Maharaja Overhead Storage and Individual AC Vents', 8],
     ],
+    'force-urbania-16-seater' => [
+        ['/assets/images/vehicles/urbania.png',           'Force Urbania 16+1 White Studio Exterior', 1],
+        ['/assets/images/vehicles/urbania-scenic.png',    'Force Urbania 16+1 Long Wheelbase Side Profile', 2],
+        ['/assets/images/vehicles/urbania-interior.png',  'Force Urbania 16+1 Factory 2+1 Cabin Interior', 3],
+        ['/assets/images/vehicles/urbania-seats.png',     'Force Urbania 16+1 Reclining Passenger Seats', 4],
+        ['/assets/images/vehicles/urbania-dashboard.png', 'Force Urbania 16+1 Cockpit & Force Dashboard', 5],
+    ],
     '14-seater-tempo-traveller' => [
         ['/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg',      'OM Traveller 14+1 Seater at Mahakaleshwar Temple Ujjain', 1],
         ['/assets/images/fleet/14-seater/omkareshwar-sunset-traveller-advertisement.jpg', '14+1 Tempo Traveller Omkareshwar Sunset Tour', 2],
@@ -197,12 +219,12 @@ $galleryMap = [
         ['/assets/images/fleet/14-seater/luxury-minibus-cabin-interior.jpg',             '14+1 Seater Luxury AC & LED Lighting Interior', 10],
     ],
     '16-seater-tempo-traveller' => [
-        ['/assets/images/fleet/16-seater/buland-darwaza-traveller-adventure.jpg',              '16+1 Seater Tempo Traveller at Buland Darwaza', 1],
-        ['/assets/images/fleet/16-seater/dhuandhar-waterfall-travel-adventure.jpg',            '16+1 Seater Tempo Traveller Dhuandhar Waterfall Tour', 2],
-        ['/assets/images/fleet/16-seater/mathura-temple-journey-by-van.jpg',                   '16+1 Seater Tempo Traveller Mathura Vrindavan Yatra', 3],
-        ['/assets/images/fleet/16-seater/statue-of-unity-tempo-traveller-getaway.jpg',         '16+1 Seater Tempo Traveller Statue of Unity Tour', 4],
-        ['/assets/images/fleet/16-seater/luxury-tempo-traveller-interior.jpg',                 'OM Trip and Travels 16+1 Branded Luxury Cabin Interior', 5],
-        ['/assets/images/fleet/16-seater/clean-minibus-interior-without-steering-wheel.jpg',   '16+1 Seater Spacious Aisle & Luggage Racks Interior', 6],
+        ['/assets/images/fleet/16-seater/buland-darwaza-traveller-adventure.jpg',              '17+1 Seater Tempo Traveller at Buland Darwaza', 1],
+        ['/assets/images/fleet/16-seater/dhuandhar-waterfall-travel-adventure.jpg',            '17+1 Seater Tempo Traveller Dhuandhar Waterfall Tour', 2],
+        ['/assets/images/fleet/16-seater/mathura-temple-journey-by-van.jpg',                   '17+1 Seater Tempo Traveller Mathura Vrindavan Yatra', 3],
+        ['/assets/images/fleet/16-seater/statue-of-unity-tempo-traveller-getaway.jpg',         '17+1 Seater Tempo Traveller Statue of Unity Tour', 4],
+        ['/assets/images/fleet/16-seater/luxury-tempo-traveller-interior.jpg',                 'OM Trip and Travels 17+1 Branded Luxury Cabin Interior', 5],
+        ['/assets/images/fleet/16-seater/clean-minibus-interior-without-steering-wheel.jpg',   '17+1 Seater Spacious Aisle & Luggage Racks Interior', 6],
     ],
     '25-seater-tempo-traveller' => [
         ['/assets/images/fleet/25-seater/ladakh-journey-with-om-traveller.jpg',               '25+1 Seater OM Tempo Traveller Ladakh Highway Tour', 1],
@@ -257,11 +279,11 @@ foreach ($galleryMap['force-urbania-maharaja'] as [$gPath, $gAlt, $_]) {
 $pdo->prepare("UPDATE faqs SET answer = ? WHERE id = 1")
     ->execute(['Call +91 99269 00522 / +91 98262 58844 or message us on WhatsApp with your trip dates, route, passenger count and luggage details. No online card payment is needed to hold your booking.']);
 $pdo->prepare("UPDATE faqs SET answer = ? WHERE id = 2")
-    ->execute(['Yes. Every Force Urbania Maharaja, Tempo Traveller (14+1, 16+1, 25+1), Innova Crysta and Fortuner in our fleet comes with working front and rear AC.']);
+    ->execute(['Yes. Every Force Urbania Maharaja, Force Urbania 16+1, Tempo Traveller (14+1, 17+1, 25+1), Innova Crysta and Fortuner in our fleet comes with working front and rear AC.']);
 $pdo->exec("DELETE FROM faqs WHERE question LIKE 'Why do 15, 17, 21, 23%'");
 
 $luggageFaqQ = 'Should we choose a vehicle based only on passenger headcount?';
-$luggageFaqA = 'No — always factor luggage alongside passengers. For example, 7 guests with small backpacks fit comfortably in an Innova Crysta, whereas 7 guests carrying large suitcases travel better in a Force Urbania Maharaja. Similarly, 10–14 guests with moderate bags suit the 14+1 Tempo Traveller, while heavy wedding or tour luggage fits best in our 16+1 or 25+1 Seater Tempo Traveller.';
+$luggageFaqA = 'No — always factor luggage alongside passengers. For example, 7 guests with small backpacks fit comfortably in an Innova Crysta, whereas 7 guests carrying large suitcases travel better in a Force Urbania Maharaja. Similarly, 10–14 guests with moderate bags suit the 14+1 Tempo Traveller, while 16 guests with luggage fit comfortably in our Force Urbania 16+1, 17+1 or 25+1 Seater Tempo Traveller.';
 $chkFaq = $pdo->prepare("SELECT id FROM faqs WHERE question = ? LIMIT 1");
 $chkFaq->execute([$luggageFaqQ]);
 $fid = $chkFaq->fetchColumn();

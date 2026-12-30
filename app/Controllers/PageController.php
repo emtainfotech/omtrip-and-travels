@@ -15,7 +15,7 @@ class PageController extends Controller
     {
         $settings = (new Setting())->getAllFlat();
         $pageTitle = 'About Us | Force Urbania & Tempo Traveller Rental in Indore | OM Trip and Travels';
-        $metaDescription = 'Meet OM Trip and Travels in Vijay Nagar, Indore. We operate Force Urbania, Maharaja 1x1, 14+1, 16+1 and 25+1 Tempo Travellers, Innova Crysta and Fortuner with experienced drivers.';
+        $metaDescription = 'Meet OM Trip and Travels in Vijay Nagar, Indore. We operate Force Urbania Maharaja, Force Urbania 16+1, 14+1, 17+1 and 25+1 Tempo Travellers, Innova Crysta and Fortuner with experienced drivers.';
         $schemaMarkup = json_encode(array_merge(
             ['@context' => 'https://schema.org'],
             $this->buildBreadcrumbSchema([
@@ -95,7 +95,7 @@ class PageController extends Controller
         $settings    = (new Setting())->getAllFlat();
 
         $pageTitle = 'Frequently Asked Questions | Booking & Fare Info | OM Trip and Travels Indore';
-        $metaDescription = 'Common questions answered on renting Force Urbania, 14+1, 16+1 and 25+1 Tempo Travellers, Innova Crysta or Fortuner from Indore, plus toll, parking and outstation permit details.';
+        $metaDescription = 'Common questions answered on renting Force Urbania Maharaja, Force Urbania 16+1, 14+1, 17+1 and 25+1 Tempo Travellers, Innova Crysta or Fortuner from Indore, plus toll, parking and outstation permit details.';
 
         // JSON-LD: FAQPage + BreadcrumbList
         $faqEntities = [];

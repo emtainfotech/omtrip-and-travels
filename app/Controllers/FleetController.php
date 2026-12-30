@@ -40,7 +40,7 @@ class FleetController extends Controller
         $waUrl  = 'https://wa.me/' . $wa . '?text=' . rawurlencode(str_replace('{page_url}', $appUrl . '/fleet', $waTpl));
 
         $pageTitle       = ($activeCategory ? e($activeCategory['name']) . ' on Rent in Indore | ' : '') . 'Vehicle Fleet | OM Trip and Travels';
-        $metaDescription = 'Explore Force Urbania, Maharaja 1x1, 14+1, 16+1 and 25+1 Tempo Travellers, Innova Crysta and Toyota Fortuner available on rent in Indore with verified drivers.';
+        $metaDescription = 'Explore Force Urbania 16+1, Maharaja 1x1, 14+1, 17+1 and 25+1 Tempo Travellers, Innova Crysta and Toyota Fortuner available on rent in Indore with verified drivers.';
         $schemaMarkup    = json_encode(array_merge(
             ['@context' => 'https://schema.org'],
             $this->buildBreadcrumbSchema([

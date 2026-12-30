@@ -9,7 +9,7 @@ $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 // 1. Update settings.footer_about to natural non-AI tone
 $pdo->prepare("UPDATE settings SET value = ? WHERE key = 'footer_about'")->execute([
-    'OM Trip and Travels is an Indore-based fleet and group tour operator. We run Force Urbania vans, 14+1, 16+1, 25+1 and Maharaja Tempo Travellers, Innova Crysta and Toyota Fortuner for family yatras, weddings and outstation trips across MP and Rajasthan.'
+    'OM Trip and Travels is an Indore-based fleet and group tour operator. We run Force Urbania Maharaja, Force Urbania 16+1, 14+1, 17+1 and 25+1 Tempo Travellers, Innova Crysta and Toyota Fortuner for family yatras, weddings and outstation trips across MP and Rajasthan.'
 ]);
 
 // 2. Rewrite blog posts in warm, practical local Indore travel voice (no AI cliches or em-dash spam)
@@ -82,8 +82,8 @@ $vehUpdates = [
         '<p>Our 14+1 Seater Tempo Traveller works well for family yatras and group tours to Ujjain, Omkareshwar, Khatu Shyam Ji, Jaipur and Pachmarhi. Equipped with comfortable pushback seats, window curtains and spacious carrier storage.</p>',
     ],
     '16-seater-tempo-traveller' => [
-        '16+1 Seater High-Roof Tempo Traveller with overhead luggage racks, reclining seats and individual AC cooling.',
-        '<p>Ideal for mid-sized families, wedding guest transfers, and group tours heading to Mathura, Agra, Statue of Unity, Bhedaghat or Rajasthan. Overhead storage racks keep aisle clutter-free on long highways.</p>',
+        '17+1 Seater High-Roof Tempo Traveller with overhead luggage racks, reclining seats and individual AC cooling.',
+        '<p>Ideal for mid-sized families, wedding guest transfers, and group tours of up to 17 passengers heading to Mathura, Agra, Statue of Unity, Bhedaghat or Rajasthan. Overhead storage racks keep aisle clutter-free on long highways.</p>',
     ],
     '25-seater-tempo-traveller' => [
         '25+1 Seater AC Tempo Traveller Coach built for big family groups, wedding baraats, college tours and long yatras.',
@@ -110,7 +110,7 @@ foreach ($vehUpdates as $slug => [$sd, $fd]) {
 // 6. Clean FAQs (including Alt phone with / and Vehicle Selection Guide Q&As)
 $faqs = [
     1 => 'Call +91 99269 00522 / +91 98262 58844 or message us on WhatsApp with your trip dates, route, passenger count and luggage details. No online card payment is needed to hold your booking.',
-    2 => 'Yes. Every Force Urbania Maharaja, Tempo Traveller (14+1, 16+1, 25+1), Innova Crysta and Fortuner in our fleet comes with working front and rear AC.',
+    2 => 'Yes. Every Force Urbania Maharaja, Force Urbania 16+1, Tempo Traveller (14+1, 17+1, 25+1), Innova Crysta and Fortuner in our fleet comes with working front and rear AC.',
     3 => 'Yes, we handle 24/7 pickups across Vijay Nagar, Palasia, Rau, Super Corridor, Indore Junction Railway Station and Devi Ahilyabai Holkar Airport (IDR).',
     4 => 'Yes. Our commercial fleet holds All-India tourist permits for trips from Indore to Rajasthan (Khatu Shyam Ji, Jaipur, Udaipur), Gujarat (Dwarka, Somnath, Statue of Unity), Shirdi, Mathura and beyond.',
 ];

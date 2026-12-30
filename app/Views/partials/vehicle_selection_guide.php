@@ -24,7 +24,7 @@ $guideWaUrl        = $waUrl ?? ("https://wa.me/{$guideWa}?text=" . rawurlencode(
         <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div>
                 <h3 class="h5 fw-bold mb-0"><i class="bi bi-people-fill text-primary me-2"></i>Quick Answer: Which Vehicle Is Right for Your Group?</h3>
-                <small class="text-muted">Matched directly to our 6 active fleet vehicles with passenger + luggage guidance.</small>
+                <small class="text-muted">Matched directly to our 7 active fleet vehicles with passenger + luggage guidance.</small>
             </div>
             <a href="<?= htmlspecialchars($guideWaUrl) ?>" target="_blank" rel="noopener" class="btn btn-sm btn-whatsapp">
                 <i class="bi bi-whatsapp me-1"></i>Ask Our Team
@@ -72,8 +72,15 @@ $guideWaUrl        = $waUrl ?? ("https://wa.me/{$guideWa}?text=" . rawurlencode(
                     </tr>
                     <tr>
                         <td><strong>14&ndash;16</strong></td>
-                        <td><a href="/fleet/16-seater-tempo-traveller" class="fw-semibold text-decoration-none">16+1 Seater Tempo Traveller</a></td>
+                        <td><a href="/fleet/force-urbania-16-seater" class="fw-semibold text-decoration-none">Force Urbania 16+1</a></td>
                         <td><span class="badge bg-primary-subtle text-primary border">16 Passengers + 1 Driver (16+1)</span></td>
+                        <td>Monocoque comfort, corporate tours, family vacations &amp; Rajasthan circuits</td>
+                        <td class="text-end"><a href="/fleet/force-urbania-16-seater" class="btn btn-xs btn-outline-primary py-1 px-2">View</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>15&ndash;17</strong></td>
+                        <td><a href="/fleet/16-seater-tempo-traveller" class="fw-semibold text-decoration-none">17+1 Seater Tempo Traveller</a></td>
+                        <td><span class="badge bg-primary-subtle text-primary border">17 Passengers + 1 Driver (17+1)</span></td>
                         <td>Weddings, group tours, Mathura/Agra circuits &amp; larger families</td>
                         <td class="text-end"><a href="/fleet/16-seater-tempo-traveller" class="btn btn-xs btn-outline-primary py-1 px-2">View</a></td>
                     </tr>
@@ -103,7 +110,7 @@ $guideWaUrl        = $waUrl ?? ("https://wa.me/{$guideWa}?text=" . rawurlencode(
                 <ul class="list-unstyled small mb-0">
                     <li class="d-flex gap-2 mb-2"><i class="bi bi-check2-circle text-success mt-1"></i><span><strong>6 guests with heavy luggage:</strong> Innova Crysta or Force Urbania Maharaja keeps bags spacious instead of squeezing a smaller SUV.</span></li>
                     <li class="d-flex gap-2 mb-2"><i class="bi bi-check2-circle text-success mt-1"></i><span><strong>10 guests with small bags:</strong> 14+1 Seater Tempo Traveller works well.</span></li>
-                    <li class="d-flex gap-2 mb-2"><i class="bi bi-check2-circle text-success mt-1"></i><span><strong>10 guests with large suitcases:</strong> Force Urbania Maharaja or 16+1 Seater Tempo Traveller offers extra comfort and storage.</span></li>
+                    <li class="d-flex gap-2 mb-2"><i class="bi bi-check2-circle text-success mt-1"></i><span><strong>10&ndash;16 guests with large suitcases:</strong> Force Urbania Maharaja, Force Urbania 16+1, or 17+1 Seater Tempo Traveller offers extra comfort and storage.</span></li>
                     <li class="d-flex gap-2"><i class="bi bi-check2-circle text-success mt-1"></i><span><strong>17&ndash;25 guests with luggage:</strong> Our 25+1 Seater Tempo Traveller gives overhead bays plus a separate luggage boot &amp; carrier.</span></li>
                 </ul>
             </div>
@@ -155,14 +162,14 @@ $guideWaUrl        = $waUrl ?? ("https://wa.me/{$guideWa}?text=" . rawurlencode(
         <div class="col-md-6 col-lg-4">
             <div class="card border-0 shadow-sm h-100 p-3">
                 <h4 class="h6 fw-bold text-primary mb-1"><i class="bi bi-brightness-high-fill me-1"></i>For Pilgrimage &amp; Religious Tours</h4>
-                <div class="small fw-semibold mb-1">Force Urbania Maharaja &rarr; 14+1 / 16+1 / 25+1 Tempo Traveller</div>
+                <div class="small fw-semibold mb-1">Force Urbania (Maharaja / 16+1) &rarr; 14+1 / 17+1 / 25+1 Tempo Traveller</div>
                 <p class="small text-muted mb-0">Ujjain, Omkareshwar, Maheshwar, Khatu Shyam Ji, Haridwar or Vaishno Devi yatras feel easier when everyone rides together.</p>
             </div>
         </div>
         <div class="col-md-6 col-lg-6">
             <div class="card border-0 shadow-sm h-100 p-3">
                 <h4 class="h6 fw-bold text-primary mb-1"><i class="bi bi-gem me-1"></i>For Weddings &amp; Baraat Groups</h4>
-                <div class="small fw-semibold mb-1">Toyota Fortuner (VIP) / Force Urbania Maharaja &rarr; 14+1 / 16+1 / 25+1 Seater</div>
+                <div class="small fw-semibold mb-1">Toyota Fortuner (VIP) / Force Urbania (Maharaja &amp; 16+1) &rarr; 14+1 / 17+1 / 25+1 Seater</div>
                 <p class="small text-muted mb-0">Wedding groups carry extra outfits, gifts and luggage &mdash; always leave spare seat capacity for guest comfort.</p>
             </div>
         </div>

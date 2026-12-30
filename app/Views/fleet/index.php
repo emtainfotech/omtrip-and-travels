@@ -11,7 +11,7 @@ $wa             = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926
 <div class="page-hero">
     <div class="container text-center">
         <h1><?= $activeCategory ? htmlspecialchars($activeCategory['name']) . ' on Rent in Indore' : 'Our Vehicle Fleet in Indore' ?></h1>
-        <p class="text-white-50 max-w-600 mx-auto">Specialists in Force Urbania, 14+1, 16+1, 25+1 &amp; Maharaja Tempo Travellers, Toyota Fortuner &amp; Innova Crysta for group journeys.</p>
+        <p class="text-white-50 max-w-600 mx-auto">Specialists in Force Urbania (Maharaja &amp; 16+1), 14+1, 17+1 &amp; 25+1 Tempo Travellers, Toyota Fortuner &amp; Innova Crysta for group journeys.</p>
         <div class="mt-3 mb-2">
             <a href="#vehicle-selection-guide" class="btn btn-sm btn-outline-light rounded-pill px-3">
                 <i class="bi bi-compass me-1"></i>Which Vehicle Should You Book? (Luggage &amp; Group Guide)
@@ -49,7 +49,8 @@ $wa             = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926
                     <option value="7"  <?= $seats === 7 ? 'selected' : '' ?>>7 Seater (Innova / Fortuner)</option>
                     <option value="12" <?= $seats === 12 ? 'selected' : '' ?>>7&ndash;16 Seater (Force Urbania Maharaja)</option>
                     <option value="14" <?= $seats === 14 ? 'selected' : '' ?>>14+1 Seater (Tempo Traveller)</option>
-                    <option value="16" <?= $seats === 16 ? 'selected' : '' ?>>16+1 Seater (Tempo Traveller)</option>
+                    <option value="16" <?= $seats === 16 ? 'selected' : '' ?>>16+1 Seater (Force Urbania)</option>
+                    <option value="17" <?= $seats === 17 ? 'selected' : '' ?>>17+1 Seater (Tempo Traveller)</option>
                     <option value="25" <?= $seats === 25 ? 'selected' : '' ?>>25+1 Seater (Group Coach)</option>
                 </select>
                 <?php if ($categorySlug): ?>

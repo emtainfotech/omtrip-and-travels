@@ -132,7 +132,7 @@ $pagesSeo = [
     [
         'page_key'         => 'home',
         'title'            => 'OM Trip and Travels | Force Urbania, Tempo Traveller & Car Rental in Indore',
-        'meta_description' => 'Book Force Urbania 17-Seater, Maharaja 1x1, 14+1, 16+1 & 25+1 Tempo Travellers, Innova Crysta and Fortuner in Indore. Trips for Ujjain, Omkareshwar, Khatu Shyam Ji and Rajasthan. Call +91 99269 00522.',
+        'meta_description' => 'Book Force Urbania 16+1, Maharaja 1x1, 14+1, 17+1 & 25+1 Tempo Travellers, Innova Crysta and Fortuner in Indore. Trips for Ujjain, Omkareshwar, Khatu Shyam Ji and Rajasthan. Call +91 99269 00522.',
         'canonical'        => "{$baseUrl}/",
         'og_title'         => 'OM Trip and Travels | Force Urbania & Tempo Traveller Rental in Indore',
         'og_description'   => 'Clean AC vans, Tempo Travellers and SUVs from Indore for Ujjain, Omkareshwar, Khatu Shyam Ji, Sanwaliya Seth and Rajasthan.',
@@ -140,11 +140,11 @@ $pagesSeo = [
     ],
     [
         'page_key'         => 'fleet',
-        'title'            => 'Our Fleet | Force Urbania, 14+1, 16+1, 25+1 Tempo Traveller, Innova & Fortuner',
-        'meta_description' => 'Compare seating and book white Force Urbania, Maharaja 1x1, 14+1, 16+1 and 25+1 Tempo Travellers, Innova Crysta and Toyota Fortuner in Indore with verified drivers.',
+        'title'            => 'Our Fleet | Force Urbania 16+1, 14+1, 17+1, 25+1 Tempo Traveller, Innova & Fortuner',
+        'meta_description' => 'Compare seating and book white Force Urbania 16+1, Maharaja 1x1, 14+1, 17+1 and 25+1 Tempo Travellers, Innova Crysta and Toyota Fortuner in Indore with verified drivers.',
         'canonical'        => "{$baseUrl}/fleet",
         'og_title'         => 'Our Vehicle Fleet in Indore | OM Trip and Travels',
-        'og_description'   => 'Hire Force Urbania, 14+1, 16+1, 25+1 Tempo Travellers, Innova Crysta and Fortuner in Indore.',
+        'og_description'   => 'Hire Force Urbania 16+1, 14+1, 17+1, 25+1 Tempo Travellers, Innova Crysta and Fortuner in Indore.',
         'og_image'         => "{$baseUrl}/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg",
     ],
     [
@@ -159,7 +159,7 @@ $pagesSeo = [
     [
         'page_key'         => 'about',
         'title'            => 'About Us | Force Urbania & Tempo Traveller Desk in Indore | OM Trip and Travels',
-        'meta_description' => 'Meet OM Trip and Travels in Vijay Nagar, Indore. We run Force Urbania, Maharaja, 14+1, 16+1 and 25+1 Tempo Travellers, Innova Crysta and Fortuner for group travel.',
+        'meta_description' => 'Meet OM Trip and Travels in Vijay Nagar, Indore. We run Force Urbania Maharaja, Force Urbania 16+1, 14+1, 17+1 and 25+1 Tempo Travellers, Innova Crysta and Fortuner for group travel.',
         'canonical'        => "{$baseUrl}/about",
         'og_title'         => 'About OM Trip and Travels, Indore',
         'og_description'   => 'Local Indore vehicle fleet serving families, weddings and pilgrimages across MP and Rajasthan.',
@@ -195,7 +195,7 @@ $pagesSeo = [
     [
         'page_key'         => 'gallery',
         'title'            => 'Fleet & Tour Photo Gallery | OM Trip and Travels Indore',
-        'meta_description' => 'View photos of our Force Urbania, Maharaja, 14+1, 16+1 and 25+1 Tempo Travellers, Innova Crysta, Fortuner, and MP & Rajasthan routes.',
+        'meta_description' => 'View photos of our Force Urbania Maharaja, Force Urbania 16+1, 14+1, 17+1 and 25+1 Tempo Travellers, Innova Crysta, Fortuner, and MP & Rajasthan routes.',
         'canonical'        => "{$baseUrl}/gallery",
         'og_title'         => 'Photo Gallery | OM Trip and Travels Indore',
         'og_description'   => 'Browse exterior and cabin photos of our Indore fleet and pilgrimage routes.',

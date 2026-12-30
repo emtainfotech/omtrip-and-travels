@@ -3,115 +3,115 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://omtripandtravels.com/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/packages</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/airport-transfers</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/booking</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/contact</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/about</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/gallery</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/testimonials</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/faq</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/blog</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/privacy</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.30</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/terms</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.30</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet?category=urbania</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet?category=tempo-traveller</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet?category=suv</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet?category=sedan</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet?category=others</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet/force-urbania-maharaja</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -148,8 +148,34 @@
     </image:image>
   </url>
   <url>
+    <loc>https://omtripandtravels.com/fleet/force-urbania-16-seater</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://omtripandtravels.com/assets/images/vehicles/urbania.png</image:loc>
+      <image:title>Force Urbania 16+1 on Rent in Indore - OM Trip and Travels</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://omtripandtravels.com/assets/images/vehicles/urbania-scenic.png</image:loc>
+      <image:title>Force Urbania 16+1 Long Wheelbase Side Profile</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://omtripandtravels.com/assets/images/vehicles/urbania-interior.png</image:loc>
+      <image:title>Force Urbania 16+1 Factory 2+1 Cabin Interior</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://omtripandtravels.com/assets/images/vehicles/urbania-seats.png</image:loc>
+      <image:title>Force Urbania 16+1 Reclining Passenger Seats</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://omtripandtravels.com/assets/images/vehicles/urbania-dashboard.png</image:loc>
+      <image:title>Force Urbania 16+1 Cockpit &amp; Force Dashboard</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://omtripandtravels.com/fleet/14-seater-tempo-traveller</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -195,37 +221,37 @@
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet/16-seater-tempo-traveller</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
       <image:loc>https://omtripandtravels.com/assets/images/fleet/16-seater/buland-darwaza-traveller-adventure.jpg</image:loc>
-      <image:title>16+1 Seater Tempo Traveller on Rent in Indore - OM Trip and Travels</image:title>
+      <image:title>17+1 Seater Tempo Traveller on Rent in Indore - OM Trip and Travels</image:title>
     </image:image>
     <image:image>
       <image:loc>https://omtripandtravels.com/assets/images/fleet/16-seater/dhuandhar-waterfall-travel-adventure.jpg</image:loc>
-      <image:title>16+1 Seater Tempo Traveller Dhuandhar Waterfall Tour</image:title>
+      <image:title>17+1 Seater Tempo Traveller Dhuandhar Waterfall Tour</image:title>
     </image:image>
     <image:image>
       <image:loc>https://omtripandtravels.com/assets/images/fleet/16-seater/mathura-temple-journey-by-van.jpg</image:loc>
-      <image:title>16+1 Seater Tempo Traveller Mathura Vrindavan Yatra</image:title>
+      <image:title>17+1 Seater Tempo Traveller Mathura Vrindavan Yatra</image:title>
     </image:image>
     <image:image>
       <image:loc>https://omtripandtravels.com/assets/images/fleet/16-seater/statue-of-unity-tempo-traveller-getaway.jpg</image:loc>
-      <image:title>16+1 Seater Tempo Traveller Statue of Unity Tour</image:title>
+      <image:title>17+1 Seater Tempo Traveller Statue of Unity Tour</image:title>
     </image:image>
     <image:image>
       <image:loc>https://omtripandtravels.com/assets/images/fleet/16-seater/luxury-tempo-traveller-interior.jpg</image:loc>
-      <image:title>OM Trip and Travels 16+1 Branded Luxury Cabin Interior</image:title>
+      <image:title>OM Trip and Travels 17+1 Branded Luxury Cabin Interior</image:title>
     </image:image>
     <image:image>
       <image:loc>https://omtripandtravels.com/assets/images/fleet/16-seater/clean-minibus-interior-without-steering-wheel.jpg</image:loc>
-      <image:title>16+1 Seater Spacious Aisle &amp; Luggage Racks Interior</image:title>
+      <image:title>17+1 Seater Spacious Aisle &amp; Luggage Racks Interior</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet/25-seater-tempo-traveller</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -259,7 +285,7 @@
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet/innova-crysta</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -289,7 +315,7 @@
   </url>
   <url>
     <loc>https://omtripandtravels.com/fleet/toyota-fortuner</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>

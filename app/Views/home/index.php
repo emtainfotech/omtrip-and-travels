@@ -235,8 +235,9 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
         <?php
         $badgeMap = [
             'force-urbania-maharaja'     => ['Luxury 1x1 VIP',  'badge-pill-orange'],
+            'force-urbania-16-seater'    => ['16+1 Urbania',    'badge-pill-amber'],
             '14-seater-tempo-traveller'  => ['14+1 Seater',     'badge-pill-amber'],
-            '16-seater-tempo-traveller'  => ['16+1 Seater',     'badge-pill-orange'],
+            '16-seater-tempo-traveller'  => ['17+1 Seater',     'badge-pill-orange'],
             '25-seater-tempo-traveller'  => ['25+1 Coach',      'badge-pill-amber'],
             'innova-crysta'              => ['Family Choice',   'badge-pill-orange'],
             'toyota-fortuner'            => ['Luxury SUV',      'badge-pill-amber'],
@@ -393,11 +394,11 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                         </a>
                     </div>
                     <div class="col-md-4 col-sm-4">
-                        <a href="/fleet/force-urbania-maharaja" class="group-size-card">
+                        <a href="/fleet?category=urbania" class="group-size-card">
                             <div class="group-size-icon"><i class="bi bi-truck-front-fill"></i></div>
                             <div class="group-size-content">
                                 <div class="group-size-seats">7 &ndash; 16 Seats</div>
-                                <div class="group-size-names">Urbania Maharaja <span class="sub">(Luxury 1x1 VIP)</span></div>
+                                <div class="group-size-names">Force Urbania <span class="sub">(Maharaja &amp; 16+1)</span></div>
                             </div>
                             <i class="bi bi-chevron-right ms-auto"></i>
                         </a>
@@ -407,7 +408,7 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                             <div class="group-size-icon"><i class="bi bi-bus-front-fill"></i></div>
                             <div class="group-size-content">
                                 <div class="group-size-seats">14+1 &ndash; 25+1 Seats</div>
-                                <div class="group-size-names">Tempo Travellers <span class="sub">(14+1, 16+1, 25+1)</span></div>
+                                <div class="group-size-names">Tempo Travellers <span class="sub">(14+1, 17+1, 25+1)</span></div>
                             </div>
                             <i class="bi bi-chevron-right ms-auto"></i>
                         </a>
@@ -491,7 +492,7 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                 <div class="why-card">
                     <div class="why-icon"><i class="bi bi-truck"></i></div>
                     <h3 class="h5 fw-bold mb-2">Freshly Cleaned AC Fleet</h3>
-                    <p class="text-muted small mb-0">Force Urbania, 14+1, 16+1 &amp; 25+1 Tempo Travellers, Innova Crysta and Fortuner washed and checked before every pickup.</p>
+                    <p class="text-muted small mb-0">Force Urbania (Maharaja &amp; 16+1), 14+1, 17+1 &amp; 25+1 Tempo Travellers, Innova Crysta and Fortuner washed and checked before every pickup.</p>
                 </div>
             </div>
             <div class="col-lg-3 col-md-6">
