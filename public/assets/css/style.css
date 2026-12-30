@@ -1656,3 +1656,260 @@ footer .footer-bottom {
         padding: 0.16rem 0.48rem;
     }
 }
+
+/* Redesigned Vehicle Selection Guide & Interactive Calculator */
+.vsg-section {
+    position: relative;
+}
+.vsg-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #e6f2f3;
+    color: var(--primary-dark);
+    border: 1px solid #cce3e5;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+}
+.vsg-calc-shell {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.07);
+    overflow: hidden;
+}
+.vsg-calc-header {
+    background: linear-gradient(135deg, #132a33 0%, #0d5c63 100%);
+    color: #ffffff;
+    padding: 1.25rem 1.5rem;
+}
+.vsg-calc-controls {
+    background: #f8fbfb;
+    padding: 1.5rem;
+    border-right: 1px solid #e2e8f0;
+}
+.vsg-stepper-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 0.45rem 0.65rem;
+}
+.vsg-step-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.vsg-step-btn:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+}
+.vsg-step-val {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #0f172a;
+    min-width: 56px;
+    text-align: center;
+}
+.vsg-range {
+    accent-color: var(--primary);
+    width: 100%;
+    cursor: pointer;
+}
+.vsg-pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+.vsg-opt-pill {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.38rem 0.72rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.vsg-opt-pill:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+.vsg-opt-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(13, 92, 99, 0.22);
+}
+.vsg-result-panel {
+    padding: 1.5rem;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.vsg-rec-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: #fef3e2;
+    color: #9a5b18;
+    border: 1px solid #f7d9aa;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+}
+.vsg-rec-img-box {
+    height: 170px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.vsg-rec-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.vsg-rec-img-box img.is-studio {
+    object-fit: contain;
+    background: #ffffff;
+    padding: 0.5rem;
+}
+.vsg-metric-chip {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.5rem 0.7rem;
+}
+.vsg-alt-box {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 0.6rem 0.85rem;
+}
+.vsg-matrix-card {
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+.vsg-matrix-table thead th {
+    background: #132a33;
+    color: #f8fafc;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.85rem 1rem;
+    border: none;
+}
+.vsg-matrix-table tbody td {
+    padding: 0.85rem 1rem;
+    border-color: #eef2f6;
+    vertical-align: middle;
+}
+.vsg-matrix-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+.vsg-matrix-table tbody tr:hover {
+    background-color: #f4f9f9;
+}
+.vsg-matrix-table tbody tr.is-vip-row {
+    background-color: #fffaf2;
+}
+.vsg-matrix-table tbody tr.is-vip-row:hover {
+    background-color: #fef3e2;
+}
+.vsg-group-pill {
+    display: inline-block;
+    background: #e6f2f3;
+    color: #0d5c63;
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+.vsg-config-pill {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+.vsg-config-pill.is-vip {
+    background: #fef3e2;
+    color: #9a5b18;
+    border-color: #f7d9aa;
+}
+.vsg-luggage-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid #eef2f6;
+}
+.vsg-luggage-row:last-child { border-bottom: none; }
+.vsg-trip-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid var(--primary);
+    border-radius: 14px;
+    padding: 1.1rem;
+    height: 100%;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.vsg-trip-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+.vsg-cta-banner {
+    background: linear-gradient(135deg, #132a33 0%, #0d5c63 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 2rem;
+}
+.vsg-check-pill {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+    color: #f8fafc;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+@media (max-width: 991px) {
+    .vsg-calc-controls {
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+    }
+}
