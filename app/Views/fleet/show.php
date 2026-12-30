@@ -72,6 +72,9 @@
                     <?php endif; ?>
                 </div>
             </div>
+            <div class="img-illustration-tag is-rounded mb-3">
+                <i class="bi bi-info-circle me-1"></i>This image is for illustration purpose only
+            </div>
 
             <!-- Thumbnails (All Exterior + Tour + Interior + Cabin Views) -->
             <?php if (count($detailSlides) > 1): ?>

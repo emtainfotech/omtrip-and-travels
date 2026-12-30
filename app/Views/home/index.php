@@ -51,6 +51,7 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                         $bannerSrc = (strpos($bannerImg, 'http') === 0) ? $bannerImg : ($bannerImg . '?v=' . $bannerVer);
                         ?>
                         <img src="<?= htmlspecialchars($bannerSrc) ?>" class="d-block w-100 hero-slide-bg" alt="<?= htmlspecialchars($b['title']) ?>" loading="<?= $idx === 0 ? 'eager' : 'lazy' ?>">
+                        <span class="img-illustration-badge"><i class="bi bi-info-circle me-1"></i>This image is for illustration purpose only</span>
                         <div class="hero-slide-caption">
                             <div class="container">
                                 <div class="slide-caption-content text-white">
@@ -324,6 +325,7 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                             </a>
                             <?php endif; ?>
                         </div>
+                        <div class="img-illustration-tag"><i class="bi bi-info-circle me-1"></i>This image is for illustration purpose only</div>
 
                         <div class="card-body d-flex flex-column p-3">
                             <h3 class="mockup-vehicle-name mb-2">
@@ -437,6 +439,7 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
             <div class="col-lg-3 col-md-6">
                 <div class="package-card card">
                     <img src="<?= htmlspecialchars($pkg['primary_image'] ?: '/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg') ?>" class="pkg-img" alt="<?= htmlspecialchars($pkg['name']) ?>" loading="lazy" onerror="this.src='/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg'">
+                    <div class="img-illustration-tag"><i class="bi bi-info-circle me-1"></i>This image is for illustration purpose only</div>
                     <div class="card-body d-flex flex-column">
                         <span class="package-badge"><?= (int)$pkg['duration_days'] ?> Days / <?= (int)$pkg['duration_nights'] ?> Nights</span>
                         <h3 class="h6 fw-bold mb-2"><a href="<?= $pkgUrl ?>" class="text-dark text-decoration-none"><?= htmlspecialchars($pkg['name']) ?></a></h3>

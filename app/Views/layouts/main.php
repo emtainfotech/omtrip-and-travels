@@ -356,7 +356,7 @@ $flash = App\Core\Session::allFlash();
     </div>
     <div class="footer-bottom mt-4">
         <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <span>&copy; <?= date('Y') ?> <?= htmlspecialchars($bizName) ?>. All rights reserved.</span>
+            <span>&copy; <?= date('Y') ?> <?= htmlspecialchars($bizName) ?>. All rights reserved. <span class="text-white-50 ms-1">&bull; Images are for illustration purpose only.</span></span>
             <span>
                 <a href="/privacy" class="text-white-50 me-3">Privacy Policy</a>
                 <a href="/terms"   class="text-white-50">Terms &amp; Conditions</a>

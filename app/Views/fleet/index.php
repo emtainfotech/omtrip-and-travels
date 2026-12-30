@@ -149,6 +149,7 @@ $wa             = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926
                     <span class="badge-seats"><i class="bi bi-people-fill me-1"></i><?= (int)$v['seats'] ?> Seater</span>
                     <span class="badge-category"><?= htmlspecialchars($v['category_name']) ?></span>
                 </div>
+                <div class="img-illustration-tag"><i class="bi bi-info-circle me-1"></i>This image is for illustration purpose only</div>
                 <div class="card-body d-flex flex-column">
                     <h3 class="card-title"><a href="<?= $vUrl ?>" class="text-dark text-decoration-none"><?= htmlspecialchars($v['name']) ?></a></h3>
                     <p class="text-muted small mb-2 flex-grow-1"><?= htmlspecialchars($v['short_description'] ?? 'Comfortable AC vehicle with captain seats and ample luggage space.') ?></p>

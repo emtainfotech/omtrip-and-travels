@@ -46,6 +46,9 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926900522');
         <div class="col-lg-6">
             <img src="/assets/images/fleet/14-seater/om-traveller-at-mahakaleshwar-temple.jpg"
                  alt="OM Trip and Travels Tempo Traveller at Mahakaleshwar Temple Ujjain" class="img-fluid rounded shadow-lg">
+            <div class="img-illustration-tag is-rounded mt-2">
+                <i class="bi bi-info-circle me-1"></i>This image is for illustration purpose only
+            </div>
         </div>
     </div>
 

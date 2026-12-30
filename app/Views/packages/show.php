@@ -36,6 +36,9 @@
                          class="img-fluid rounded shadow-sm w-100" style="max-height:380px; object-fit:cover;"
                          alt="<?= htmlspecialchars($package['name']) ?>"
                          onerror="this.src='https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=800&q=80'">
+                    <div class="img-illustration-tag is-rounded mt-2">
+                        <i class="bi bi-info-circle me-1"></i>This image is for illustration purpose only
+                    </div>
                 </div>
 
                 <!-- OVERVIEW -->

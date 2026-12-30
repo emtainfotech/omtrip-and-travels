@@ -64,6 +64,7 @@
                     <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-2 fw-bold shadow-sm">Rajasthan Special</span>
                     <?php endif; ?>
                 </div>
+                <div class="img-illustration-tag"><i class="bi bi-info-circle me-1"></i>This image is for illustration purpose only</div>
                 <div class="card-body d-flex flex-column">
                     <span class="package-badge align-self-start"><?= (int)$pkg['duration_days'] ?> Days / <?= (int)$pkg['duration_nights'] ?> Nights</span>
                     <h2 class="h5 fw-bold mb-2"><a href="<?= $pkgUrl ?>" class="text-dark text-decoration-none"><?= htmlspecialchars($pkg['name']) ?></a></h2>

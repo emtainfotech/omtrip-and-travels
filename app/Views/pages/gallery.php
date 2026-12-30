@@ -49,6 +49,9 @@
                 ?>
                 <img src="<?= htmlspecialchars($gImgSrc) ?>" alt="<?= htmlspecialchars($item['alt_text'] ?: ($item['title'] ?? 'OM Trip and Travels')) ?>" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=600&q=80'">
             </div>
+            <div class="img-illustration-tag is-rounded mt-1">
+                <i class="bi bi-info-circle me-1"></i>This image is for illustration purpose only
+            </div>
             <?php if (!empty($item['title'])): ?>
             <p class="text-muted small mt-1 mb-0 text-center"><?= htmlspecialchars($item['title']) ?></p>
             <?php endif; ?>
