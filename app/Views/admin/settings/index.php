@@ -57,7 +57,7 @@
                         </div>
                         <div class="col-6">
                             <label class="form-label">Pincode</label>
-                            <input type="text" name="settings[pincode]" class="form-control" value="<?= htmlspecialchars($settings['pincode'] ?? '452010') ?>">
+                            <input type="text" name="settings[pincode]" class="form-control" value="<?= htmlspecialchars($settings['pincode'] ?? '452006') ?>">
                         </div>
                     </div>
                     <div class="mb-2">

@@ -159,7 +159,7 @@ $pagesSeo = [
     [
         'page_key'         => 'about',
         'title'            => 'About Us | Force Urbania & Tempo Traveller Desk in Indore | OM Trip and Travels',
-        'meta_description' => 'Meet OM Trip and Travels in Vijay Nagar, Indore. We run Force Urbania Maharaja, Force Urbania 16+1, 14+1, 17+1 and 25+1 Tempo Travellers, Innova Crysta and Fortuner for group travel.',
+        'meta_description' => 'Meet OM Trip and Travels at Mahesh Gard Line, Indore (452006). We run Force Urbania Maharaja, Force Urbania 16+1, 14+1, 17+1 and 25+1 Tempo Travellers, Innova Crysta and Fortuner for group travel.',
         'canonical'        => "{$baseUrl}/about",
         'og_title'         => 'About OM Trip and Travels, Indore',
         'og_description'   => 'Local Indore vehicle fleet serving families, weddings and pilgrimages across MP and Rajasthan.',
@@ -168,7 +168,7 @@ $pagesSeo = [
     [
         'page_key'         => 'contact',
         'title'            => 'Contact Us | Cab & Tempo Traveller Booking Indore (+91 99269 00522)',
-        'meta_description' => 'Call +91 99269 00522 or +91 98262 58844, or visit OM Trip and Travels at Scheme 54 Vijay Nagar, Indore for Force Urbania, Tempo Traveller and cab quotes.',
+        'meta_description' => 'Call +91 99269 00522 or +91 98262 58844, or visit OM Trip and Travels at C-2/202, Mahesh Gard Line, PO: Army Head Quarter, Indore - 452006 for Force Urbania, Tempo Traveller and cab quotes.',
         'canonical'        => "{$baseUrl}/contact",
         'og_title'         => 'Contact OM Trip and Travels, Indore',
         'og_description'   => 'Call or WhatsApp +91 99269 00522 for direct vehicle availability and quotes in Indore.',

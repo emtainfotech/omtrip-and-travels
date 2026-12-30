@@ -9,7 +9,7 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926900522');
 <div class="page-hero">
     <div class="container text-center">
         <h1>About OM Trip and Travels</h1>
-        <p class="text-white-50 max-w-600 mx-auto">Based in Vijay Nagar, Indore, we run our own fleet of Force Urbania vans, Tempo Travellers and SUVs for family and group trips.</p>
+        <p class="text-white-50 max-w-600 mx-auto">Based at Mahesh Gard Line, Indore (452006), we run our own fleet of Force Urbania vans, Tempo Travellers and SUVs for family and group trips.</p>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb justify-content-center mb-0">
                 <li class="breadcrumb-item"><a href="/">Home</a></li>
@@ -26,7 +26,7 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926900522');
             <span class="text-primary fw-bold text-uppercase fs-7">Who We Are</span>
             <h2 class="display-6 fw-bold mb-3">Family &amp; Group Travel Desk in Indore</h2>
             <p class="text-secondary mb-3">We started OM Trip and Travels in Indore after seeing how hard it was for local families, wedding hosts, and temple yatra organizers to book clean 12-to-25 seater vehicles with polite, dependable drivers on short notice.</p>
-            <p class="text-secondary mb-4">From our office in Scheme 54, Vijay Nagar, we operate <strong>Force Urbania Maharaja (7 to 16 passengers)</strong> and <strong>Force Urbania 16+1 vans</strong>, <strong>14+1, 17+1 and 25+1 Seater Tempo Travellers</strong>, plus white <strong>Toyota Innova Crysta</strong> and <strong>Fortuner</strong> cars for families and VIP guests.</p>
+            <p class="text-secondary mb-4">From our office at <strong>C-2/202, Mahesh Gard Line (PO: Army Head Quarter), Indore</strong>, we operate <strong>Force Urbania Maharaja (7 to 16 passengers)</strong> and <strong>Force Urbania 16+1 vans</strong>, <strong>14+1, 17+1 and 25+1 Seater Tempo Travellers</strong>, plus white <strong>Toyota Innova Crysta</strong> and <strong>Fortuner</strong> cars for families and VIP guests.</p>
             
             <div class="row g-3">
                 <div class="col-6">
@@ -82,7 +82,7 @@ $wa    = $settings['whatsapp_number'] ?? env('WHATSAPP_NUMBER', '919926900522');
         <div class="row align-items-center g-4">
             <div class="col-md-8">
                 <h3 class="h4 fw-bold mb-2">Visit Our Indore Office</h3>
-                <p class="text-muted mb-2"><i class="bi bi-geo-alt-fill text-danger me-2"></i><?= nl2br(htmlspecialchars($settings['address'] ?? 'Indore, Madhya Pradesh - 452010')) ?></p>
+                <p class="text-muted mb-2"><i class="bi bi-geo-alt-fill text-danger me-2"></i><?= nl2br(htmlspecialchars($settings['address'] ?? 'C/O Udayraj Singh Kushwah, C-2/202, Mahesh Gard Line, Indore, PO: Army Head Quarter, Dist: Indore, Madhya Pradesh - 452006')) ?></p>
                 <p class="text-muted mb-0"><i class="bi bi-clock-fill text-primary me-2"></i><strong>Working Hours:</strong> <?= htmlspecialchars($settings['working_hours'] ?? '24 Hours / 7 Days a week') ?></p>
             </div>
             <div class="col-md-4 text-md-end">

@@ -15,7 +15,7 @@ class PageController extends Controller
     {
         $settings = (new Setting())->getAllFlat();
         $pageTitle = 'About Us | Force Urbania & Tempo Traveller Rental in Indore | OM Trip and Travels';
-        $metaDescription = 'Meet OM Trip and Travels in Vijay Nagar, Indore. We operate Force Urbania Maharaja, Force Urbania 16+1, 14+1, 17+1 and 25+1 Tempo Travellers, Innova Crysta and Fortuner with experienced drivers.';
+        $metaDescription = 'Meet OM Trip and Travels at Mahesh Gard Line, Indore (452006). We operate Force Urbania Maharaja, Force Urbania 16+1, 14+1, 17+1 and 25+1 Tempo Travellers, Innova Crysta and Fortuner with experienced drivers.';
         $schemaMarkup = json_encode(array_merge(
             ['@context' => 'https://schema.org'],
             $this->buildBreadcrumbSchema([
@@ -32,7 +32,7 @@ class PageController extends Controller
         $settings = (new Setting())->getAllFlat();
         $vehicles = (new Vehicle())->getActiveVehicles();
         $pageTitle = 'Contact Us | Cab & Tempo Traveller Booking Indore | OM Trip and Travels';
-        $metaDescription = 'Call +91 99269 00522 or WhatsApp OM Trip and Travels in Scheme 54 Vijay Nagar, Indore for Force Urbania, Tempo Traveller and SUV bookings any day of the week.';
+        $metaDescription = 'Call +91 99269 00522 / +91 98262 58844 or WhatsApp OM Trip and Travels at Mahesh Gard Line (PO: Army Head Quarter), Indore - 452006 for Force Urbania, Tempo Traveller and SUV bookings.';
         $schemaMarkup = json_encode(array_merge(
             ['@context' => 'https://schema.org'],
             $this->buildBreadcrumbSchema([

@@ -506,7 +506,7 @@ $appUrl  = rtrim(env('APP_URL', ''), '/');
                 <div class="why-card">
                     <div class="why-icon"><i class="bi bi-headset"></i></div>
                     <h3 class="h5 fw-bold mb-2">Direct Indore Dispatch</h3>
-                    <p class="text-muted small mb-0">Speak directly with our Vijay Nagar office team on +91 99269 00522 or WhatsApp anytime you need support.</p>
+                    <p class="text-muted small mb-0">Speak directly with our Indore office team on +91 99269 00522 / +91 98262 58844 or WhatsApp anytime you need support.</p>
                 </div>
             </div>
         </div>
