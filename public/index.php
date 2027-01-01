@@ -108,7 +108,9 @@ $router->get('/airport-transfers', 'App\Controllers\PageController', 'airportTra
 $router->get('/privacy', 'App\Controllers\PageController', 'privacy');
 $router->get('/terms', 'App\Controllers\PageController', 'terms');
 $router->get('/sitemap.xml', 'App\Controllers\SeoController', 'sitemap');
-$router->get('/robots.txt', 'App\Controllers\SeoController', 'robots');
+$router->get('/feed.xml',    'App\Controllers\SeoController', 'feed');
+$router->get('/rss.xml',     'App\Controllers\SeoController', 'feed');
+$router->get('/robots.txt',  'App\Controllers\SeoController', 'robots');
 
 // Form submissions (POST only)
 $router->post('/contact', 'App\Controllers\EnquiryController', 'contactSubmit');
@@ -189,8 +191,12 @@ $router->any('/admin/settings/seo',           'App\Controllers\Admin\SettingsCon
 $router->any('/admin/settings/whatsapp',      'App\Controllers\Admin\SettingsController', 'whatsapp');
 $router->any('/admin/settings/scripts',       'App\Controllers\Admin\SettingsController', 'scripts');
 
-// SEO
+// SEO & Digital Marketing Dashboard
 $router->get('/admin/seo',                    'App\Controllers\Admin\SeoController', 'index');
+$router->post('/admin/seo/create',            'App\Controllers\Admin\SeoController', 'create');
+$router->post('/admin/seo/marketing',         'App\Controllers\Admin\SeoController', 'saveMarketing');
+$router->post('/admin/seo/files',             'App\Controllers\Admin\SeoController', 'saveFiles');
+$router->post('/admin/seo/regenerate',        'App\Controllers\Admin\SeoController', 'regenerate');
 $router->any('/admin/seo/{page_key}',         'App\Controllers\Admin\SeoController', 'edit');
 
 // Admins (super_admin only)

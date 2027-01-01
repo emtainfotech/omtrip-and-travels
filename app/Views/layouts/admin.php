@@ -107,6 +107,11 @@ if (!function_exists('adminMenuActive')) {
             <i class="bi bi-image-fill"></i> Banners
         </a>
 
+        <div class="sidebar-label">SEO &amp; Marketing</div>
+        <a href="/admin/seo" class="<?= adminMenuActive('/admin/seo') ?>">
+            <i class="bi bi-graph-up-arrow"></i> SEO Dashboard
+        </a>
+
         <div class="sidebar-label">System</div>
         <a href="/admin/settings" class="<?= adminMenuActive('/admin/settings') ?>">
             <i class="bi bi-gear-fill"></i> Settings

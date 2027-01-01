@@ -248,18 +248,99 @@ $pagesSeo = [
     ],
 ];
 
-$check = $db->prepare("SELECT id FROM pages_seo WHERE page_key = ? LIMIT 1");
-$ins   = $db->prepare("INSERT INTO pages_seo (page_key, title, meta_description, canonical, og_title, og_description, og_image) VALUES (?, ?, ?, ?, ?, ?, ?)");
-$upd   = $db->prepare("UPDATE pages_seo SET title = ?, meta_description = ?, canonical = ?, og_title = ?, og_description = ?, og_image = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?");
-
-foreach ($pagesSeo as $row) {
-    $check->execute([$row['page_key']]);
-    $id = $check->fetchColumn();
-    if ($id) {
-        $upd->execute([$row['title'], $row['meta_description'], $row['canonical'], $row['og_title'], $row['og_description'], $row['og_image'], $id]);
-    } else {
-        $ins->execute([$row['page_key'], $row['title'], $row['meta_description'], $row['canonical'], $row['og_title'], $row['og_description'], $row['og_image']]);
+// Ensure enhanced SEO columns exist on pages_seo
+$existingCols = [];
+foreach ($db->query("PRAGMA table_info(pages_seo)") as $col) {
+    $existingCols[] = $col['name'];
+}
+$extraCols = [
+    'meta_keywords' => 'TEXT NULL',
+    'robots'        => "TEXT NULL DEFAULT 'index, follow'",
+    'page_heading'  => 'TEXT NULL',
+    'seo_content'   => 'TEXT NULL',
+];
+foreach ($extraCols as $colName => $colDef) {
+    if (!in_array($colName, $existingCols, true)) {
+        $db->exec("ALTER TABLE `pages_seo` ADD COLUMN `{$colName}` {$colDef}");
     }
 }
 
-echo "Seeded " . count($pagesSeo) . " rows into pages_seo.\n";
+$defaultKeywordsByPage = [
+    'home'              => 'Force Urbania 16+1 Indore, Force Urbania Maharaja Indore, Tempo Traveller Indore, 14+1 Tempo Traveller, 17+1 Tempo Traveller, 25+1 Tempo Traveller, Indore to Ujjain taxi, Khatu Shyam Ji tour Indore, OM Trip and Travels',
+    'fleet'             => 'Force Urbania on rent Indore, Force Urbania Maharaja 1x1, 14+1 Seater Tempo Traveller, 17+1 Seater Tempo Traveller, 25+1 Seater Coach, Innova Crysta Indore, Toyota Fortuner rental Indore, Vehicle selection calculator',
+    'packages'          => 'Indore tour packages, Indore to Ujjain Mahakal darshan, Indore to Omkareshwar package, Khatu Shyam Ji tour from Indore, Sanwaliya Seth Chittorgarh tour, Jaipur Udaipur Rajasthan tour, Pachmarhi tour Indore',
+    'about'             => 'OM Trip and Travels Indore, Mahesh Gard Line Indore travel agency, Tempo Traveller operator Indore, Force Urbania fleet owner Indore, verified outstation drivers MP',
+    'contact'           => 'OM Trip and Travels contact number, +91 99269 00522, +91 98262 58844, Mahesh Gard Line Indore 452006, Tempo Traveller booking phone Indore',
+    'airport-transfers' => 'Indore airport taxi IDR, Devi Ahilyabai Holkar airport cab, Indore airport to Ujjain taxi, Innova Crysta airport pickup Indore, group airport transfer Urbania',
+    'booking'           => 'Book Tempo Traveller Indore, hire Force Urbania Indore, outstation cab booking Indore, zero advance online booking Indore, wedding car rental Indore',
+    'gallery'           => 'OM Trip and Travels photos, Force Urbania interior photos, Maharaja 1x1 seats photos, Tempo Traveller cabin Indore, Rajasthan yatra tour photos',
+    'testimonials'      => 'OM Trip and Travels reviews, Indore Tempo Traveller feedback, Force Urbania customer rating, Ujjain Khatu Shyam yatra reviews',
+    'faq'               => 'Tempo Traveller fare FAQ Indore, Force Urbania luggage guide, outstation toll parking permit rules MP, OM Trip and Travels booking helpline',
+    'blog'              => 'Indore travel blog, Ujjain Mahakal Bhasma Aarti travel guide, Force Urbania vs Tempo Traveller guide, Indore to Rajasthan road trip tips',
+    'privacy'           => 'OM Trip and Travels privacy policy, customer booking data protection Indore',
+    'terms'             => 'OM Trip and Travels terms and conditions, Indore cab rental rules, driver bhatta toll state tax terms',
+];
+
+$check = $db->prepare("SELECT id, meta_keywords FROM pages_seo WHERE page_key = ? LIMIT 1");
+$ins   = $db->prepare("INSERT INTO pages_seo (page_key, title, meta_description, meta_keywords, robots, canonical, og_title, og_description, og_image) VALUES (?, ?, ?, ?, 'index, follow', ?, ?, ?, ?)");
+$upd   = $db->prepare("UPDATE pages_seo SET title = ?, meta_description = ?, meta_keywords = COALESCE(NULLIF(meta_keywords, ''), ?), robots = COALESCE(NULLIF(robots, ''), 'index, follow'), canonical = ?, og_title = ?, og_description = ?, og_image = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?");
+
+foreach ($pagesSeo as $row) {
+    $kw = $defaultKeywordsByPage[$row['page_key']] ?? $defaultKeywordsByPage['home'];
+    $check->execute([$row['page_key']]);
+    $existing = $check->fetch();
+    if ($existing) {
+        $upd->execute([$row['title'], $row['meta_description'], $kw, $row['canonical'], $row['og_title'], $row['og_description'], $row['og_image'], $existing['id']]);
+    } else {
+        $ins->execute([$row['page_key'], $row['title'], $row['meta_description'], $kw, $row['canonical'], $row['og_title'], $row['og_description'], $row['og_image']]);
+    }
+}
+
+// Seed default_meta_keywords in settings if missing
+$chkSet = $db->prepare("SELECT id FROM settings WHERE `key` = 'default_meta_keywords' LIMIT 1");
+$chkSet->execute();
+if (!$chkSet->fetchColumn()) {
+    $db->prepare("INSERT INTO settings (`key`, `value`, `type`, `group`, `label`) VALUES ('default_meta_keywords', ?, 'textarea', 'seo', 'Global Default Meta Keywords')")
+       ->execute([$defaultKeywordsByPage['home']]);
+}
+
+// Also generate public/feed.xml (RSS 2.0 Syndication & Google Discover Feed)
+$rss = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+$rss .= '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">' . "\n";
+$rss .= "  <channel>\n";
+$rss .= "    <title>OM Trip and Travels Indore — Travel Guides &amp; Tour Packages</title>\n";
+$rss .= "    <link>{$baseUrl}/</link>\n";
+$rss .= "    <description>Latest road trip guides, pilgrimage packages (Ujjain, Omkareshwar, Khatu Shyam Ji, Rajasthan) and Force Urbania / Tempo Traveller fleet updates from Indore.</description>\n";
+$rss .= "    <language>en-in</language>\n";
+$rss .= "    <lastBuildDate>" . gmdate(DATE_RSS) . "</lastBuildDate>\n";
+$rss .= "    <atom:link href=\"{$baseUrl}/feed.xml\" rel=\"self\" type=\"application/rss+xml\" />\n";
+foreach ($posts as $b) {
+    $link = $baseUrl . '/blog/' . $b['slug'];
+    $pub  = !empty($b['published_at']) ? date(DATE_RSS, strtotime($b['published_at'])) : gmdate(DATE_RSS);
+    $desc = strip_tags($b['meta_description'] ?? $b['excerpt'] ?? $b['title']);
+    $rss .= "    <item>\n";
+    $rss .= "      <title>" . htmlspecialchars($b['title'], ENT_XML1) . "</title>\n";
+    $rss .= "      <link>" . htmlspecialchars($link, ENT_XML1) . "</link>\n";
+    $rss .= "      <guid isPermaLink=\"true\">" . htmlspecialchars($link, ENT_XML1) . "</guid>\n";
+    $rss .= "      <pubDate>{$pub}</pubDate>\n";
+    $rss .= "      <category>Travel Guide</category>\n";
+    $rss .= "      <description>" . htmlspecialchars($desc, ENT_XML1) . "</description>\n";
+    $rss .= "    </item>\n";
+}
+foreach (array_slice($packages, 0, 12) as $pk) {
+    $link = $baseUrl . '/packages/' . $pk['slug'];
+    $pub  = !empty($pk['updated_at']) ? date(DATE_RSS, strtotime($pk['updated_at'])) : gmdate(DATE_RSS);
+    $desc = strip_tags($pk['meta_description'] ?? $pk['name']);
+    $rss .= "    <item>\n";
+    $rss .= "      <title>" . htmlspecialchars($pk['name'], ENT_XML1) . "</title>\n";
+    $rss .= "      <link>" . htmlspecialchars($link, ENT_XML1) . "</link>\n";
+    $rss .= "      <guid isPermaLink=\"true\">" . htmlspecialchars($link, ENT_XML1) . "</guid>\n";
+    $rss .= "      <pubDate>{$pub}</pubDate>\n";
+    $rss .= "      <category>Tour Package</category>\n";
+    $rss .= "      <description>" . htmlspecialchars($desc, ENT_XML1) . "</description>\n";
+    $rss .= "    </item>\n";
+}
+$rss .= "  </channel>\n</rss>\n";
+file_put_contents(__DIR__ . '/../public/feed.xml', $rss);
+
+echo "Seeded " . count($pagesSeo) . " rows into pages_seo and generated public/feed.xml (" . strlen($rss) . " bytes).\n";

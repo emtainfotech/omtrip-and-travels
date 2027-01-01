@@ -41,6 +41,9 @@ class FleetController extends Controller
 
         $pageTitle       = ($activeCategory ? e($activeCategory['name']) . ' on Rent in Indore | ' : '') . 'Vehicle Fleet | OM Trip and Travels';
         $metaDescription = 'Explore Force Urbania 16+1, Maharaja 1x1, 14+1, 17+1 and 25+1 Tempo Travellers, Innova Crysta and Toyota Fortuner available on rent in Indore with verified drivers.';
+        $seo = (!$activeCategory && !$seats)
+            ? $this->getPageSeo('fleet', compact('pageTitle', 'metaDescription'))
+            : compact('pageTitle', 'metaDescription');
         $schemaMarkup    = json_encode(array_merge(
             ['@context' => 'https://schema.org'],
             $this->buildBreadcrumbSchema([
@@ -49,10 +52,10 @@ class FleetController extends Controller
             ], $appUrl)
         ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
-        $this->render('fleet/index', compact(
+        $this->render('fleet/index', array_merge($seo, compact(
             'vehicles', 'vehicleImages', 'categories', 'activeCategory', 'categorySlug',
-            'seats', 'appUrl', 'wa', 'waUrl', 'pageTitle', 'metaDescription', 'schemaMarkup', 'settings'
-        ));
+            'seats', 'appUrl', 'wa', 'waUrl', 'schemaMarkup', 'settings'
+        )));
     }
 
     public function show($params = []): void

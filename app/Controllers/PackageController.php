@@ -24,13 +24,14 @@ class PackageController extends Controller
         $waMsg  = str_replace(['{package_name}', '{page_url}'], ['Tour Packages', $appUrl . '/packages'], $waTpl);
         $waUrl  = 'https://wa.me/' . $wa . '?text=' . rawurlencode($waMsg);
 
-        $pageTitle       = 'Tour Packages from Indore | Ujjain, Khatu Shyam Ji, Sanwaliya Seth, Jaipur & Rajasthan | OM Trip and Travels';
-        $metaDescription = 'Explore popular tour packages from Indore: Mahakaleshwar Ujjain, Omkareshwar, Khatu Shyam Ji, Sanwaliya Seth, Chittorgarh, Jaipur, Udaipur, Pachmarhi & Shirdi with Urbania & Tempo Traveller.';
+        $seo = $this->getPageSeo('packages', [
+            'pageTitle'       => 'Tour Packages from Indore | Ujjain, Khatu Shyam Ji, Sanwaliya Seth, Jaipur & Rajasthan | OM Trip and Travels',
+            'metaDescription' => 'Explore popular tour packages from Indore: Mahakaleshwar Ujjain, Omkareshwar, Khatu Shyam Ji, Sanwaliya Seth, Chittorgarh, Jaipur, Udaipur, Pachmarhi & Shirdi with Urbania & Tempo Traveller.',
+        ]);
 
-        $this->view('packages/index', compact(
-            'packages', 'phone', 'wa', 'waUrl', 'appUrl',
-            'pageTitle', 'metaDescription', 'settings'
-        ));
+        $this->view('packages/index', array_merge($seo, compact(
+            'packages', 'phone', 'wa', 'waUrl', 'appUrl', 'settings'
+        )));
     }
 
     public function show($params = []): void

@@ -17,14 +17,33 @@ $wa             = $settings('whatsapp_number', env('WHATSAPP_NUMBER', '919926900
 $bizName = $settings('business_name', 'OM Trip and Travels');
 $appUrl  = rtrim(env('APP_URL', ''), '/');
 
-// SEO defaults
+// SEO defaults (page SEO -> global settings -> safe fallback)
 $requestPath     = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $pageTitle       = $pageTitle       ?? $bizName . ' | Urbania & Tempo Traveller in Indore';
 $metaDescription = $metaDescription ?? 'Book Urbania, Tempo Traveller, Innova, Fortuner on rent in Indore. Best group travel packages for MP & Rajasthan.';
-$metaKeywords    = $metaKeywords    ?? 'Force Urbania on rent in Indore, Maharaja Tempo Traveller Indore, Tempo Traveller Indore, Indore to Ujjain taxi, Khatu Shyam Ji tour from Indore, Sanwaliya Seth darshan, Chittorgarh Jaipur Rajasthan tour, OM Trip and Travels';
+$defaultKeywords = $settings('default_meta_keywords', 'Force Urbania 16+1 on rent Indore, Force Urbania Maharaja Indore, Tempo Traveller Indore, 14+1 Tempo Traveller Indore, 17+1 Tempo Traveller Indore, 25+1 Tempo Traveller Indore, Indore to Ujjain taxi, Khatu Shyam Ji tour from Indore, Sanwaliya Seth darshan, OM Trip and Travels');
+$metaKeywords    = $metaKeywords    ?? $defaultKeywords;
 $metaRobots      = $metaRobots      ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 $canonical       = $canonical       ?? ($appUrl ? $appUrl . $requestPath : 'https://omtripandtravels.com' . $requestPath);
 $ogImage         = $ogImage         ?? ($appUrl ? $appUrl : 'https://omtripandtravels.com') . '/assets/images/og-default.jpg';
+
+// Marketing & Verification IDs configured via Admin SEO Dashboard
+$gscVerify      = trim((string) $settings('google_site_verification', ''));
+$bingVerify     = trim((string) $settings('bing_site_verification', ''));
+$fbVerify       = trim((string) $settings('facebook_domain_verification', ''));
+$ga4Id          = trim((string) $settings('ga4_id', ''));
+$gtmId          = trim((string) $settings('gtm_id', ''));
+$gadsId         = trim((string) $settings('gads_id', ''));
+$metaPixelId    = trim((string) $settings('meta_pixel_id', ''));
+$clarityId      = trim((string) $settings('clarity_id', ''));
+$twitterHandle  = trim((string) $settings('twitter_handle', ''));
+$sameAsUrls     = array_values(array_filter([
+    trim((string) $settings('google_business_url', '')),
+    trim((string) $settings('instagram_url', '')),
+    trim((string) $settings('facebook_url', '')),
+    trim((string) $settings('youtube_url', '')),
+    trim((string) $settings('twitter_url', '')),
+]));
 
 $waMsg = $waMsg ?? $settings('wa_message_general', 'Hello OM Trip and Travels, I would like to enquire. Page: {page_url}');
 $waMsg = str_replace('{page_url}', $canonical, $waMsg);
@@ -48,7 +67,18 @@ $flash = App\Core\Session::allFlash();
     <link rel="alternate" hreflang="en-IN" href="<?= htmlspecialchars($canonical, ENT_QUOTES) ?>">
     <link rel="alternate" hreflang="x-default" href="<?= htmlspecialchars($canonical, ENT_QUOTES) ?>">
     <link rel="manifest" href="/site.webmanifest">
+    <link rel="alternate" type="application/rss+xml" title="<?= htmlspecialchars($bizName, ENT_QUOTES) ?> Feed" href="<?= ($appUrl ?: 'https://omtripandtravels.com') . '/feed.xml' ?>">
+    <link rel="author" href="/humans.txt">
     <link rel="apple-touch-icon" href="/assets/images/logo.png">
+    <?php if ($gscVerify !== ''): ?>
+    <meta name="google-site-verification" content="<?= $gscVerify ?>">
+    <?php endif; ?>
+    <?php if ($bingVerify !== ''): ?>
+    <meta name="msvalidate.01" content="<?= $bingVerify ?>">
+    <?php endif; ?>
+    <?php if ($fbVerify !== ''): ?>
+    <meta name="facebook-domain-verification" content="<?= $fbVerify ?>">
+    <?php endif; ?>
 
     <!-- Subtle Modern Typography (Plus Jakarta Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,6 +104,9 @@ $flash = App\Core\Session::allFlash();
 
     <!-- Twitter Card -->
     <meta name="twitter:card"        content="summary_large_image">
+    <?php if ($twitterHandle !== ''): ?>
+    <meta name="twitter:site"        content="<?= $twitterHandle ?>">
+    <?php endif; ?>
     <meta name="twitter:title"       content="<?= htmlspecialchars($pageTitle, ENT_QUOTES) ?>">
     <meta name="twitter:description" content="<?= htmlspecialchars($metaDescription, ENT_QUOTES) ?>">
     <meta name="twitter:image"       content="<?= htmlspecialchars($ogImage, ENT_QUOTES) ?>">
@@ -139,6 +172,9 @@ $flash = App\Core\Session::allFlash();
         ],
         "openingHours": "Mo-Su 06:00-22:00",
         "priceRange": "₹₹",
+        <?php if (!empty($sameAsUrls)): ?>
+        "sameAs": <?= json_encode($sameAsUrls, JSON_UNESCAPED_SLASHES) ?>,
+        <?php endif; ?>
         "description": "<?= $settings('tagline', 'Urbania & Tempo Traveller Specialists in Indore') ?>"
     }
     </script>
@@ -155,9 +191,37 @@ $flash = App\Core\Session::allFlash();
     <script type="application/ld+json"><?= $schemaMarkup ?></script>
     <?php endif; ?>
 
+    <?php if ($gtmId !== ''): ?>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','<?= $gtmId ?>');</script>
+    <?php endif; ?>
+    <?php if ($ga4Id !== '' || $gadsId !== ''):
+        $gtagPrimary = $ga4Id !== '' ? $ga4Id : $gadsId; ?>
+    <!-- Google Analytics / Ads (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=<?= $gtagPrimary ?>"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    <?php if ($ga4Id !== ''): ?>gtag('config', '<?= $ga4Id ?>');<?php endif; ?>
+    <?php if ($gadsId !== ''): ?>gtag('config', '<?= $gadsId ?>');<?php endif; ?>
+    </script>
+    <?php endif; ?>
+    <?php if ($metaPixelId !== ''): ?>
+    <!-- Meta Pixel -->
+    <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','<?= $metaPixelId ?>');fbq('track','PageView');</script>
+    <?php endif; ?>
+    <?php if ($clarityId !== ''): ?>
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","<?= $clarityId ?>");</script>
+    <?php endif; ?>
+
     <?= $settings('header_scripts', '') ?>
 </head>
 <body>
+<?php if ($gtmId !== ''): ?>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<?= $gtmId ?>" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<?php endif; ?>
 
 <!-- ========== TOP UTILITY BAR ========== -->
 <div class="top-bar">
@@ -273,6 +337,25 @@ $flash = App\Core\Session::allFlash();
 
 <!-- ========== PAGE CONTENT ========== -->
 <?= $content ?>
+
+<?php
+$renderSeoContent = trim((string)($seoContent ?? ''));
+$renderSeoHeading = trim((string)($pageHeading ?? ''));
+if ($renderSeoContent !== ''):
+?>
+<section class="seo-editorial-band py-4 bg-white border-top">
+    <div class="container">
+        <div class="p-3 p-md-4 rounded-3 bg-light border">
+            <?php if ($renderSeoHeading !== ''): ?>
+            <h2 class="h5 fw-bold text-dark mb-2"><?= htmlspecialchars($renderSeoHeading) ?></h2>
+            <?php endif; ?>
+            <div class="small text-secondary mb-0">
+                <?= $renderSeoContent ?>
+            </div>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
 
 <!-- ========== FOOTER ========== -->
 <footer class="pt-5 pb-0 mt-5">

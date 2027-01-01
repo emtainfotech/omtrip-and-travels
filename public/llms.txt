@@ -46,3 +46,6 @@
 - [Travel Blog & Guides](https://omtripandtravels.com/blog)
 - [FAQ](https://omtripandtravels.com/faq)
 - [Contact Us](https://omtripandtravels.com/contact)
+- [Full AI Knowledge Sheet](https://omtripandtravels.com/llms-full.txt)
+- [RSS / Atom Feed](https://omtripandtravels.com/feed.xml)
+- [XML Sitemap](https://omtripandtravels.com/sitemap.xml)

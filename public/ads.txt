@@ -1,0 +1,5 @@
+# ads.txt for OM Trip and Travels (https://omtripandtravels.com)
+# IAB Tech Lab Authorized Digital Sellers
+# Add publisher IDs here via Admin Panel -> SEO Dashboard -> Technical Files when running Google AdSense or programmatic ads.
+# Format: <exchange-domain>, <publisher-account-id>, DIRECT|RESELLER, <certification-authority-id>
+# Example: google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

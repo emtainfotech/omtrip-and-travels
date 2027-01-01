@@ -97,6 +97,10 @@ abstract class Controller
                 if ($row) {
                     if (!empty($row['title']))            $seo['pageTitle']       = $row['title'];
                     if (!empty($row['meta_description'])) $seo['metaDescription'] = $row['meta_description'];
+                    if (!empty($row['meta_keywords']))    $seo['metaKeywords']    = $row['meta_keywords'];
+                    if (!empty($row['robots']))           $seo['metaRobots']      = $row['robots'];
+                    if (!empty($row['page_heading']))     $seo['pageHeading']     = $row['page_heading'];
+                    if (!empty($row['seo_content']))      $seo['seoContent']      = $row['seo_content'];
                     if (!empty($row['og_title']))         $seo['ogTitle']         = $row['og_title'];
                     if (!empty($row['og_description']))   $seo['ogDescription']   = $row['og_description'];
                     if (!empty($row['og_image']))         $seo['ogImage']         = $row['og_image'];

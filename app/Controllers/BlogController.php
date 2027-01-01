@@ -67,7 +67,11 @@ class BlogController extends Controller
 
         $metaDescription = 'Read expert travel tips, pilgrimage guides, and destination road trips from Indore. Guides for Ujjain, Omkareshwar, Pachmarhi, and MP tourism.';
 
-        $this->view('blog/index', [
+        $seo = (!$activeCategory && !$activeTag && !$search)
+            ? $this->getPageSeo('blog', compact('pageTitle', 'metaDescription'))
+            : compact('pageTitle', 'metaDescription');
+
+        $this->view('blog/index', array_merge($seo, [
             'posts'          => $result['data'],
             'pagination'     => $result,
             'categories'     => $categories,
@@ -76,10 +80,8 @@ class BlogController extends Controller
             'activeCategory' => $activeCategory,
             'activeTag'      => $activeTag,
             'search'         => $search,
-            'pageTitle'      => $pageTitle,
-            'metaDescription'=> $metaDescription,
             'settings'       => $settings,
-        ]);
+        ]));
     }
 
     public function show($params = []): void

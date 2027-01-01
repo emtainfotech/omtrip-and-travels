@@ -13,6 +13,9 @@ Allow: /gallery
 Allow: /testimonials
 Allow: /faq
 Allow: /booking
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /feed.xml
 Allow: /assets/images/
 Allow: /assets/css/
 Allow: /assets/js/
@@ -30,6 +33,9 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
+User-agent: Googlebot-Image
+Allow: /assets/images/
+
 User-agent: Bingbot
 Allow: /
 Disallow: /admin/
@@ -39,19 +45,28 @@ Disallow: /api/
 User-agent: OAI-SearchBot
 Allow: /
 Allow: /llms.txt
+Allow: /llms-full.txt
 Disallow: /admin/
 Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
 Allow: /llms.txt
+Allow: /llms-full.txt
 Disallow: /admin/
 Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
 Allow: /llms.txt
+Allow: /llms-full.txt
 Disallow: /admin/
 Disallow: /api/
 
+User-agent: Google-Extended
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+
 Sitemap: https://omtripandtravels.com/sitemap.xml
+Sitemap: https://omtripandtravels.com/feed.xml
