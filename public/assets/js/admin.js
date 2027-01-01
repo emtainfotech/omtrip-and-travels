@@ -211,16 +211,32 @@
                 datasets: [{
                     label: 'Enquiries',
                     data: values,
-                    backgroundColor: 'rgba(230,92,0,.7)',
-                    borderColor: '#e65c00',
-                    borderWidth: 2,
-                    borderRadius: 6,
+                    backgroundColor: 'rgba(13, 92, 99, 0.86)',
+                    hoverBackgroundColor: '#09464b',
+                    borderColor: '#0d5c63',
+                    borderWidth: 1,
+                    borderRadius: 10,
+                    maxBarThickness: 38,
                 }]
             },
             options: {
                 responsive: true,
-                plugins: { legend: { display: false } },
-                scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#10232b',
+                        padding: 10,
+                        cornerRadius: 8,
+                    }
+                },
+                scales: {
+                    x: { grid: { display: false } },
+                    y: {
+                        beginAtZero: true,
+                        ticks: { stepSize: 1, color: '#64748b' },
+                        grid: { color: '#eef2f6' }
+                    }
+                }
             }
         });
     }
@@ -235,14 +251,15 @@
                 labels,
                 datasets: [{
                     data: values,
-                    backgroundColor: ['#1d4ed8','#d97706','#7c3aed','#065f46','#6b7280','#991b1b'],
+                    backgroundColor: ['#0d5c63', '#b8732a', '#0284c7', '#16a34a', '#64748b', '#dc2626'],
                     borderWidth: 2,
+                    borderColor: '#ffffff',
                 }]
             },
             options: {
                 responsive: true,
-                plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } },
-                cutout: '65%',
+                plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 14, font: { size: 11 } } } },
+                cutout: '72%',
             }
         });
     }

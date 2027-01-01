@@ -3,10 +3,13 @@
  * Admin Enquiries Listing View.
  */
 ?>
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-    <h2 class="h4 fw-bold mb-0">Enquiries &amp; Booking Leads</h2>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
     <div>
-        <a href="/admin/enquiries?<?= http_build_query(array_merge($filters, ['export' => 'csv'])) ?>" class="btn btn-outline-success btn-sm">
+        <h2 class="h4 fw-bold mb-0">Enquiries &amp; Booking Leads</h2>
+        <small class="text-muted">Filter, follow up via WhatsApp/Call, and export customer booking requests.</small>
+    </div>
+    <div>
+        <a href="/admin/enquiries?<?= http_build_query(array_merge($filters, ['export' => 'csv'])) ?>" class="btn btn-outline-success btn-sm rounded-pill px-3">
             <i class="bi bi-file-earmark-spreadsheet me-1"></i> Export to CSV
         </a>
     </div>

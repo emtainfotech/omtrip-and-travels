@@ -3,9 +3,12 @@
  * Admin Site Settings View.
  */
 ?>
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h2 class="h4 fw-bold mb-0">Website Configuration &amp; Settings</h2>
-    <button type="button" class="btn btn-outline-primary btn-sm" id="smtp-test-btn">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h2 class="h4 fw-bold mb-0">Website Configuration &amp; Settings</h2>
+        <small class="text-muted">Manage official address, phone numbers, WhatsApp templates, branding, and custom scripts.</small>
+    </div>
+    <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3" id="smtp-test-btn">
         <i class="bi bi-envelope-check me-1"></i> Test SMTP Connection
     </button>
 </div>

@@ -6,6 +6,9 @@
     <title><?= htmlspecialchars($pageTitle ?? 'Set New Password') ?></title>
     <meta name="robots" content="noindex,nofollow">
     <link rel="icon" href="/assets/images/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
     <link rel="stylesheet" href="/assets/vendor/bootstrap-icons.min.css">
     <link rel="stylesheet" href="/assets/css/admin.css">
@@ -14,8 +17,8 @@
 
 <div class="login-card">
     <div class="login-logo">
-        <i class="bi bi-shield-lock-fill text-primary display-5 mb-2"></i>
-        <h2>Set New Password</h2>
+        <div class="login-brand-badge"><i class="bi bi-shield-lock-fill"></i></div>
+        <h2>Set New <span>Password</span></h2>
         <p>Choose a secure password for your account</p>
     </div>
 
@@ -47,7 +50,7 @@
             </div>
         </div>
 
-        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold rounded-3">
             <i class="bi bi-check-circle-fill me-1"></i> Update Password
         </button>
     </form>
@@ -56,4 +59,3 @@
 <script src="/assets/vendor/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-

@@ -3,9 +3,12 @@
  * Admin FAQs Management View.
  */
 ?>
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
-    <h2 class="h4 fw-bold mb-0">Frequently Asked Questions (FAQ)</h2>
-    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addFaqModal">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h2 class="h4 fw-bold mb-0">Frequently Asked Questions (FAQ)</h2>
+        <small class="text-muted">Manage customer questions, luggage tips, and helpline numbers displayed on the site.</small>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#addFaqModal">
         <i class="bi bi-plus-lg me-1"></i> Add Question
     </button>
 </div>

@@ -4,7 +4,10 @@
  */
 ?>
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2 class="h4 fw-bold mb-0">System Activity &amp; Audit Logs</h2>
+    <div>
+        <h2 class="h4 fw-bold mb-0">System Activity &amp; Audit Logs</h2>
+        <small class="text-muted">Recent admin logins, SEO updates, and content changes across the panel.</small>
+    </div>
 </div>
 
 <div class="admin-card card">

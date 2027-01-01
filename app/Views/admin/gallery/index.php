@@ -3,9 +3,12 @@
  * Admin Gallery Management View.
  */
 ?>
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
-    <h2 class="h4 fw-bold mb-0">Photo Gallery Management</h2>
-    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#uploadPhotoModal">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h2 class="h4 fw-bold mb-0">Photo Gallery Management</h2>
+        <small class="text-muted">Upload and organize fleet exterior, cabin interior, and pilgrimage photos.</small>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#uploadPhotoModal">
         <i class="bi bi-cloud-arrow-up-fill me-1"></i> Upload Photo
     </button>
 </div>
@@ -14,15 +17,15 @@
 <div class="row g-3">
     <?php if (empty($items)): ?>
     <div class="col-12">
-        <div class="alert alert-info text-center py-5">
-            <h5>No photos in gallery yet.</h5>
-            <p class="text-muted">Upload photos of your Urbania, Tempo Travellers, customer tours, and drivers.</p>
+        <div class="admin-card card text-center py-5">
+            <h5 class="fw-bold">No photos in gallery yet.</h5>
+            <p class="text-muted mb-0">Upload photos of your Urbania, Tempo Travellers, customer tours, and drivers.</p>
         </div>
     </div>
     <?php else: ?>
     <?php foreach ($items as $item): ?>
     <div class="col-xl-2 col-lg-3 col-md-4 col-6">
-        <div class="card h-100 shadow-sm border-0 position-relative overflow-hidden">
+        <div class="admin-card card h-100 position-relative overflow-hidden">
             <img src="<?= htmlspecialchars($item['image_path']) ?>" style="height:140px; object-fit:cover;" class="card-img-top">
             <div class="card-body p-2 d-flex justify-content-between align-items-center">
                 <small class="text-truncate" style="max-width:110px;"><?= htmlspecialchars($item['title'] ?: ($item['category'] ?? 'Photo')) ?></small>

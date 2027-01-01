@@ -3,9 +3,12 @@
  * Admin Tour Packages Listing View.
  */
 ?>
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-    <h2 class="h4 fw-bold mb-0">Tour Packages Management</h2>
-    <a href="/admin/packages/create" class="btn btn-primary btn-sm">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h2 class="h4 fw-bold mb-0">Tour Packages Management</h2>
+        <small class="text-muted">Manage Ujjain, Omkareshwar, Khatu Shyam Ji, and Rajasthan road-trip packages.</small>
+    </div>
+    <a href="/admin/packages/create" class="btn btn-primary btn-sm rounded-pill px-3">
         <i class="bi bi-plus-lg me-1"></i> Add Tour Package
     </a>
 </div>

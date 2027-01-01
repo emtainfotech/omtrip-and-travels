@@ -3,9 +3,12 @@
  * Admin Blog Posts Listing View.
  */
 ?>
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-    <h2 class="h4 fw-bold mb-0">Blog Articles Management</h2>
-    <a href="/admin/blog/create" class="btn btn-primary btn-sm">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h2 class="h4 fw-bold mb-0">Blog Articles Management</h2>
+        <small class="text-muted">Publish destination travel guides and pilgrimage articles synced with sitemap &amp; RSS feed.</small>
+    </div>
+    <a href="/admin/blog/create" class="btn btn-primary btn-sm rounded-pill px-3">
         <i class="bi bi-pencil-square me-1"></i> Write New Article
     </a>
 </div>

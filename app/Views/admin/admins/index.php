@@ -3,9 +3,12 @@
  * Admin Users List View.
  */
 ?>
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h2 class="h4 fw-bold mb-0">Admin Users Management</h2>
-    <a href="/admin/admins/create" class="btn btn-primary btn-sm">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h2 class="h4 fw-bold mb-0">Admin Users Management</h2>
+        <small class="text-muted">Control super admin and staff access to the dashboard.</small>
+    </div>
+    <a href="/admin/admins/create" class="btn btn-primary btn-sm rounded-pill px-3">
         <i class="bi bi-person-plus-fill me-1"></i> Add Admin User
     </a>
 </div>

@@ -6,6 +6,9 @@
     <title><?= htmlspecialchars($pageTitle ?? 'Admin Login') ?></title>
     <meta name="robots" content="noindex,nofollow">
     <link rel="icon" href="/assets/images/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
     <link rel="stylesheet" href="/assets/vendor/bootstrap-icons.min.css">
     <link rel="stylesheet" href="/assets/css/admin.css">
@@ -14,9 +17,9 @@
 
 <div class="login-card">
     <div class="login-logo">
-        <i class="bi bi-geo-alt-fill text-primary display-5 mb-2"></i>
+        <div class="login-brand-badge">OM</div>
         <h2>OM <span>Trip</span> Admin</h2>
-        <p>Sign in to manage fleet, bookings &amp; enquiries</p>
+        <p>Sign in to manage fleet, bookings, SEO &amp; enquiries</p>
     </div>
 
     <?php $flash = App\Core\Session::allFlash(); ?>
@@ -40,7 +43,7 @@
         <div class="mb-3">
             <div class="d-flex justify-content-between align-items-center">
                 <label class="form-label mb-0">Password</label>
-                <a href="/admin/forgot" class="small text-decoration-none">Forgot password?</a>
+                <a href="/admin/forgot" class="small text-primary text-decoration-none fw-semibold">Forgot password?</a>
             </div>
             <div class="input-group mt-1">
                 <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
@@ -48,7 +51,7 @@
             </div>
         </div>
 
-        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold mt-2">
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold mt-2 rounded-3">
             <i class="bi bi-box-arrow-in-right me-1"></i> Sign In to Dashboard
         </button>
     </form>
@@ -61,4 +64,3 @@
 <script src="/assets/vendor/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-

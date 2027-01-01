@@ -33,16 +33,24 @@ if (!function_exists('adminMenuActive')) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= htmlspecialchars($pageTitle ?? 'Admin Panel') ?> | OM Trip & Travels</title>
+    <title><?= htmlspecialchars($pageTitle ?? 'Admin Panel') ?> | OM Trip &amp; Travels</title>
     <meta name="robots" content="noindex,nofollow">
     <link rel="icon" href="/assets/images/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 
     <!-- Bootstrap 5 -->
     <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="/assets/vendor/bootstrap-icons.min.css">
     <!-- Admin CSS -->
-    <link rel="stylesheet" href="/assets/css/admin.css">
+    <?php
+    $pubDir = defined('PUBLIC_PATH') ? PUBLIC_PATH : dirname(__DIR__, 2) . '/public';
+    $adminCssVer = file_exists($pubDir . '/assets/css/admin.css') ? filemtime($pubDir . '/assets/css/admin.css') : time();
+    $adminJsVer  = file_exists($pubDir . '/assets/js/admin.js') ? filemtime($pubDir . '/assets/js/admin.js') : time();
+    ?>
+    <link rel="stylesheet" href="/assets/css/admin.css?v=<?= $adminCssVer ?>">
 </head>
 <body>
 
@@ -51,13 +59,13 @@ if (!function_exists('adminMenuActive')) {
 
 <!-- ========== SIDEBAR ========== -->
 <aside id="admin-sidebar">
-    <div class="sidebar-brand">
-        <i class="bi bi-geo-alt-fill" style="color:#ff7820"></i>
+    <a href="/admin/dashboard" class="sidebar-brand">
+        <span class="sidebar-brand-mark">OM</span>
         <div>
-            <span>OM <span style="color:#ff7820">Trip</span> Admin</span>
-            <small><?= htmlspecialchars(ucfirst(str_replace('_', ' ', $adminRole))) ?></small>
+            <span class="brand-title">OM <span class="brand-accent">Trip</span> Admin</span>
+            <small><?= htmlspecialchars(ucwords(str_replace('_', ' ', $adminRole))) ?> Workspace</small>
         </div>
-    </div>
+    </a>
 
     <nav class="sidebar-nav">
         <a href="/admin/dashboard" class="<?= adminMenuActive('/admin/dashboard') ?>">
@@ -130,8 +138,9 @@ if (!function_exists('adminMenuActive')) {
         </a>
     </nav>
 
-    <div style="padding:1rem 1.4rem; border-top:1px solid rgba(255,255,255,.08);">
-        <small style="color:rgba(255,255,255,.35);">OM Trip and Travels &copy; <?= date('Y') ?></small>
+    <div class="sidebar-footer">
+        <span>OM Trip &amp; Travels &copy; <?= date('Y') ?></span>
+        <a href="/" target="_blank" class="text-white-50 text-decoration-none" title="Open Website"><i class="bi bi-box-arrow-up-right"></i></a>
     </div>
 </aside>
 
@@ -147,15 +156,27 @@ if (!function_exists('adminMenuActive')) {
             <h1 class="page-title"><?= htmlspecialchars($pageTitle ?? 'Dashboard') ?></h1>
         </div>
         <div class="topbar-actions">
-            <a href="/" target="_blank" class="btn btn-sm btn-outline-secondary" title="View site">
-                <i class="bi bi-box-arrow-up-right"></i>
+            <?php if ($adminRole === 'super_admin'): ?>
+            <a href="/admin/seo" class="topbar-pill-btn d-none d-md-inline-flex">
+                <i class="bi bi-graph-up-arrow text-primary"></i><span>SEO</span>
+            </a>
+            <?php endif; ?>
+            <a href="/" target="_blank" class="topbar-pill-btn">
+                <i class="bi bi-globe2 text-primary"></i><span class="d-none d-sm-inline">Live Site</span>
+            </a>
+            <a href="/admin/enquiries" class="topbar-bell" title="Enquiries">
+                <i class="bi bi-bell-fill"></i>
+                <?php if ($unreadCount > 0): ?>
+                <span class="topbar-bell-dot"><?= $unreadCount > 99 ? '99+' : $unreadCount ?></span>
+                <?php endif; ?>
             </a>
             <div class="dropdown">
-                <a href="#" class="admin-avatar dropdown-toggle text-decoration-none" data-bs-toggle="dropdown" aria-expanded="false">
-                    <?= strtoupper(substr($adminName, 0, 1)) ?>
+                <a href="#" class="admin-avatar-pill dropdown-toggle text-decoration-none" data-bs-toggle="dropdown" aria-expanded="false">
+                    <span class="admin-avatar"><?= strtoupper(substr($adminName, 0, 1)) ?></span>
+                    <span class="d-none d-md-inline"><?= htmlspecialchars($adminName) ?></span>
                 </a>
-                <ul class="dropdown-menu dropdown-menu-end">
-                    <li><h6 class="dropdown-header"><?= htmlspecialchars($adminName) ?></h6></li>
+                <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                    <li><h6 class="dropdown-header"><?= htmlspecialchars($adminName) ?> <small class="text-muted d-block"><?= htmlspecialchars(ucwords(str_replace('_', ' ', $adminRole))) ?></small></h6></li>
                     <li><a class="dropdown-item" href="/admin/change-password"><i class="bi bi-key me-2"></i>Change Password</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item text-danger" href="/admin/logout"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
@@ -187,7 +208,7 @@ if (!function_exists('adminMenuActive')) {
 <!-- Chart.js -->
 <script src="/assets/vendor/chart.umd.min.js"></script>
 <!-- Admin JS -->
-<script src="/assets/js/admin.js"></script>
+<script src="/assets/js/admin.js?v=<?= $adminJsVer ?>"></script>
 </body>
 </html>
 

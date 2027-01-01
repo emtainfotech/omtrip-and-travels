@@ -3,9 +3,12 @@
  * Admin Vehicles Listing View.
  */
 ?>
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-    <h2 class="h4 fw-bold mb-0">Vehicle Fleet Management</h2>
-    <a href="/admin/vehicles/create" class="btn btn-primary btn-sm">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h2 class="h4 fw-bold mb-0">Vehicle Fleet Management</h2>
+        <small class="text-muted">Add vehicles, manage gallery photos, configure seating, and update per-vehicle SEO.</small>
+    </div>
+    <a href="/admin/vehicles/create" class="btn btn-primary btn-sm rounded-pill px-3">
         <i class="bi bi-plus-lg me-1"></i> Add New Vehicle
     </a>
 </div>

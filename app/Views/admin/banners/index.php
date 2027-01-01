@@ -3,9 +3,12 @@
  * Admin Banners Management View.
  */
 ?>
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
-    <h2 class="h4 fw-bold mb-0">Homepage Hero Banners</h2>
-    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addBannerModal">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h2 class="h4 fw-bold mb-0">Homepage Hero Banners</h2>
+        <small class="text-muted">Manage full-width hero slider images, headlines, and call-to-action links.</small>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#addBannerModal">
         <i class="bi bi-plus-lg me-1"></i> Add Banner
     </button>
 </div>
@@ -13,7 +16,7 @@
 <div class="row g-4">
     <?php foreach ($banners as $b): ?>
     <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm border-0 overflow-hidden">
+        <div class="admin-card card h-100 overflow-hidden">
             <img src="<?= htmlspecialchars($b['image_path']) ?>" style="height:170px; object-fit:cover;" class="card-img-top">
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-start mb-2">
